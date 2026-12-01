@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>IAN Figma Changes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f4f6; --card:#ffffff; --ink:#15171c; --muted:#5d6370; --line:#e1e4ea;
+  --red:#b8121b; --red-tint:#fbeaea; --green:#1f6f4a; --green-tint:#e7f3ec;
+  --amber:#8a5a00; --amber-tint:#fff2cc; --old:#7d8390; --old-bg:#eef0f3;
+  --radius:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#151412; --card:#1f1e1b; --ink:#f1eee8; --muted:#a8a296; --line:#34312c;
+    --red:#ff6b6b; --red-tint:#3a1b1b; --green:#6fd3a0; --green-tint:#17321f;
+    --amber:#f3c25e; --amber-tint:#3a2c10; --old:#9a958b; --old-bg:#272521;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#151412; --card:#1f1e1b; --ink:#f1eee8; --muted:#a8a296; --line:#34312c;
+  --red:#ff6b6b; --red-tint:#3a1b1b; --green:#6fd3a0; --green-tint:#17321f;
+  --amber:#f3c25e; --amber-tint:#3a2c10; --old:#9a958b; --old-bg:#272521;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:40px 16px 80px}
+h1{font-size:32px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:22px;margin:56px 0 16px}
+h3{font-size:20px;margin:0}
+p{margin:0 0 12px}
+a{color:var(--red)}
+.lede{color:var(--muted);max-width:720px}
+.meta{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:24px 0}
+.meta div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;font-size:14px}
+.meta b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:8px 0;margin:8px 0 0}
+.toc a{display:flex;gap:12px;align-items:center;padding:10px 16px;color:var(--ink);text-decoration:none;border-top:1px solid var(--line)}
+.toc a:first-child{border-top:0}
+.toc a:hover{background:var(--bg)}
+.toc .n{width:28px;font-weight:700;color:var(--muted)}
+.toc .t{flex:1}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.go{background:var(--green-tint);color:var(--green)}
+.wait{background:var(--amber-tint);color:var(--amber)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 24px;overflow:hidden;scroll-margin-top:16px}
+.item-head{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.item-head .num{font-weight:700;font-size:14px;background:var(--ink);color:var(--card);border-radius:8px;padding:4px 9px}
+.item-head h3{flex:1;min-width:200px}
+.refs{font-size:14px;color:var(--muted)}
+.item-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1px;background:var(--line)}
+.item-body>*{background:var(--card)}
+.shots{padding:20px;display:flex;flex-direction:column;gap:16px}
+.shots figure{margin:0}
+.shots img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line);background:#eee}
+.shots figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.spec{padding:20px}
+.spec h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 8px}
+.spec h4:first-child{margin-top:0}
+.swap{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 12px}
+.swap .row{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:10px 12px;font-size:16px}
+.swap .row+.row{border-top:1px solid var(--line)}
+.swap .lab{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+.swap .was{background:var(--old-bg);color:var(--old)}
+.swap .was .txt{text-decoration:line-through;text-decoration-thickness:1px}
+.swap .now{background:var(--green-tint)}
+.swap .now .lab{color:var(--green)}
+.swap .where{font-size:14px;color:var(--muted);padding:8px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+ul.steps{margin:0 0 12px;padding-left:20px}
+ul.steps li{margin:0 0 6px}
+.note{font-size:14px;background:var(--bg);border-radius:8px;padding:10px 12px;color:var(--muted);margin:0 0 12px}
+.note b{color:var(--ink)}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 12px}
+.order ol{margin:0;padding:12px 12px 12px 34px;background:var(--bg);border-radius:10px;font-size:14px}
+.order li{padding:2px 0}
+.order .lbl{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 6px}
+.hl-new{color:var(--green);font-weight:700}
+.hl-move{color:var(--red);font-weight:700}
+.qs{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 8px}
+.qs ol{padding-left:20px;margin:0}
+.qs li{margin:0 0 12px}
+.done{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.done ul{margin:0;padding-left:20px}
+.foot{font-size:14px;color:var(--muted);margin-top:40px}
+@media (max-width:820px){
+  .item-body{grid-template-columns:1fr}
+  h1{font-size:26px}
+}
+@media (max-width:480px){
+  .order{grid-template-columns:1fr}
+  .swap .row{grid-template-columns:1fr;gap:2px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>IAN website: Figma changes from the comments</h1>
+<p class="lede">Every open comment on the "Updated" page of the IAN Website Figma file, turned into one change per section. Each item shows the screenshot of the section with the comment pins, the exact text to change, and where it goes. Comment numbers (#) match the Figma comments panel.</p>
+
+<div class="meta">
+  <div><b>Figma file</b><a href="https://www.figma.com/design/cz38HzVUUNiAFdhP4EMevW/IAN-Website?node-id=439-15630" target="_blank" rel="noopener">IAN Website, page "Updated"</a></div>
+  <div><b>Frames to edit</b>Home v4, version 1 · Desktop 1441 and Product page v4, version 2 · Desktop 1441</div>
+  <div><b>Also update</b>The matching mobile frames: Home Mobile 390 and 391, Product Mobile 391</div>
+  <div><b>Status tags</b><span class="tag go">Start now</span> &nbsp;<span class="tag wait">Wait for Rene</span></div>
+</div>
+
+<h2>All changes</h2>
+<nav class="toc" aria-label="Changes">
+  <a href="#i1"><span class="n">1</span><span class="t">Hero: swap in the new "Longevity made delicious" banner</span><span class="tag go">Start now</span></a>
+  <a href="#i2"><span class="n">2</span><span class="t">New section "A little ritual. A fuller life."</span><span class="tag wait">Position: wait</span></a>
+  <a href="#i3"><span class="n">3</span><span class="t">"Meet the Daily Stack" product card price line</span><span class="tag go">Start now</span></a>
+  <a href="#i4"><span class="n">4</span><span class="t">Red box: "The solution" text</span><span class="tag go">Start now</span></a>
+  <a href="#i5"><span class="n">5</span><span class="t">Move "Made for Everyday" up one place</span><span class="tag wait">Wait</span></a>
+  <a href="#i6"><span class="n">6</span><span class="t">Ingredient cards: equal red boxes, fix beet label</span><span class="tag go">Start now</span></a>
+  <a href="#i7"><span class="n">7</span><span class="t">"Week by week" timeline: new benefit copy</span><span class="tag wait">Copy: wait</span></a>
+  <a href="#i8"><span class="n">8</span><span class="t">"Big benefits" table: Brazil nut becomes eggs</span><span class="tag go">Start now</span></a>
+  <a href="#i9"><span class="n">9</span><span class="t">Closing banner line</span><span class="tag go">Start now</span></a>
+  <a href="#i10"><span class="n">10</span><span class="t">"Mental clarity" becomes "Cognitive support" everywhere</span><span class="tag go">Start now</span></a>
+  <a href="#i11"><span class="n">11</span><span class="t">Product page: "One sachet, once a day" steps</span><span class="tag wait">Wait</span></a>
+</nav>
+
+<h2>Home v4 · Desktop 1441 (top to bottom)</h2>
+
+<!-- 1 -->
+<section class="item" id="i1">
+  <div class="item-head"><span class="num">1</span><h3>Hero: swap in the new banner</h3><span class="refs">#123, #135, #137, #138, #139, #121</span><span class="tag go">Start now</span></div>
+  <div class="item-body">
+    <div class="shots">
+      <figure><img src="images/01-new-hero-shop-now-v7.jpg" alt="New banner Longevity made delicious with four comment pins" loading="lazy"><figcaption>New banner Rene added to the page (layer "ian-homepage-shop-now-v7 1", left of the Home frames). Pins are #139, #135, #138 and #137.</figcaption></figure>
+      <figure><img src="images/03-current-hero.jpg" alt="Current hero Upgrade your everyday" loading="lazy"><figcaption>Current hero in Home v4 that it replaces (#123 "replace this").</figcaption></figure>
+    </div>
+    <div class="spec">
+      <h4>What to do</h4>
+      <ul class="steps">
+        <li>Replace the whole "Upgrade your everyday™" hero (everything below the nav bar, down to "Meet the Daily Stack") with the new banner.</li>
+        <li>The banner on the canvas is a flat image. Rebuild it as real, editable layers inside Home v4, in the same layout: text column left, bag photo right.</li>
+        <li>Keep the current announcement bar and nav bar for now (question 1 asks Rene whether the nav should change to the banner's menu).</li>
+      </ul>
+      <h4>Rene's edits on the banner</h4>
+      <div class="swap">
+        <div class="where">Eyebrow above the headline (#139 "remove the eyebrow")</div>
+        <div class="row was"><span class="lab">Now</span><span class="txt">GUMMIES FORMULATED FOR LONGEVITY</span></div>
+        <div class="row now"><span class="lab">Change</span><span>Delete it. The headline moves up to take its place.</span></div>
+      </div>
+      <div class="swap">
+        <div class="where">Paragraph under the headline (#138 "cognition and cellular support, add this copy here")</div>
+        <div class="row was"><span class="lab">Now</span><span class="txt">Essential vitamins, antioxidants + bioactives in one daily sachet. No scoops. No shakers. Just delicious gummies. A ritual worth keeping.</span></div>
+        <div class="row now"><span class="lab">New</span><span>Essential vitamins, antioxidants + bioactives for cognitive and cellular support* in one daily sachet. No scoops. No shakers. Just delicious gummies. A ritual worth keeping.</span></div>
+      </div>
+      <div class="note"><b>Bag photo (#137):</b> "placeholder for now". Use the bag photo from the banner as it is; a final image comes later.</div>
+      <div class="note"><b>Keep as shown:</b> headline "Longevity, made delicious.", the Shop Now button, "30‑day guarantee", the 10g / 3g / 40 stat row (#120, Rene likes the callouts) and "Explore the formula".</div>
+      <div class="note"><b>Only if Rene keeps the old hero instead (#121):</b> change "Eight great tasting gummies, once a day." to "Eight gummies a day to help you feel your best and age well.*"</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="item" id="i2">
+  <div class="item-head"><span class="num">2</span><h3>New section "A little ritual. A fuller life."</h3><span class="refs">#136</span><span class="tag wait">Position: wait for Rene (q2)</span></div>
+  <div class="item-body">
+    <div class="shots">
+      <figure><img src="images/02-ritual-benefits-v17.jpg" alt="A little ritual. A fuller life. section with a comment pin on Cellular health" loading="lazy"><figcaption>Section Rene added to the page (layer "ian-benefits-aligned-accents-v17 1", left of the Home frames). #136: "lets duplicate this section please".</figcaption></figure>
+    </div>
+    <div class="spec">
+      <h4>What to do</h4>
+      <ul class="steps">
+        <li>Rebuild this image as real, editable layers and add it to Home v4 as a new section.</li>
+        <li><b>Position (default):</b> directly under the new hero, above "Meet the Daily Stack". See the section order under item 5.</li>
+        <li>Apply item 10 here: the fourth benefit "Mental clarity" becomes "Cognitive support".</li>
+      </ul>
+      <div class="swap">
+        <div class="where">Fourth benefit on the right</div>
+        <div class="row was"><span class="lab">Now</span><span class="txt">Mental clarity / Support for mental clarity, even on busy days.</span></div>
+        <div class="row now"><span class="lab">New</span><span>Cognitive support / Support for healthy cognitive function, even on busy days.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="item" id="i3">
+  <div class="item-head"><span class="num">3</span><h3>"Meet the Daily Stack" product card</h3><span class="refs">#95, #93, #92</span><span class="tag go">Start now</span></div>
+  <div class="item-body">
+    <div class="shots">
+      <figure><img src="images/04-product-card.jpg" alt="Meet the Daily Stack product card with comment pins on the price line" loading="lazy"><figcaption>Pins sit on the price line and the photo.</figcaption></figure>
+    </div>
+    <div class="spec">
+      <div class="swap">
+        <div class="where">Price line under the product name (#93 "make this copy better")</div>
+        <div class="row was"><span class="lab">Now</span><span class="txt">$42 one bag, 28 sachets</span></div>
+        <div class="row now"><span class="lab">New</span><span>$42 for 28 sachets. That is $1.50 a day.</span></div>
+      </div>
+      <div class="note"><b>Do not change yet:</b> the bag image (#95, Michelle is finding a new render) and the font of "Vitamins, Antioxidants + Bioactives" (#92, Michelle is sending an alternative font).</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="item" id="i4">
+  <div class="item-head"><span class="num">4</span><h3>Red box: "The solution" text</h3><span class="refs">#130, #129</span><span class="tag go">Start now</span></div>
+  <div class="item-body">
+    <div class="shots">
+      <figure><img src="images/05-red-box.jpg" alt="Red box with The challenge, The solution and How IAN works" loading="lazy"><figcaption>Jordan's pins on "The challenge" (#129) and "The solution" (#130).</figcaption></figure>
+    </div>
+    <div class="spec">
+      <div class="swap">
+        <div class="where">"The solution" body text (#130 "replace the sugar intake with another key benefit")</div>
+        <div class="row was"><span class="lab">Now</span><span class="txt">One daily sachet every for on the go. Each sachet brings 10g fiber and only 3g sugar.</span></div>
+        <div class="row now"><span class="lab">New</span><span>One daily sachet for on the go. Each sachet brings <b>10g fiber</b> plus antioxidants and bioactives that support healthy aging.*</span></div>
+      </div>
+      <div class="note">Keep "10g fiber" bold, as it is now.</div>
+      <div class="note"><b>#129</b> ("supplements" instead of "bottles") is already done. No change.</div>
+      <div class="note">Item 10 also touches this box: "Mental Clarity" under "How IAN works".</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="item" id="i5">
+  <div class="item-head"><span class="num">5</span><h3>Move "Made for Everyday" up one place</h3><span class="refs">#122</span><span class="tag wait">Wait for Rene (q3)</span></div>
+  <div class="item-body">
+    <div class="shots">
+      <figure><img src="images/06-made-for-everyday.jpg" alt="Made for Everyday section with a comment pin on the right" loading="lazy"><figcaption>#122 "slot this up a bit higher".</figcaption></figure>
+    </div>
+    <div class="spec">
+      <h4>What to do</h4>
+      <p>Move the whole section, unchanged, from below the red box to directly above it. It then sits right after the dark "Our story" photo band.</p>
+      <h4>Home section order</h4>
+      <div class="order">
+        <div><p class="lbl">Now</p>
+          <ol>
+            <li>Hero "Upgrade your everyday"</li>
+            <li>Meet the Daily Stack</li>
+            <li>Our story photo band</li>
+            <li>Red box (challenge / solution)</li>
+            <li>Made for Everyday</li>
+            <li>Everything in the sachet</li>
+            <li>Behind the ingredients</li>
+            <li>Week by week</li>
+            <li>Big benefits</li>
+            <li>IAN in real life</li>
+            <li>Community</li>
+            <li>FAQs</li>
+            <li>Closing banner</li>
+          </ol>
+        </div>
+        <div><p class="lbl">After the changes</p>
+          <ol>
+            <li>New hero "Longevity, made delicious." <span class="hl-new">(item 1)</span></li>
+            <li class="hl-new">A little ritual. A fuller life. (NEW, item 2)</li>
+            <li>Meet the Daily Stack</li>
+            <li>Our story photo band</li>
+            <li class="hl-move">Made for Everyday (MOVED UP)</li>
+            <li>Red box (challenge / solution)</li>
+            <li>Everything in the sachet</li>
+            <li>Behind the ingredients</li>
+            <li>Week by week</li>
+            <li>Big benefits</li>
+            <li>IAN in real life</li>
+            <li>Community</li>
+            <li>FAQs</li>
+            <li>Closing banner</li>
+          </ol>
+        </div>
+      </div>
+      <div class="note">Item 10 also touches this section: the "Mental clarity" bullet.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="item" id="i6">
+  <div class="item-head"><span class="num">6</span><h3>Ingredient cards under "Everything in the sachet is there for a reason"</h3><span class="refs">#124</span><span class="tag go">Start now</span></div>
+  <div class="item-body">
+    <div class="shots">
+      <figure><img src="images/07-ingredient-cards.jpg" alt="Four ingredient cards with uneven red text boxes" loading="lazy"><figcaption>#124 "Need to be sure the red boxes align across for consistency". The second card's title runs onto two lines, so its red box is taller.</figcaption></figure>
+    </div>
+    <div class="spec">
+      <ul class="steps">
+        <li>Make all four red text boxes the same height: match the tallest one, "Antioxidant Defense".</li>
+        <li>Top align the titles, so the red boxes and titles line up across the row.</li>
+      </ul>
+      <div class="swap">
+        <div class="where">Label on the third card (beet photo)</div>
+        <div class="row was"><span class="lab">Now</span><span class="txt">SOLUBLE TAPIOCA FIBER</span></div>
+        <div class="row now"><span class="lab">New</span><span>BEET ROOT EXTRACT</span></div>
+      </div>
+      <div class="note">Item 10 also touches this row: the fourth card "Mental Clarity".</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="item" id="i7">
+  <div class="item-head"><span class="num">7</span><h3>"Your first sachet, Week by week" timeline</h3><span class="refs">#133, #112, #111, #110</span><span class="tag wait">Copy: wait for Rene (q4)</span></div>
+  <div class="item-body">
+    <div class="shots">
+      <figure><img src="images/08-week-by-week.jpg" alt="Week by week timeline with four cards" loading="lazy"><figcaption>Jordan (#133) wants this about how IAN supports the body week over week, not how far through the bag someone is. Rene asked for better, more benefit driven copy (#110, #111, #112).</figcaption></figure>
+    </div>
+    <div class="spec">
+      <p>Keep the photos, layout and the red timeline. Replace the subline and the label, title and text of each card.</p>
+      <div class="swap">
+        <div class="where">Subline under the heading</div>
+        <div class="row was"><span class="lab">Now</span><span class="txt">One daily sachet for on the go. 28 sachets in every bag. Here is how the first bag goes.</span></div>
+        <div class="row now"><span class="lab">New</span><span>28 sachets, one simple daily ritual. Discover your first four weeks with IAN.</span></div>
+      </div>
+      <div class="swap">
+        <div class="where">Card 1</div>
+        <div class="row now"><span class="lab">New</span><span>DAY 1 / Your first sachet / Fiber, antioxidants and bioactives in eight gummies that taste like a treat.</span></div>
+      </div>
+      <div class="swap">
+        <div class="where">Card 2</div>
+        <div class="row now"><span class="lab">New</span><span>WEEK 1 / A routine that sticks / Daily fiber and ginger help support easy, regular digestion.*</span></div>
+      </div>
+      <div class="swap">
+        <div class="where">Card 3</div>
+        <div class="row now"><span class="lab">New</span><span>WEEK 2 / Support that adds up / Antioxidants help support your cells against everyday oxidative stress.*</span></div>
+      </div>
+      <div class="swap">
+        <div class="where">Card 4</div>
+        <div class="row now"><span class="lab">New</span><span>WEEKS 3 AND 4 / Built for the long run / A full month of support for healthy cells and healthy aging.*</span></div>
+      </div>
+      <div class="note"><b>Add</b> a small caption under the last card: "*With consistent daily use. Individual experiences vary."</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="item" id="i8">
+  <div class="item-head"><span class="num">8</span><h3>"Big benefits put into perspective" table</h3><span class="refs">#132</span><span class="tag go">Start now</span></div>
+  <div class="item-body">
+    <div class="shots">
+      <figure><img src="images/09-big-benefits.jpg" alt="Big benefits table with a pin on the selenium row" loading="lazy"><figcaption>#132 "who cares about a brazillian nut". Pin on the last row, Selenium.</figcaption></figure>
+    </div>
+    <div class="spec">
+      <div class="swap">
+        <div class="where">Selenium row, "In everyday terms" column</div>
+        <div class="row was"><span class="lab">Now</span><span class="txt">About half a Brazil nut</span></div>
+        <div class="row now"><span class="lab">New</span><span>About three and a half eggs</span></div>
+      </div>
+      <ul class="steps">
+        <li>Swap the nut icon for an egg icon in the same style as the oatmeal, orange and spinach icons.</li>
+      </ul>
+      <div class="note">Source: USDA FoodData Central 171287, about 15.4 mcg selenium in one large egg, so 55 mcg is about 3.6 eggs.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="item" id="i9">
+  <div class="item-head"><span class="num">9</span><h3>Closing banner "Start your daily upgrade."</h3><span class="refs">#131</span><span class="tag go">Start now</span></div>
+  <div class="item-body">
+    <div class="shots">
+      <figure><img src="images/10-closing-banner.jpg" alt="Closing banner Start your daily upgrade" loading="lazy"><figcaption>#131: Jordan finds the line under the heading too transactional.</figcaption></figure>
+    </div>
+    <div class="spec">
+      <div class="swap">
+        <div class="where">Line under "Start your daily upgrade."</div>
+        <div class="row was"><span class="lab">Now</span><span class="txt">28 sachets per bag, one sachet a day.</span></div>
+        <div class="row now"><span class="lab">New</span><span>Your daily dose of longevity, simplified.</span></div>
+      </div>
+      <div class="note">This is Jordan's second option. His first, "28 days of nourishment. One simple daily ritual.", waits on question 7, because Richard asked to keep "28 days" off the site until he decides.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="item" id="i10">
+  <div class="item-head"><span class="num">10</span><h3>"Mental clarity" becomes "Cognitive support" everywhere</h3><span class="refs">Rene's reply on #138</span><span class="tag go">Start now</span></div>
+  <div class="item-body">
+    <div class="shots">
+      <figure><img src="images/05-red-box.jpg" alt="Red box, How IAN works, Mental Clarity" loading="lazy"><figcaption>Red box, "How IAN works", bottom right.</figcaption></figure>
+      <figure><img src="images/07-ingredient-cards.jpg" alt="Ingredient cards, fourth card Mental Clarity" loading="lazy"><figcaption>Ingredient cards, fourth card.</figcaption></figure>
+    </div>
+    <div class="spec">
+      <p>Rene: "mental clarity has been changed to cognitive support". Change it in all four places on Home v4. Leave the printed text on the bag photos as it is.</p>
+      <div class="swap">
+        <div class="where">a) "A little ritual" section, fourth benefit (item 2)</div>
+        <div class="row was"><span class="lab">Now</span><span class="txt">Mental clarity / Support for mental clarity, even on busy days.</span></div>
+        <div class="row now"><span class="lab">New</span><span>Cognitive support / Support for healthy cognitive function, even on busy days.</span></div>
+      </div>
+      <div class="swap">
+        <div class="where">b) Red box, "How IAN works", fourth benefit</div>
+        <div class="row was"><span class="lab">Now</span><span class="txt">Mental Clarity / To support mental clarity, even on your busiest days.</span></div>
+        <div class="row now"><span class="lab">New</span><span>Cognitive Support / To support healthy cognitive function, even on your busiest days.</span></div>
+      </div>
+      <div class="swap">
+        <div class="where">c) "Made for Everyday", second bullet</div>
+        <div class="row was"><span class="lab">Now</span><span class="txt">Mental clarity. Support for a clear mind, even on your busiest days.</span></div>
+        <div class="row now"><span class="lab">New</span><span><b>Cognitive support.</b> Support for healthy cognitive function, even on your busiest days.</span></div>
+      </div>
+      <div class="swap">
+        <div class="where">d) Ingredient cards, fourth card (Korean red ginseng)</div>
+        <div class="row was"><span class="lab">Now</span><span class="txt">Mental Clarity / Here to support mental clarity, even on your busiest days</span></div>
+        <div class="row now"><span class="lab">New</span><span>Cognitive Support / Here to support healthy cognitive function, even on your busiest days.*</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<h2>Product page v4 · Desktop 1441</h2>
+
+<!-- 11 -->
+<section class="item" id="i11">
+  <div class="item-head"><span class="num">11</span><h3>Section "One sachet, once a day."</h3><span class="refs">#134</span><span class="tag wait">Wait for Rene (q5)</span></div>
+  <div class="item-body">
+    <div class="shots">
+      <figure><img src="images/11-product-one-sachet.jpg" alt="One sachet, once a day section with three steps" loading="lazy"><figcaption>#134 Jordan: "I feel like this section is self explanatory, not sure if it's needed".</figcaption></figure>
+    </div>
+    <div class="spec">
+      <p>No change until Rene answers. If he says remove it, delete the whole section (heading, storage note and the three steps) and close the gap.</p>
+    </div>
+  </div>
+</section>
+
+<h2>No action</h2>
+<div class="done">
+  <ul>
+    <li>#120 "nice callouts": praise for the stat row. Keep it.</li>
+    <li>#119 free sample page: being designed separately.</li>
+    <li>#61 to #89 sit on the older "Website Wireframes" page, not on this page.</li>
+  </ul>
+</div>
+
+<h2>Questions waiting on Rene</h2>
+<div class="qs">
+  <ol>
+    <li><b>Nav bar:</b> the new banner shows a different menu (The formula, Our story, FAQ, Shop Now). Should the site menu change to match, or keep the current one?</li>
+    <li><b>"A little ritual" position:</b> right under the hero, or somewhere else?</li>
+    <li><b>"Made for Everyday":</b> is one place up (above the red box) enough, or higher?</li>
+    <li><b>Week by week copy:</b> does the client have an approved list of benefit claims we should stick to?</li>
+    <li><b>Product page:</b> remove the "One sachet, once a day" steps section, or keep it?</li>
+    <li><b>Price:</b> is $42 final for "$42 for 28 sachets. That is $1.50 a day."?</li>
+    <li><b>"28 days":</b> can the closing banner use "28 days of nourishment. One simple daily ritual." now?</li>
+  </ol>
+</div>
+
+<h2>Done means</h2>
+<div class="done">
+  <ul>
+    <li>Each item above changed on desktop and on the matching mobile frame.</li>
+    <li>Nothing else on the page moved or changed.</li>
+    <li>New sections are real, editable layers, not pasted images.</li>
+    <li>A screenshot of each changed section sent back with its item number.</li>
+  </ul>
+</div>
+
+<p class="foot">Lines with a * carry the supplement disclaimer asterisk already used in the footer. Updated 2 December 2026.</p>
+
+</div>
+<script>
+document.querySelectorAll('.shots img').forEach(function(i){
+  i.style.cursor='zoom-in';
+  i.title='Open full size';
+  i.addEventListener('click',function(){window.open(i.src,'_blank','noopener');});
+});
+</script>
+</body>
+</html>
