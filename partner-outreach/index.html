@@ -1,29 +1,42 @@
 <!doctype html>
 <!--
-  README: how this page gets its data
+  README: how this page gets its data (layout v6, 2 Dec 2026)
 
   Everything you see comes from data.json in this same folder. The page fetches data.json?t=<time> on load
-  (so no cache serves an old copy), checks again every 10 minutes while the tab is open, and works out the
-  pipeline counts itself from the candidates list. To update the page, edit data.json only; never edit
-  this file for a status change.
+  (so no cache serves an old copy), checks again every 10 minutes while the tab is open, and works out every
+  count, the stage steps and the summary line itself from the candidates list. To update the page, edit
+  data.json only; never edit this file for a status change. The "help" key inside data.json repeats these rules.
 
   One change is one edit in data.json:
   1. Set "updated" to now, as ISO time with the IST offset (2026-11-27T13:07:00+05:30). Do this on every
      hourly run, even when nothing else changed: the header turns amber when it is over 2 hours old.
-  2. A candidate moves on: change "stage" (shortlisted, contacted, replied, proof, call), "status" (the
-     short line under the name), "proof" (typed yes or no; numbers yes, partial or no; screenshots no,
-     asked, refused or yes), "shared", "missing", "next" and "lastActivity" ({ "at": ISO time, "text" }).
+  2. A candidate moves on: change "stage" to one of these seven words, in order:
+       shortlisted  not contacted yet
+       contacted    invite or first message sent, no reply yet
+       replied      replied, no ad account screenshots in yet
+       proof        ad account screenshots received
+       call         call booked
+       picked       call done and Bhaskar's pick, passed to the partner for a decision
+       backup       call done, kept in reserve if a pick does not work out
+     Then update "status" (the short line beside the name), "proof" (typed yes or no; numbers yes, partial
+     or no; screenshots no, asked, refused or yes), "shared", "missing", "next" and "lastActivity"
+     ({ "at": ISO time, "text" }). A stage word the page does not know shows under "Unknown stage".
   2b. A call held on a condition: at stage call, set "callConditional": true and "callCondition" (for
-     example "needs screen share"). It counts as conditional, not confirmed. Set it false once the condition is met.
+     example "needs screen share"). Set it false once the condition is met.
   3. Someone leaves this round: keep "stage" at the furthest step reached and set "outcome" to dropped
-     or declined. Earlier rounds and old contacts get "closed": true and drop out of every count.
+     or declined. They move to "Earlier and closed" at the bottom and drop out of every count.
+     Earlier rounds and old contacts get "closed": true and sit there too.
   4. An open decision for Bhaskar: add { "id", "candidate", "title", "detail", "since" } to "decisions".
-     Remove it once he has decided. An empty list shows "decisionsEmpty".
-  5. Links must start with https. No pay, cost or spend figures, employer names, emails or phone numbers:
-     this page is public. Describe numbers in words.
+     Remove it once he has decided. An empty list shows "decisionsEmpty". The "Your move" filter in the
+     list shows everyone named in "decisions" plus everyone at stage shortlisted (he sends those by hand).
+  5. Country for the country filter comes from "location": India, Philippines, Pakistan or Bangladesh
+     anywhere in it, otherwise Other.
+  6. Links must start with https. No pay, cost or spend figures, employer names, emails or phone
+     numbers: this page is public. Say "the partner", and "raised terms" for anything about pay.
 
   The block with id "fallback" near the end of this file is a copy of data.json from the last layout build.
   It only shows when data.json cannot be loaded, with a note saying so. Leave it alone.
+  Sort, filter and country choices are remembered per browser (localStorage); nothing is sent anywhere.
 -->
 <html lang="en" data-source="loading">
 <head>
@@ -57,6 +70,7 @@
   }
   a { color: var(--ink); text-underline-offset: 2px; }
   a:hover { color: var(--accent); }
+  button, input, select { font: inherit; color: inherit; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
   svg { flex: none; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px; display: grid; gap: 32px; }
@@ -65,7 +79,7 @@
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   [hidden] { display: none !important; }
 
-  /* Header */
+  /* Header and summary */
   .top { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between; }
   .top h1 { font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
   .top .round { margin-top: 4px; color: var(--muted); font-size: 16px; }
@@ -77,21 +91,48 @@
   .fresh-sub { font-size: 12px; color: var(--muted); }
   .fresh.stale .fresh-sub { color: var(--amber); }
 
+  .overview { display: grid; gap: 20px; }
+  .summary { font-size: 20px; line-height: 1.4; color: var(--ink); max-width: 64ch; }
+  .summary b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .summary .sub { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+
   .note { padding: 12px 16px; border-radius: var(--radius); background: var(--amber-tint); color: #5c3d00; font-size: 14px; display: flex; gap: 8px; align-items: flex-start; }
   .note svg { width: 18px; height: 18px; margin-top: 1px; }
 
-  /* Pipeline */
-  .pipe { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-  .pipe li { background: var(--surface); padding: 16px 20px; display: grid; gap: 2px; align-content: start; }
-  .pipe .lab { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-  .pipe .lab svg { width: 14px; height: 14px; }
-  .pipe .val { font-size: 32px; line-height: 1.15; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--ink); }
-  .pipe .val small { font-size: 16px; color: var(--muted); font-weight: 400; margin-left: 4px; }
-  .pipe .sub { font-size: 12px; color: var(--muted); }
-  .pipe li.zero .val { color: var(--muted); }
-  .pipe .sub.keep { color: var(--amber); font-weight: 600; }
-  .rule { margin-top: 12px; display: flex; gap: 8px; align-items: flex-start; color: var(--muted); font-size: 14px; max-width: 75ch; }
-  .rule svg { width: 16px; height: 16px; margin-top: 3px; }
+  /* Stage steps: clickable funnel */
+  .funnel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 2fr); gap: 16px; }
+  .fgroup { display: grid; gap: 8px; align-content: start; min-width: 0; }
+  .fg-label { font-size: 14px; color: var(--muted); }
+  .steps { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .step {
+    display: grid; gap: 4px; align-content: start; text-align: left; min-width: 0;
+    padding: 16px; background: var(--surface); border: 0; cursor: pointer;
+  }
+  .step:hover { background: #f1f1f3; }
+  .step[aria-pressed="true"] { background: var(--accent-tint); box-shadow: inset 0 0 0 2px var(--accent); }
+  .step:focus-visible { outline-offset: -4px; }
+  .s-top { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--ink-2); min-width: 0; }
+  .s-top svg { width: 14px; height: 14px; }
+  .s-val { font-size: 32px; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .step.zero .s-val { color: var(--muted); }
+  .step.picked:not(.zero) .s-val { color: var(--accent); font-weight: 600; }
+  .s-sub { font-size: 12px; color: var(--muted); }
+  .s-sub.keep { color: var(--amber); font-weight: 600; }
+  .s-bar { display: block; height: 6px; margin-top: 8px; border-radius: 999px; background: var(--empty); overflow: hidden; }
+  .s-fill { display: block; height: 100%; border-radius: 999px; background: var(--ink-2); }
+  .step.picked .s-fill { background: var(--accent); }
+  .step.backup .s-fill { background: #8a8a94; }
+  .step.unknown .s-fill { background: #c27c0e; }
+
+  /* How to read this */
+  .howto { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; display: grid; gap: 12px; }
+  .howto h2 { font-size: 16px; font-weight: 600; }
+  .howto ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; }
+  .howto li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--ink-2); }
+  .howto li > svg { width: 16px; height: 16px; margin-top: 3px; color: var(--muted); }
+  .key { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; }
+  .key span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .key .seg { width: 20px; }
 
   /* Section headings */
   .sec-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
@@ -111,59 +152,78 @@
   .calm svg { width: 20px; height: 20px; color: var(--accent); }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 6px 14px;
-    background: var(--surface); border: 1px solid #c9c9cf; border-radius: 8px; font: inherit; font-size: 14px;
+    background: var(--surface); border: 1px solid #c9c9cf; border-radius: 8px; font-size: 14px;
     color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap;
   }
   .btn:hover { background: #f1f1f3; color: var(--ink); }
   .btn svg { width: 14px; height: 14px; }
 
+  /* Toolbar */
+  .tools { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-bottom: 12px; }
+  .search { position: relative; display: flex; align-items: center; flex: 1 1 240px; max-width: 340px; }
+  .search svg { position: absolute; left: 12px; width: 16px; height: 16px; color: var(--muted); pointer-events: none; }
+  .search input {
+    width: 100%; min-height: 40px; padding: 8px 12px 8px 36px; font-size: 16px;
+    background: var(--surface); border: 1px solid #c9c9cf; border-radius: 8px;
+  }
+  .search input::placeholder { color: var(--muted); }
+  .ctl { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+  .segctl { display: inline-flex; gap: 2px; padding: 2px; background: #ececef; border-radius: 8px; }
+  .segctl button { min-height: 36px; padding: 6px 12px; font-size: 14px; color: var(--ink-2); background: transparent; border: 0; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+  .segctl button:hover { color: var(--ink); }
+  .segctl button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 0 0 1px #d4d4d8, 0 1px 2px rgba(24, 24, 27, 0.06); }
+  .select { min-height: 40px; padding: 6px 12px; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid #c9c9cf; border-radius: 8px; cursor: pointer; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px; font-size: 14px; color: var(--ink-2); background: var(--surface); border: 1px solid #c9c9cf; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .chip svg { width: 14px; height: 14px; }
+  .chip .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .chip:hover { background: #f1f1f3; }
+  .chip[aria-pressed="true"] { background: var(--accent-tint); border-color: var(--accent); color: var(--ink); font-weight: 600; }
+  .showing { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 12px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .linkbtn { min-height: 32px; padding: 0; background: none; border: 0; color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+
   /* Candidate list */
   .list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-  .group + .group { border-top: 1px solid var(--line); }
-  .g-head { display: flex; align-items: center; gap: 8px; padding: 10px 20px; background: var(--band); font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .list-head, .row-btn {
+    display: grid; gap: 4px 16px; align-items: center;
+    grid-template-columns: 20px minmax(180px, 240px) minmax(0, 1fr) 132px 84px 84px 16px;
+    grid-template-areas: "ic who status stage proof time ch";
+  }
+  .list-head { padding: 10px 20px; background: var(--band); font-size: 14px; color: var(--muted); }
+  .list-head .h-who { grid-area: who; } .list-head .h-status { grid-area: status; } .list-head .h-stage { grid-area: stage; }
+  .list-head .h-proof { grid-area: proof; } .list-head .h-time { grid-area: time; text-align: right; }
+  .g-head { display: flex; align-items: center; gap: 8px; padding: 10px 20px; background: var(--band); font-size: 14px; font-weight: 600; color: var(--ink-2); border-top: 1px solid var(--line); }
   .g-head .n { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
   .g-head svg { width: 16px; height: 16px; }
   .rows { list-style: none; margin: 0; padding: 0; }
-  .row {
-    display: grid; gap: 12px 24px; padding: 18px 20px;
-    grid-template-columns: 250px minmax(0, 1fr) 232px 112px;
-    grid-template-areas: "person notes proof time";
-    scroll-margin-top: 24px;
-    border-top: 1px solid var(--line);
-  }
-  .row:target { background: var(--accent-tint); }
-  .person { grid-area: person; display: grid; gap: 4px; align-content: start; min-width: 0; }
-  .name { font-weight: 600; font-size: 16px; }
-  .where { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
-  .pill { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; background: #f0f0f2; font-size: 12px; font-weight: 600; color: var(--ink-2); margin-top: 4px; }
-  .pill svg { width: 12px; height: 12px; }
-  .pill.held { background: var(--amber-tint); color: #5c3d00; border-radius: 8px; }
-  .proof-none { font-size: 14px; color: var(--muted); }
-  .status { font-size: 14px; color: var(--ink-2); }
-  .links { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; }
-  .links a { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; }
-  .links svg { width: 12px; height: 12px; color: var(--muted); }
-
-  .notes { grid-area: notes; margin: 0; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 6px 12px; align-content: start; min-width: 0; }
-  .notes dt { font-size: 14px; color: var(--muted); padding-top: 1px; }
-  .notes dd { margin: 0; font-size: 16px; color: var(--ink); overflow-wrap: anywhere; }
-  .notes dd.none { color: var(--muted); }
-  .notes dd.msg { grid-column: 1 / -1; }
-  details.msg > summary { cursor: pointer; font-size: 14px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; min-height: 40px; list-style: none; }
-  details.msg > summary::-webkit-details-marker { display: none; }
-  details.msg > summary svg { width: 14px; height: 14px; transition: transform .15s ease-out; }
-  details.msg[open] > summary svg { transform: rotate(90deg); }
-  .msg-box { margin-top: 4px; display: grid; gap: 8px; justify-items: start; }
-  .msg-text { margin: 0; padding: 12px 14px; background: var(--band); border: 1px solid var(--line); border-radius: 8px; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .row { border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+  .row.open { background: var(--band); }
+  .row-btn { width: 100%; min-height: 60px; padding: 12px 20px; text-align: left; background: transparent; border: 0; cursor: pointer; }
+  .row-btn:hover { background: #f1f1f3; }
+  .row-btn:focus-visible { outline-offset: -3px; }
+  .r-ic { grid-area: ic; display: flex; }
+  .r-ic svg { width: 16px; height: 16px; }
+  .r-who { grid-area: who; display: grid; min-width: 0; }
+  .r-who .name { font-weight: 600; }
+  .r-who .where { font-size: 14px; color: var(--muted); }
+  .r-status { grid-area: status; font-size: 14px; color: var(--ink-2); min-width: 0; }
+  .r-stage { grid-area: stage; font-size: 14px; color: var(--ink-2); }
+  .r-stage.picked { color: var(--accent); font-weight: 600; }
+  .r-stage.held { color: var(--amber); font-weight: 600; }
+  .r-proof { grid-area: proof; }
+  .r-time { grid-area: time; text-align: right; font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .r-time.none { color: var(--muted); }
+  .r-ch { grid-area: ch; display: flex; color: var(--muted); }
+  .r-ch svg { width: 16px; height: 16px; transition: transform .15s ease-out; }
+  .row.open .r-ch svg { transform: rotate(90deg); }
 
   /* Proof meter: the signature element */
-  .proof { grid-area: proof; align-self: start; }
-  .meter { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 6px; }
-  .seg { height: 8px; border-radius: 999px; background: var(--empty); }
+  .mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .seg { display: block; height: 8px; border-radius: 999px; background: var(--empty); }
   .seg.yes { background: var(--accent); }
   .seg.partial { background: linear-gradient(90deg, var(--accent) 50%, var(--empty) 50%); }
   .seg.asked { background: var(--amber-tint); border: 1px dashed #c27c0e; }
   .seg.refused { background: var(--red-tint); border: 1px solid var(--red); }
+  .meter { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .cap { font-size: 12px; line-height: 1.35; color: var(--muted); }
   .cap b { display: block; font-weight: 600; font-size: 14px; }
   .cap b.yes { color: var(--accent); }
@@ -171,12 +231,24 @@
   .cap b.refused { color: var(--red); }
   .cap b.no, .cap b.unknown { color: var(--muted); font-weight: 400; }
 
-  .time { grid-area: time; text-align: right; display: grid; gap: 2px; align-content: start; justify-items: end; font-variant-numeric: tabular-nums; }
-  .time .rel { font-size: 14px; color: var(--ink-2); }
-  .time .abs { font-size: 12px; color: var(--muted); }
+  /* Expanded row */
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px 32px; padding: 4px 20px 20px 56px; }
+  .facts { margin: 0; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px 16px; align-content: start; min-width: 0; }
+  .facts dt { font-size: 14px; color: var(--muted); padding-top: 1px; }
+  .facts dd { margin: 0; font-size: 16px; color: var(--ink); overflow-wrap: anywhere; }
+  .facts dd.none { color: var(--muted); }
+  .facts dd .when { display: block; font-size: 14px; color: var(--muted); }
+  .side { display: grid; gap: 16px; align-content: start; min-width: 0; }
+  .side h4 { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
+  .links a { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; }
+  .links svg { width: 12px; height: 12px; color: var(--muted); }
+  .nolink { font-size: 14px; color: var(--muted); }
+  .msg { grid-column: 1 / -1; display: grid; gap: 8px; justify-items: start; }
+  .msg h4 { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .msg-text { margin: 0; padding: 12px 14px; max-width: 75ch; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 
-  .group.out .seg.yes { background: #8a8a94; }
-  .group.out .cap b.yes { color: var(--ink-2); }
+  .empty { display: grid; gap: 12px; justify-items: start; padding: 24px 20px; color: var(--ink-2); }
 
   /* Earlier and closed */
   details.closed { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
@@ -185,45 +257,69 @@
   details.closed > summary svg { width: 16px; height: 16px; color: var(--muted); transition: transform .15s ease-out; }
   details.closed[open] > summary svg { transform: rotate(90deg); }
   details.closed > summary .t { font-weight: 600; }
-  details.closed > summary .n { color: var(--muted); }
+  details.closed > summary .n { color: var(--muted); font-variant-numeric: tabular-nums; }
   details.closed > summary .h { color: var(--muted); font-size: 14px; margin-left: auto; text-align: right; }
+  .old-head { padding: 10px 20px; background: var(--band); font-size: 14px; font-weight: 600; color: var(--ink-2); border-top: 1px solid var(--line); }
   .old { list-style: none; margin: 0; padding: 0; }
   .old li { display: grid; grid-template-columns: 240px minmax(0, 1fr) auto; gap: 4px 24px; padding: 12px 20px; border-top: 1px solid var(--line); align-items: baseline; }
   .old .who b { font-weight: 600; }
   .old .who span { display: block; font-size: 14px; color: var(--muted); }
   .old .what { font-size: 14px; color: var(--ink-2); }
+  .old .what em { font-style: normal; font-weight: 600; color: var(--ink-2); }
   .old .right { display: flex; gap: 12px; align-items: baseline; font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .old-none { padding: 12px 20px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
 
   .foot { font-size: 12px; color: var(--muted); }
 
   @media (max-width: 1080px) {
-    .row { grid-template-columns: minmax(0, 1fr) 232px; grid-template-areas: "person time" "notes proof"; }
+    .list-head { display: none; }
+    .row-btn {
+      grid-template-columns: 20px minmax(0, 1fr) 132px 84px 84px 16px;
+      grid-template-areas: "ic who stage proof time ch" ". status status status status .";
+    }
+    .panel { grid-template-columns: minmax(0, 1fr); padding-left: 56px; }
   }
   @media (max-width: 720px) {
     .wrap { padding: 20px 16px 48px; gap: 24px; }
     .top h1 { font-size: 24px; }
     .fresh { justify-items: start; text-align: left; }
-    .pipe { grid-template-columns: repeat(5, minmax(min-content, 1fr)); }
-    .pipe li { padding: 12px 6px 12px 8px; }
-    .pipe .lab { font-size: 12px; line-height: 1.3; min-height: 32px; align-items: flex-start; }
-    .pipe .lab svg { display: none; }
-    .pipe .val { font-size: 24px; }
-    .pipe .val small { font-size: 12px; margin-left: 2px; }
-    .pipe .sub { display: none; }
-    .pipe .sub.keep { display: block; line-height: 1.3; }
-    .row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "person time" "proof proof" "notes notes"; padding: 16px; gap: 12px 16px; }
-    .notes { grid-template-columns: 64px minmax(0, 1fr); }
-    .g-head { padding: 10px 16px; }
+    .summary { font-size: 18px; }
+    .funnel { grid-template-columns: minmax(0, 1fr); }
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    .step { grid-template-columns: 124px minmax(0, 1fr) 36px; grid-template-areas: "top bar val"; align-items: center; gap: 12px; padding: 10px 12px; min-height: 44px; }
+    .s-top { grid-area: top; }
+    .s-bar { grid-area: bar; margin: 0; }
+    .s-val { grid-area: val; font-size: 20px; text-align: right; }
+    .s-sub { display: none; }
+    .howto { padding: 16px; }
+    .howto ul { grid-template-columns: minmax(0, 1fr); }
     .waiting li { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; }
-    .waiting .btn { justify-self: start; }
+    .waiting .btn { justify-self: start; min-height: 44px; }
     .calm { padding: 16px; }
+    .search { flex-basis: 100%; max-width: none; }
+    .search input, .select, .chip { min-height: 44px; }
+    .ctl.sort { flex-basis: 100%; }
+    .segctl { flex: 1; }
+    .segctl button { flex: 1; min-height: 44px; padding: 6px 8px; }
+    .linkbtn { min-height: 44px; }
+    .row-btn {
+      grid-template-columns: 20px minmax(0, 1fr) auto 16px;
+      grid-template-areas: "ic who time ch" ". stage proof ." ". status status .";
+      gap: 6px 12px; padding: 14px 16px;
+    }
+    .r-proof { width: 84px; }
+    .g-head { padding: 10px 16px; }
+    .panel { padding: 0 16px 16px 48px; }
+    .facts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .facts dd { margin-bottom: 8px; }
     details.closed > summary { padding: 14px 16px; flex-wrap: wrap; }
     details.closed > summary .h { margin-left: 0; text-align: left; flex-basis: 100%; }
+    .old-head { padding: 10px 16px; }
     .old li { grid-template-columns: minmax(0, 1fr); padding: 12px 16px; }
     .old .right { white-space: normal; flex-wrap: wrap; }
   }
   @media (prefers-reduced-motion: reduce) {
-    details.msg > summary svg, details.closed > summary svg { transition: none; }
+    .r-ch svg, details.closed > summary svg { transition: none; }
   }
 </style>
 </head>
@@ -245,10 +341,36 @@
     <span id="fallback-text"></span>
   </p>
 
-  <section aria-labelledby="pipe-title">
-    <h2 class="sr" id="pipe-title">This round in numbers</h2>
-    <ol class="pipe" id="pipe"></ol>
-    <p class="rule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg><span id="rule"></span></p>
+  <section class="overview" aria-labelledby="pipe-title">
+    <h2 class="sr" id="pipe-title">Where things stand</h2>
+    <p class="summary" id="summary"></p>
+    <div class="funnel" id="funnel"></div>
+  </section>
+
+  <section class="howto" aria-labelledby="howto-title">
+    <h2 id="howto-title">How to read this</h2>
+    <ul>
+      <li>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h12l-4.5 5.5V13l-3-1.5v-3z"/></svg>
+        <span>Each step counts the people at that step right now. Click a step to show only them; click it again to show everyone.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>
+        <span>Click a person to open what they shared, what is missing, the next step, their latest activity and their links.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 8h3M6.5 8h3M11 8h3"/></svg>
+        <span>The three bars are the proof meter: typed claims, numbers, then ad account screenshots.
+          <span class="key" aria-hidden="true">
+            <span><i class="seg yes"></i>Yes</span><span><i class="seg partial"></i>Partial</span><span><i class="seg asked"></i>Asked</span><span><i class="seg refused"></i>Refused</span><span><i class="seg"></i>None</span>
+          </span>
+        </span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/></svg>
+        <span id="rule"></span>
+      </li>
+    </ul>
   </section>
 
   <section aria-labelledby="wait-title">
@@ -257,7 +379,32 @@
   </section>
 
   <section aria-labelledby="list-title">
-    <div class="sec-head"><h2 id="list-title">This round</h2><span class="n" id="list-n"></span></div>
+    <div class="sec-head"><h2 id="list-title">People in play</h2><span class="n" id="list-n"></span></div>
+    <div class="tools" role="search">
+      <label class="search">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+        <span class="sr">Search by name</span>
+        <input id="q" type="search" placeholder="Search by name" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="ctl sort">
+        <span id="sort-label">Sort</span>
+        <div class="segctl" id="sort" role="group" aria-labelledby="sort-label">
+          <button type="button" data-sort="stage">Stage</button>
+          <button type="button" data-sort="latest">Latest</button>
+          <button type="button" data-sort="proof">Proof</button>
+          <button type="button" data-sort="name">Name</button>
+        </div>
+      </div>
+      <label class="ctl">
+        <span class="sr">Country</span>
+        <select class="select" id="country"></select>
+      </label>
+      <button type="button" class="chip" id="ours" aria-pressed="false">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 13.5c.8-2.4 2.7-3.5 5-3.5s4.2 1.1 5 3.5"/></svg>
+        <span>Your move</span><span class="n" id="ours-n"></span>
+      </button>
+    </div>
+    <p class="showing" aria-live="polite"><span id="showing"></span><button type="button" class="linkbtn" id="clear" hidden>Clear filters</button></p>
     <div class="list" id="list"></div>
   </section>
 
@@ -266,13 +413,13 @@
       <summary>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>
         <span class="t">Earlier and closed</span><span class="n" id="closed-n"></span>
-        <span class="h">Agencies, earlier freelancers and declines. Not in the counts above.</span>
+        <span class="h">People who left this round, earlier agencies and freelancers. Not in any count above.</span>
       </summary>
-      <ul class="old" id="old"></ul>
+      <div id="old"></div>
     </details>
   </section>
 
-  <p class="foot">Data comes from data.json next to this page. This page checks for new data every 10 minutes while it is open.</p>
+  <p class="foot">Data comes from data.json next to this page. This page checks for new data every 10 minutes while it is open. Sort and filter choices are remembered in this browser only.</p>
 </main>
 
 <script type="application/json" id="fallback">
@@ -280,23 +427,25 @@
   "schemaVersion": 1,
   "help": {
     "howTo": "One change is one edit. Set updated to now on every write, even when nothing else changed. Counts on the page are worked out from candidates, so never store them. Times are ISO with the IST offset, for example 2026-11-27T12:00:00+05:30. Keep pay figures, employer names, emails and phone numbers off this file: it is public. No cost or spend figures either: describe numbers in words.",
-    "stage": "shortlisted (not contacted yet), contacted (invite or first message sent, no reply), replied, proof (ad account screenshots received), call (call booked)",
+    "stage": "shortlisted (not contacted yet), contacted (invite or first message sent, no reply), replied, proof (ad account screenshots received), call (call booked), picked (call done and Bhaskar's pick, passed to the partner for a decision), backup (call done, kept in reserve if a pick does not work out). Use exactly one of these seven words.",
     "outcome": "null while in play; dropped or declined when someone leaves this round (keep stage at the furthest step they reached)",
     "proof": "typed: yes or no. numbers: yes, partial or no. screenshots: no, asked, refused or yes",
     "callConditional": "On a candidate at stage call: true while the call is held on a condition (callCondition says which, for example needs screen share); it then counts as conditional, not confirmed. Set false or remove it once the condition is met",
     "decisions": "Only open decisions for Bhaskar. Each: id, candidate (a candidate id), title, detail, since. Empty list shows decisionsEmpty",
     "closed": "true for earlier rounds and closed contacts: shown collapsed at the bottom and left out of every count"
   },
-  "updated": "2026-11-27T12:37:35+05:30",
+  "updated": "2026-12-02T15:52:00+05:30",
   "round": {
     "title": "Independent buyers in India, the Philippines, Pakistan and Bangladesh",
     "started": "2026-11-26T18:00:00+05:30",
-    "shortlistNote": "10 plus 1 reserve",
+    "shortlistNote": "11 in the first batch, 8 more on 27 Nov from people who publish their own results",
     "callTarget": 3,
     "rule": "A call needs ad account screenshots that show channel, spend and cost per install for two or more named apps. Typed numbers alone are not enough."
   },
-  "decisions": [],
-  "decisionsEmpty": "Nothing waiting on you. Mano, Ashish and Miguel owe screenshots.",
+  "decisions": [
+    { "id": "mano-trial", "candidate": "mano", "title": "Mano: paid trial or not", "detail": "He cannot share screenshots and offers a walkthrough or a paid trial on one account; he also raised terms.", "since": "2026-11-27T12:30:00+05:30" }
+  ],
+  "decisionsEmpty": "Nothing waiting on you.",
   "candidates": [
     {
       "id": "ashish",
@@ -306,26 +455,14 @@
       "stage": "call",
       "callConditional": true,
       "callCondition": "needs screen share",
-      "status": "Tue 1 Dec, 2:30 PM IST, only if he shows the ad accounts live",
-      "outcome": null,
-      "proof": {
-        "typed": "yes",
-        "numbers": "yes",
-        "screenshots": "refused"
-      },
+      "status": "Call not held: no reply to the screen share request and the invite was never accepted",
+      "outcome": "dropped",
+      "proof": { "typed": "yes", "numbers": "yes", "screenshots": "refused" },
       "shared": "Typed cost per install ranges for three apps on Meta and Google: Final Front, Mashallah and Club Cooee.",
       "missing": "Ad account screenshots. He refused them, citing NDAs.",
-      "next": "Call Tue 1 Dec, 2:30 PM IST, kept only if he opens the ad accounts on a live screen share. Otherwise we skip it.",
-      "lastActivity": {
-        "at": "2026-11-27T11:55:00+05:30",
-        "text": "We asked him to open the ad accounts on a live screen share during the call."
-      },
-      "links": [
-        {
-          "label": "LinkedIn",
-          "href": "https://www.linkedin.com/in/ashish-kohli-a0626244/"
-        }
-      ],
+      "next": "None. Reopen only if he offers screenshots or a live screen share.",
+      "lastActivity": { "at": "2026-11-27T11:55:00+05:30", "text": "We asked him to open the ad accounts on a live screen share during the call." },
+      "links": [{ "label": "LinkedIn", "href": "https://www.linkedin.com/in/ashish-kohli-a0626244/" }],
       "closed": false
     },
     {
@@ -334,26 +471,14 @@
       "location": "Bengaluru, India",
       "about": "App UA on Apple Search Ads, Meta and Google",
       "stage": "replied",
-      "status": "Waiting on screenshots",
+      "status": "No screenshots; offers a walkthrough or a paid trial",
       "outcome": null,
-      "proof": {
-        "typed": "yes",
-        "numbers": "yes",
-        "screenshots": "asked"
-      },
-      "shared": "Detailed typed numbers for four subscription apps (Hoop, Purp, stats.fm, Case Tracker): spend, return on ad spend, channel mix and cost per acquired user.",
-      "missing": "Ad account screenshots for two apps.",
-      "next": "When the screenshots arrive, book a call. He raised terms; nothing is agreed.",
-      "lastActivity": {
-        "at": "2026-11-27T11:55:00+05:30",
-        "text": "We asked for ad account screenshots for two apps, with a call after."
-      },
-      "links": [
-        {
-          "label": "LinkedIn",
-          "href": "https://www.linkedin.com/in/manoram-growth/"
-        }
-      ],
+      "proof": { "typed": "yes", "numbers": "yes", "screenshots": "refused" },
+      "shared": "Detailed typed numbers for four subscription apps (Hoop, Purp, stats.fm, Case Tracker). No access to those accounts since leaving; offers a walkthrough call or a paid trial on one account.",
+      "missing": "Ad account screenshots (not possible).",
+      "next": "Bhaskar and the partner decide on his terms and the paid trial idea.",
+      "lastActivity": { "at": "2026-11-27T12:30:00+05:30", "text": "Replied: no account access; offered a walkthrough or a paid trial; raised terms again." },
+      "links": [{ "label": "LinkedIn", "href": "https://www.linkedin.com/in/manoram-growth/" }],
       "closed": false
     },
     {
@@ -361,27 +486,111 @@
       "name": "Miguel Cortez",
       "location": "Philippines",
       "about": "Freelance media buyer on Meta, Google, TikTok and Apple Search Ads",
-      "stage": "replied",
-      "status": "Waiting on screenshots",
+      "stage": "picked",
+      "status": "Call done; Bhaskar's pick, passed to the partner for a decision",
       "outcome": null,
-      "proof": {
-        "typed": "yes",
-        "numbers": "partial",
-        "screenshots": "asked"
-      },
-      "shared": "Seven apps named (Tolans, Quittr, Cal AI, Vibecode, Turbo AI, Customuse, Aragon AI). Says his cost per install is usually low, with no figures per app.",
-      "missing": "Channel and spend for each app, and ad account screenshots.",
-      "next": "When the screenshots arrive, book a short call. He raised terms; nothing is agreed.",
-      "lastActivity": {
-        "at": "2026-11-27T11:58:00+05:30",
-        "text": "We asked for ad account screenshots for two or three apps (Meta and Google, monthly spend, cost per install), with a call after."
-      },
-      "links": [
-        {
-          "label": "LinkedIn",
-          "href": "https://www.linkedin.com/in/migxibit/"
-        }
-      ],
+      "proof": { "typed": "yes", "numbers": "yes", "screenshots": "yes" },
+      "shared": "Seven apps named, plus a portfolio with real Meta Ads Manager screenshots, including two iOS app accounts at large daily spend (names cropped). No per app cost per install column.",
+      "missing": "Cost per install per app; he no longer has access to those accounts.",
+      "next": "The partner decides whether to speak with him or start him on a first account. He raised terms; nothing is agreed.",
+      "lastActivity": { "at": "2026-12-02T15:00:00+05:30", "text": "Call held with Bhaskar. Verdict: liked him; passed to the partner with his links and terms." },
+      "links": [{ "label": "LinkedIn", "href": "https://www.linkedin.com/in/migxibit/" }],
+      "closed": false
+    },
+    {
+      "id": "palkin",
+      "name": "Palkin Singla",
+      "location": "Ambala, India",
+      "about": "Independent app buyer; publishes her own Google Ads case studies",
+      "stage": "backup",
+      "status": "Call done; parked as a backup (hireable, not a strong pick)",
+      "outcome": null,
+      "proof": { "typed": "yes", "numbers": "yes", "screenshots": "yes" },
+      "shared": "Google Ads screenshots for two named apps on her own site (one client), and a Meta Ads Manager screenshot of seven app install campaigns for a separate project (names blurred). On the call: diverse work across lead generation and app installs, mostly Android; recently Google Ads for an EV charging station finder app and for one lead generation company, plus a couple of earlier apps. Works alone, end to end.",
+      "missing": "Depth at larger budgets and on iOS; mostly Android and small spend.",
+      "next": "Parked as a backup. Revisit if Miguel or Ashish do not work out.",
+      "lastActivity": { "at": "2026-12-01T21:00:00+05:30", "text": "She asked for an update; we replied that she is on our list and we will write back once an account fits." },
+      "links": [{ "label": "Case studies", "href": "https://palkin-singla.netlify.app/case-studies/google-ads/" }],
+      "closed": false
+    },
+    {
+      "id": "shivam",
+      "name": "Shivam Meena",
+      "location": "India",
+      "about": "Junior buyer; portfolio shows app campaign screenshots",
+      "stage": "replied",
+      "status": "No access to the accounts behind his screenshots",
+      "outcome": "dropped",
+      "proof": { "typed": "yes", "numbers": "partial", "screenshots": "refused" },
+      "shared": "Two Google Ads screenshots (one day view and one account view) and a cropped Meta view of two app install campaigns. Real accounts, but no app named; the Google account shows high cost per install and policy limits.",
+      "missing": "App name and countries, an uncropped Meta view with results and spend, and what happened with the Google policy limits.",
+      "next": "Nothing more to send.",
+      "lastActivity": { "at": "2026-11-28T17:40:00+05:30", "text": "Said the campaigns were from a past full time job he can no longer access; his current work is lead generation. Dropped with a polite hold." },
+      "links": [{ "label": "Portfolio", "href": "https://shivammeena7610-oss.github.io/" }],
+      "closed": false
+    },
+    {
+      "id": "masud",
+      "name": "Masud Parvez",
+      "location": "Bangladesh",
+      "about": "Google App Campaigns; published one named app case study",
+      "stage": "contacted",
+      "status": "Followed up, no reply yet",
+      "outcome": null,
+      "proof": { "typed": "yes", "numbers": "yes", "screenshots": "asked" },
+      "shared": "",
+      "missing": "Whether he takes freelance work beside his job, and screenshots.",
+      "next": "Wait for his answer; this was the one follow up.",
+      "lastActivity": { "at": "2026-12-02T15:45:00+05:30", "text": "Follow up sent by email." },
+      "links": [],
+      "closed": false
+    },
+    {
+      "id": "shashwat",
+      "name": "Shashwat Rai",
+      "location": "India",
+      "about": "App growth; names GyanApp and Rizzle",
+      "stage": "contacted",
+      "status": "Followed up, no reply yet",
+      "outcome": null,
+      "proof": { "typed": "yes", "numbers": "partial", "screenshots": "asked" },
+      "shared": "",
+      "missing": "Ad account screenshots.",
+      "next": "Wait for his screenshots; this was the one follow up.",
+      "lastActivity": { "at": "2026-12-02T15:45:00+05:30", "text": "Follow up sent by email." },
+      "links": [],
+      "closed": false
+    },
+    {
+      "id": "ansab",
+      "name": "Ansab Iqbal",
+      "location": "Pakistan",
+      "about": "Fiverr seller; Google App campaign screenshots for named apps",
+      "stage": "contacted",
+      "status": "Messaged on Fiverr, no reply yet",
+      "outcome": null,
+      "proof": { "typed": "yes", "numbers": "yes", "screenshots": "asked" },
+      "shared": "",
+      "missing": "Ad account screenshots, including Meta, and the countries targeted. Very cheap installs, so check install quality.",
+      "next": "Bhaskar watches his Fiverr inbox and passes on the reply.",
+      "lastActivity": { "at": "2026-11-27T22:20:00+05:30", "text": "Bhaskar messaged him on Fiverr asking for ad account screenshots." },
+      "links": [{ "label": "Fiverr profile", "href": "https://www.fiverr.com/ansabiqbal" }],
+      "closed": false
+    },
+    {
+      "id": "moeed",
+      "name": "Moeed Anjum",
+      "location": "Pakistan",
+      "about": "Fiverr seller; Google App campaigns",
+      "stage": "contacted",
+      "status": "Messaged on Fiverr, no reply yet",
+      "outcome": null,
+      "proof": { "typed": "yes", "numbers": "yes", "screenshots": "asked" },
+      "shared": "",
+      "missing": "Screenshots for named apps, including Meta, and whether his overview covers one account or several clients.",
+      "next": "Bhaskar watches his Fiverr inbox and passes on the reply.",
+      "lastActivity": { "at": "2026-11-27T22:20:00+05:30", "text": "Bhaskar messaged him on Fiverr asking for ad account screenshots." },
+      "links": [{ "label": "Fiverr profile", "href": "https://www.fiverr.com/moeedanjum" }],
       "closed": false
     },
     {
@@ -390,26 +599,94 @@
       "location": "Mumbai, India",
       "about": "App UA on Meta, Google and TikTok",
       "stage": "contacted",
-      "status": "Message sent, no reply yet",
+      "status": "Followed up, no reply yet",
       "outcome": null,
-      "proof": {
-        "typed": "no",
-        "numbers": "no",
-        "screenshots": "no"
-      },
+      "proof": { "typed": "no", "numbers": "no", "screenshots": "no" },
       "shared": "",
       "missing": "Apps, channels and cost per install.",
-      "next": "A follow up goes out from 29 Nov if he stays silent.",
-      "lastActivity": {
-        "at": "2026-11-26T21:46:00+05:30",
-        "text": "Accepted the invite; our first message went out."
-      },
-      "links": [
-        {
-          "label": "LinkedIn",
-          "href": "https://www.linkedin.com/in/mandarkarande/"
-        }
-      ],
+      "next": "Wait for his answer; this was the one follow up.",
+      "lastActivity": { "at": "2026-12-02T15:46:00+05:30", "text": "Follow up sent on LinkedIn." },
+      "links": [{ "label": "LinkedIn", "href": "https://www.linkedin.com/in/mandarkarande/" }],
+      "closed": false
+    },
+    {
+      "id": "harman",
+      "name": "Harman Singh",
+      "location": "Likely UAE",
+      "about": "Senior app buyer; portfolio with app install results on Google and Facebook",
+      "stage": "contacted",
+      "status": "Emailed, no reply yet",
+      "outcome": null,
+      "proof": { "typed": "yes", "numbers": "yes", "screenshots": "asked" },
+      "shared": "",
+      "missing": "Named apps and ad account screenshots; based outside the four target countries.",
+      "next": "Wait for his answer.",
+      "lastActivity": { "at": "2026-12-02T15:45:00+05:30", "text": "First email sent asking for apps, channels and cost per install." },
+      "links": [{ "label": "Portfolio", "href": "https://www.harmansingh.org/app-campaigns" }],
+      "closed": false
+    },
+    {
+      "id": "shivraj",
+      "name": "Shivraj Singh Shekhawat",
+      "location": "Jaipur, India",
+      "about": "Meta app install campaigns; open to work",
+      "stage": "contacted",
+      "status": "Emailed, no reply yet",
+      "outcome": null,
+      "proof": { "typed": "yes", "numbers": "yes", "screenshots": "yes" },
+      "shared": "A public post with a Meta Ads Manager screenshot of an app install campaign (app name blurred).",
+      "missing": "Named apps and larger budgets; mostly small spend so far.",
+      "next": "Wait for his answer.",
+      "lastActivity": { "at": "2026-12-02T15:50:00+05:30", "text": "First email sent asking for apps, channels and cost per install." },
+      "links": [{ "label": "LinkedIn", "href": "https://www.linkedin.com/in/shivraj-singh-shekhawat-a33b23332/" }],
+      "closed": false
+    },
+    {
+      "id": "shohel",
+      "name": "MD Shohel Rana",
+      "location": "Bangladesh",
+      "about": "Performance marketing on Meta and Google, including app installs",
+      "stage": "contacted",
+      "status": "Message sent, no reply yet",
+      "outcome": null,
+      "proof": { "typed": "no", "numbers": "partial", "screenshots": "no" },
+      "shared": "",
+      "missing": "Whether he takes freelance work beside his job, named apps and cost per install.",
+      "next": "Wait for his answer.",
+      "lastActivity": { "at": "2026-12-02T15:46:00+05:30", "text": "First message sent on LinkedIn." },
+      "links": [{ "label": "LinkedIn", "href": "https://www.linkedin.com/in/heyshohel/" }],
+      "closed": false
+    },
+    {
+      "id": "danielle",
+      "name": "Danielle Benito Tuddao",
+      "location": "Tuguegarao, Philippines",
+      "about": "Several years of app user acquisition on Google, Apple Search Ads and Meta",
+      "stage": "contacted",
+      "status": "Invite pending",
+      "outcome": null,
+      "proof": { "typed": "no", "numbers": "no", "screenshots": "no" },
+      "shared": "",
+      "missing": "Whether she takes freelance work, named apps and cost per install.",
+      "next": "First message once she accepts the invite.",
+      "lastActivity": { "at": "2026-12-02T15:48:00+05:30", "text": "LinkedIn invite sent." },
+      "links": [{ "label": "LinkedIn", "href": "https://www.linkedin.com/in/danielletuddao/" }],
+      "closed": false
+    },
+    {
+      "id": "adnan",
+      "name": "Muhammad Adnan",
+      "location": "Khyber Pakhtunkhwa, Pakistan",
+      "about": "Meta ads and Google App campaigns; posts app promotion results",
+      "stage": "contacted",
+      "status": "Invite pending",
+      "outcome": null,
+      "proof": { "typed": "no", "numbers": "no", "screenshots": "no" },
+      "shared": "",
+      "missing": "Named apps, channels and cost per install.",
+      "next": "First message once he accepts the invite.",
+      "lastActivity": { "at": "2026-12-02T15:52:00+05:30", "text": "LinkedIn invite sent." },
+      "links": [{ "label": "LinkedIn", "href": "https://www.linkedin.com/in/muhammad-adnan-395837434/" }],
       "closed": false
     },
     {
@@ -420,24 +697,12 @@
       "stage": "contacted",
       "status": "Invite pending",
       "outcome": null,
-      "proof": {
-        "typed": "no",
-        "numbers": "no",
-        "screenshots": "no"
-      },
+      "proof": { "typed": "no", "numbers": "no", "screenshots": "no" },
       "shared": "",
       "missing": "",
       "next": "When he accepts, our first message goes out and asks for his apps and cost per install.",
-      "lastActivity": {
-        "at": "2026-11-26T18:50:00+05:30",
-        "text": "LinkedIn invite sent."
-      },
-      "links": [
-        {
-          "label": "LinkedIn",
-          "href": "https://www.linkedin.com/in/muhammad-bilal-b3514356/"
-        }
-      ],
+      "lastActivity": { "at": "2026-11-26T18:50:00+05:30", "text": "LinkedIn invite sent." },
+      "links": [{ "label": "LinkedIn", "href": "https://www.linkedin.com/in/muhammad-bilal-b3514356/" }],
       "closed": false
     },
     {
@@ -446,26 +711,14 @@
       "location": "Pune, India",
       "about": "Mobile game marketing on Google App Campaigns and Meta",
       "stage": "contacted",
-      "status": "Invite pending",
+      "status": "Message sent, no reply yet",
       "outcome": null,
-      "proof": {
-        "typed": "no",
-        "numbers": "no",
-        "screenshots": "no"
-      },
+      "proof": { "typed": "no", "numbers": "no", "screenshots": "no" },
       "shared": "",
-      "missing": "",
-      "next": "When he accepts, our first message goes out and asks for his apps and cost per install.",
-      "lastActivity": {
-        "at": "2026-11-26T18:50:00+05:30",
-        "text": "LinkedIn invite sent."
-      },
-      "links": [
-        {
-          "label": "LinkedIn",
-          "href": "https://www.linkedin.com/in/pradipta-barik-8b462716/"
-        }
-      ],
+      "missing": "Apps, channels and cost per install.",
+      "next": "Wait for his answer.",
+      "lastActivity": { "at": "2026-12-02T15:49:00+05:30", "text": "Accepted the invite; our first message went out." },
+      "links": [{ "label": "LinkedIn", "href": "https://www.linkedin.com/in/pradipta-barik-8b462716/" }],
       "closed": false
     },
     {
@@ -476,24 +729,12 @@
       "stage": "contacted",
       "status": "Invite pending",
       "outcome": null,
-      "proof": {
-        "typed": "no",
-        "numbers": "no",
-        "screenshots": "no"
-      },
+      "proof": { "typed": "no", "numbers": "no", "screenshots": "no" },
       "shared": "",
       "missing": "",
       "next": "When he accepts, our first message goes out and asks for his apps and cost per install.",
-      "lastActivity": {
-        "at": "2026-11-26T18:50:00+05:30",
-        "text": "LinkedIn invite sent."
-      },
-      "links": [
-        {
-          "label": "LinkedIn",
-          "href": "https://www.linkedin.com/in/m-mudasir-b4889628b/"
-        }
-      ],
+      "lastActivity": { "at": "2026-11-26T18:50:00+05:30", "text": "LinkedIn invite sent." },
+      "links": [{ "label": "LinkedIn", "href": "https://www.linkedin.com/in/m-mudasir-b4889628b/" }],
       "closed": false
     },
     {
@@ -504,25 +745,13 @@
       "stage": "shortlisted",
       "status": "For you by hand on Upwork",
       "outcome": null,
-      "proof": {
-        "typed": "no",
-        "numbers": "no",
-        "screenshots": "no"
-      },
+      "proof": { "typed": "no", "numbers": "no", "screenshots": "no" },
       "shared": "",
       "missing": "Not contacted. She can only be reached with an Upwork client account.",
       "next": "Send the message below from your own Upwork client account.",
       "lastActivity": null,
-      "links": [
-        {
-          "label": "Upwork profile",
-          "href": "https://www.upwork.com/freelancers/aparnamp"
-        }
-      ],
-      "message": {
-        "label": "Upwork message",
-        "text": "Hi Aparna, I'm Bhaskar from cazyweb. With a partner agency we're launching a done for you paid user acquisition service for apps in the US and other markets, and we want an independent buyer to run the campaigns as a partner. We bring the app clients and handle sales and onboarding; you run the ads, paid for every app client we bring you. Could you share two or three apps you've worked on, with screenshots from the ad accounts showing the channel, spend and cost per install? Brand names can be blurred. Then I'll send over times for a short call."
-      },
+      "links": [{ "label": "Upwork profile", "href": "https://www.upwork.com/freelancers/aparnamp" }],
+      "message": { "label": "Upwork message", "text": "Hi Aparna, I'm Bhaskar from cazyweb. With a partner agency we're launching a done for you paid user acquisition service for apps in the US and other markets, and we want an independent buyer to run the campaigns as a partner. We bring the app clients and handle sales and onboarding; you run the ads, paid for every app client we bring you. Could you share two or three apps you've worked on, with screenshots from the ad accounts showing the channel, spend and cost per install? Brand names can be blurred. Then I'll send over times for a short call." },
       "closed": false
     },
     {
@@ -533,25 +762,13 @@
       "stage": "shortlisted",
       "status": "For you by hand on Twine",
       "outcome": null,
-      "proof": {
-        "typed": "no",
-        "numbers": "no",
-        "screenshots": "no"
-      },
+      "proof": { "typed": "no", "numbers": "no", "screenshots": "no" },
       "shared": "",
       "missing": "Not contacted. She can only be reached with a Twine account.",
       "next": "Send the message below with the Contact button on her Twine profile.",
       "lastActivity": null,
-      "links": [
-        {
-          "label": "Twine profile",
-          "href": "https://www.twine.net/somyajain"
-        }
-      ],
-      "message": {
-        "label": "Twine message",
-        "text": "Hi Somya, I'm Bhaskar from cazyweb. With a partner agency we're launching a done for you paid user acquisition service for apps in the US and other markets, and we want an independent buyer to run the campaigns as a partner. We bring the app clients and handle sales and onboarding; you run the ads, paid for every app client we bring you. Could you share two or three apps you've worked on, with screenshots from the ad accounts showing the channel, spend and cost per install? Brand names can be blurred. Then I'll send over times for a short call."
-      },
+      "links": [{ "label": "Twine profile", "href": "https://www.twine.net/somyajain" }],
+      "message": { "label": "Twine message", "text": "Hi Somya, I'm Bhaskar from cazyweb. With a partner agency we're launching a done for you paid user acquisition service for apps in the US and other markets, and we want an independent buyer to run the campaigns as a partner. We bring the app clients and handle sales and onboarding; you run the ads, paid for every app client we bring you. Could you share two or three apps you've worked on, with screenshots from the ad accounts showing the channel, spend and cost per install? Brand names can be blurred. Then I'll send over times for a short call." },
       "closed": false
     },
     {
@@ -562,24 +779,12 @@
       "stage": "replied",
       "status": "Could not share cost data",
       "outcome": "dropped",
-      "proof": {
-        "typed": "yes",
-        "numbers": "no",
-        "screenshots": "refused"
-      },
+      "proof": { "typed": "yes", "numbers": "no", "screenshots": "refused" },
       "shared": "Seven Google Play app links.",
       "missing": "Channel, cost per install and screenshots.",
       "next": "Nothing more to send.",
-      "lastActivity": {
-        "at": "2026-11-27T11:42:00+05:30",
-        "text": "Replied thanks to our hold message. Dropped 27 Nov after saying he cannot share cost data."
-      },
-      "links": [
-        {
-          "label": "LinkedIn",
-          "href": "https://www.linkedin.com/in/sunil-g-patel-03398458/"
-        }
-      ],
+      "lastActivity": { "at": "2026-11-27T11:42:00+05:30", "text": "Replied thanks to our hold message. Dropped 27 Nov after saying he cannot share cost data." },
+      "links": [{ "label": "LinkedIn", "href": "https://www.linkedin.com/in/sunil-g-patel-03398458/" }],
       "closed": false
     },
     {
@@ -590,224 +795,100 @@
       "stage": "replied",
       "status": "Said no after our first message",
       "outcome": "declined",
-      "proof": {
-        "typed": "no",
-        "numbers": "no",
-        "screenshots": "no"
-      },
+      "proof": { "typed": "no", "numbers": "no", "screenshots": "no" },
       "shared": "",
       "missing": "",
       "next": "Nothing more to send.",
-      "lastActivity": {
-        "at": "2026-11-26T22:23:00+05:30",
-        "text": "Declined after our first message."
-      },
-      "links": [
-        {
-          "label": "LinkedIn",
-          "href": "https://www.linkedin.com/in/digital-devd/"
-        }
-      ],
+      "lastActivity": { "at": "2026-11-26T22:23:00+05:30", "text": "Declined after our first message." },
+      "links": [{ "label": "LinkedIn", "href": "https://www.linkedin.com/in/digital-devd/" }],
       "closed": false
     },
     {
-      "id": "studiomosaic",
-      "name": "Studio Mosaic",
-      "location": "New Delhi, India",
-      "about": "Agency",
+      "id": "studiomosaic", "name": "Studio Mosaic", "location": "New Delhi, India", "about": "Agency",
       "status": "Raised terms; our reply went out 26 Nov, no answer since",
-      "lastActivity": {
-        "at": "2026-11-26T18:20:00+05:30",
-        "text": ""
-      },
-      "links": [
-        {
-          "label": "Website",
-          "href": "https://studiomosaicapps.com/"
-        }
-      ],
+      "lastActivity": { "at": "2026-11-26T18:20:00+05:30", "text": "" },
+      "links": [{ "label": "Website", "href": "https://studiomosaicapps.com/" }],
       "closed": true
     },
     {
-      "id": "samet",
-      "name": "Samet Durgun",
-      "location": "Berlin, Germany",
-      "about": "Independent",
+      "id": "samet", "name": "Samet Durgun", "location": "Berlin, Germany", "about": "Independent",
       "status": "Declined: our volume model did not fit him",
-      "lastActivity": {
-        "at": "2026-11-24T18:00:00+05:30",
-        "text": ""
-      },
+      "lastActivity": { "at": "2026-11-24T18:00:00+05:30", "text": "" },
       "links": [],
       "closed": true
     },
     {
-      "id": "pat",
-      "name": "Pat Gibson",
-      "location": "Columbus, US",
-      "about": "Independent",
+      "id": "pat", "name": "Pat Gibson", "location": "Columbus, US", "about": "Independent",
       "status": "Declined and cancelled the 25 Nov call",
-      "lastActivity": {
-        "at": "2026-11-25T12:00:00+05:30",
-        "text": ""
-      },
+      "lastActivity": { "at": "2026-11-25T12:00:00+05:30", "text": "" },
       "links": [],
       "closed": true
     },
     {
-      "id": "theo",
-      "name": "Théo Maupilé",
-      "location": "France",
-      "about": "Independent",
+      "id": "theo", "name": "Théo Maupilé", "location": "France", "about": "Independent",
       "status": "Declined: the pricing model did not fit him",
-      "lastActivity": {
-        "at": "2026-11-25T12:00:00+05:30",
-        "text": ""
-      },
-      "links": [
-        {
-          "label": "Website",
-          "href": "https://theomaupile.com/en/industry/mobile-apps/"
-        }
-      ],
+      "lastActivity": { "at": "2026-11-25T12:00:00+05:30", "text": "" },
+      "links": [{ "label": "Website", "href": "https://theomaupile.com/en/industry/mobile-apps/" }],
       "closed": true
     },
     {
-      "id": "aperture",
-      "name": "Aperture",
-      "location": "London, UK",
-      "about": "Agency",
+      "id": "aperture", "name": "Aperture", "location": "London, UK", "about": "Agency",
       "status": "Emailed 23 Nov, no reply",
-      "lastActivity": {
-        "at": "2026-11-23T12:00:00+05:30",
-        "text": ""
-      },
-      "links": [
-        {
-          "label": "Website",
-          "href": "https://aperture.london/"
-        }
-      ],
+      "lastActivity": { "at": "2026-11-23T12:00:00+05:30", "text": "" },
+      "links": [{ "label": "Website", "href": "https://aperture.london/" }],
       "closed": true
     },
     {
-      "id": "shyftup",
-      "name": "ShyftUp",
-      "location": "San Francisco, US",
-      "about": "Agency",
+      "id": "shyftup", "name": "ShyftUp", "location": "San Francisco, US", "about": "Agency",
       "status": "Emailed 23 Nov, no reply",
-      "lastActivity": {
-        "at": "2026-11-23T12:00:00+05:30",
-        "text": ""
-      },
-      "links": [
-        {
-          "label": "Website",
-          "href": "https://www.shyftup.com/"
-        }
-      ],
+      "lastActivity": { "at": "2026-11-23T12:00:00+05:30", "text": "" },
+      "links": [{ "label": "Website", "href": "https://www.shyftup.com/" }],
       "closed": true
     },
     {
-      "id": "socialoutline",
-      "name": "The Social Outline",
-      "location": "UK",
-      "about": "Agency",
+      "id": "socialoutline", "name": "The Social Outline", "location": "UK", "about": "Agency",
       "status": "Email bounced; no other address found",
-      "lastActivity": {
-        "at": "2026-11-24T12:00:00+05:30",
-        "text": ""
-      },
-      "links": [
-        {
-          "label": "Website",
-          "href": "https://thesocialoutline.com/"
-        }
-      ],
+      "lastActivity": { "at": "2026-11-24T12:00:00+05:30", "text": "" },
+      "links": [{ "label": "Website", "href": "https://thesocialoutline.com/" }],
       "closed": true
     },
     {
-      "id": "kurve",
-      "name": "Kurve",
-      "location": "London, UK",
-      "about": "Agency",
+      "id": "kurve", "name": "Kurve", "location": "London, UK", "about": "Agency",
       "status": "Not contacted: contact form only",
       "lastActivity": null,
-      "links": [
-        {
-          "label": "Website",
-          "href": "https://kurve.co.uk/"
-        }
-      ],
+      "links": [{ "label": "Website", "href": "https://kurve.co.uk/" }],
       "closed": true
     },
     {
-      "id": "charles",
-      "name": "Charles Congiu",
-      "location": "Marseille, France",
-      "about": "Independent",
+      "id": "charles", "name": "Charles Congiu", "location": "Marseille, France", "about": "Independent",
       "status": "LinkedIn invite pending since 24 Nov",
-      "lastActivity": {
-        "at": "2026-11-24T12:00:00+05:30",
-        "text": ""
-      },
-      "links": [
-        {
-          "label": "LinkedIn",
-          "href": "https://www.linkedin.com/in/charles-congiu/"
-        }
-      ],
+      "lastActivity": { "at": "2026-11-24T12:00:00+05:30", "text": "" },
+      "links": [{ "label": "LinkedIn", "href": "https://www.linkedin.com/in/charles-congiu/" }],
       "closed": true
     },
     {
-      "id": "juan",
-      "name": "Juan Ignacio Vieytes",
-      "location": "Valencia, Spain",
-      "about": "Independent",
+      "id": "juan", "name": "Juan Ignacio Vieytes", "location": "Valencia, Spain", "about": "Independent",
       "status": "LinkedIn invite pending since 24 Nov",
-      "lastActivity": {
-        "at": "2026-11-24T12:00:00+05:30",
-        "text": ""
-      },
-      "links": [
-        {
-          "label": "LinkedIn",
-          "href": "https://www.linkedin.com/in/juan-ignacio-vieytes-bba012125/"
-        }
-      ],
+      "lastActivity": { "at": "2026-11-24T12:00:00+05:30", "text": "" },
+      "links": [{ "label": "LinkedIn", "href": "https://www.linkedin.com/in/juan-ignacio-vieytes-bba012125/" }],
       "closed": true
     },
     {
-      "id": "mithun",
-      "name": "Mithun",
-      "location": "",
-      "about": "LinkedIn contact",
+      "id": "mithun", "name": "Mithun", "location": "", "about": "LinkedIn contact",
       "status": "LinkedIn invite pending since 20 Nov",
-      "lastActivity": {
-        "at": "2026-11-20T12:00:00+05:30",
-        "text": ""
-      },
+      "lastActivity": { "at": "2026-11-20T12:00:00+05:30", "text": "" },
       "links": [],
       "closed": true
     },
     {
-      "id": "vishal",
-      "name": "Vishal",
-      "location": "",
-      "about": "LinkedIn contact",
+      "id": "vishal", "name": "Vishal", "location": "", "about": "LinkedIn contact",
       "status": "LinkedIn invite pending since 20 Nov",
-      "lastActivity": {
-        "at": "2026-11-20T12:00:00+05:30",
-        "text": ""
-      },
+      "lastActivity": { "at": "2026-11-20T12:00:00+05:30", "text": "" },
       "links": [],
       "closed": true
     },
     {
-      "id": "julie",
-      "name": "Julie Tonna",
-      "location": "Marseille, France",
-      "about": "Independent",
+      "id": "julie", "name": "Julie Tonna", "location": "Marseille, France", "about": "Independent",
       "status": "Out of scope for this round; not contacted",
       "lastActivity": null,
       "links": [],
@@ -819,34 +900,41 @@
 <script>
 (function () {
   'use strict';
+  // Stage words, in pipeline order. "pipe" steps lead to a call; "out" steps are the call outcomes.
   var STAGES = [
-    { id: 'shortlisted', label: 'Shortlisted' },
-    { id: 'contacted', label: 'Contacted' },
-    { id: 'replied', label: 'Replied' },
-    { id: 'proof', label: 'Proof received' },
-    { id: 'call', label: 'Call booked' }
+    { id: 'shortlisted', label: 'Shortlisted', group: 'pipe', sub: 'not contacted yet', phrase: 'not contacted yet', icon: 'dash' },
+    { id: 'contacted', label: 'Contacted', group: 'pipe', sub: 'no reply yet', phrase: 'waiting on a reply', icon: 'quarter' },
+    { id: 'replied', label: 'Replied', group: 'pipe', sub: 'no screenshots in', phrase: 'replied with no screenshots in', icon: 'half' },
+    { id: 'proof', label: 'Proof in', group: 'pipe', sub: 'screenshots received', phrase: 'with screenshots in', icon: 'three' },
+    { id: 'call', label: 'Call booked', group: 'pipe', sub: 'call to hold', phrase: 'with a call booked', icon: 'full' },
+    { id: 'picked', label: 'Picked', group: 'out', sub: 'with the partner', phrase: 'picked', icon: 'check' },
+    { id: 'backup', label: 'Backup', group: 'out', sub: 'kept in reserve', phrase: 'on backup', icon: 'pause' }
   ];
-  var STAGE_INDEX = {};
-  STAGES.forEach(function (s, i) { STAGE_INDEX[s.id] = i; });
+  var UNKNOWN = { id: 'unknown', label: 'Unknown stage', group: 'out', sub: 'check data.json', phrase: 'with an unknown stage', icon: 'ring' };
+  var BY_STAGE = {};
+  STAGES.concat([UNKNOWN]).forEach(function (s) { BY_STAGE[s.id] = s; });
+  // Furthest first: picked, backup, call, proof, replied, contacted, shortlisted.
+  var RANK = { shortlisted: 1, contacted: 2, replied: 3, proof: 4, call: 5, backup: 6, picked: 7, unknown: 0 };
+  var SUMMARY_ORDER = ['picked', 'backup', 'call', 'proof', 'replied', 'contacted', 'shortlisted', 'unknown'];
+  var COUNTRIES = ['India', 'Philippines', 'Pakistan', 'Bangladesh'];
+  var SORTS = { stage: 1, latest: 1, proof: 1, name: 1 };
   var PROOF_KEYS = [
     { key: 'typed', label: 'Typed', ok: ['yes', 'no'] },
     { key: 'numbers', label: 'Numbers', ok: ['yes', 'partial', 'no'] },
     { key: 'screenshots', label: 'Screenshots', ok: ['yes', 'asked', 'refused', 'no'] }
   ];
   var STATE_WORD = { yes: 'Yes', partial: 'Partial', asked: 'Asked', refused: 'Refused', no: 'None', unknown: 'Unknown' };
-  var GROUPS = [
-    { id: 'ready', title: 'Proof in, ready for a call', icon: 'full' },
-    { id: 'proof', title: 'Replied, waiting on their proof', icon: 'half' },
-    { id: 'reply', title: 'Contacted, waiting on a reply', icon: 'quarter' },
-    { id: 'notyet', title: 'Not contacted yet', icon: 'ring' },
-    { id: 'out', title: 'Out of this round', icon: 'cross' },
-    { id: 'check', title: 'Check data.json: unknown stage', icon: 'ring' }
-  ];
+  var PROOF_POINTS = { typed: { yes: 1 }, numbers: { yes: 2, partial: 1 }, screenshots: { yes: 4, asked: 0.5 } };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var STALE_MIN = 120;
-  var current = null;
-  var scrolledToHash = false;
+  var PREF_KEY = 'mediaBuyerTracker.v6';
 
+  var state = { sort: 'stage', stage: null, country: 'all', ours: false, q: '', open: {} };
+  var current = null;
+  var model = null;
+  var hashDone = false;
+
+  // ---------- small helpers ----------
   var SVG_NS = 'http://www.w3.org/2000/svg';
   function svg(parts, box) {
     var s = document.createElementNS(SVG_NS, 'svg');
@@ -861,19 +949,29 @@
     return s;
   }
   var C_GREEN = '#1d6b50', C_AMBER = '#c27c0e', C_GREY = '#8a8a94', C_INK = '#3f3f46';
-  function stageIcon(kind) {
-    function ring(c) { return ['circle', { cx: 8, cy: 8, r: 6, stroke: c, 'stroke-width': 1.6 }]; }
+  function icon(kind) {
+    function ring(c, dash) {
+      var a = { cx: 8, cy: 8, r: 6, stroke: c, 'stroke-width': 1.6 };
+      if (dash) a['stroke-dasharray'] = '2.4 2';
+      return ['circle', a];
+    }
+    if (kind === 'check') return svg([['circle', { cx: 8, cy: 8, r: 7, fill: C_GREEN }], ['path', { d: 'm5 8.2 2 2 4-4.2', stroke: '#ffffff', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }]]);
+    if (kind === 'pause') return svg([ring(C_INK), ['path', { d: 'M6.6 5.6v4.8M9.4 5.6v4.8', stroke: C_INK, 'stroke-width': 1.6, 'stroke-linecap': 'round' }]]);
     if (kind === 'full') return svg([ring(C_GREEN), ['circle', { cx: 8, cy: 8, r: 3.2, fill: C_GREEN }]]);
+    if (kind === 'three') return svg([ring(C_GREEN), ['path', { d: 'M8 4.8a3.2 3.2 0 1 1 -3.2 3.2H8z', fill: C_GREEN }]]);
     if (kind === 'half') return svg([ring(C_AMBER), ['path', { d: 'M8 4.8a3.2 3.2 0 0 1 0 6.4z', fill: C_AMBER }]]);
     if (kind === 'quarter') return svg([ring(C_INK), ['path', { d: 'M8 4.8a3.2 3.2 0 0 1 3.2 3.2H8z', fill: C_INK }]]);
     if (kind === 'cross') return svg([ring(C_GREY), ['path', { d: 'M6 6l4 4M10 6l-4 4', stroke: C_GREY, 'stroke-width': 1.6, 'stroke-linecap': 'round' }]]);
-    return svg([ring(C_GREY)]);
+    if (kind === 'held') return svg([ring(C_AMBER), ['path', { d: 'M8 4.8a3.2 3.2 0 0 1 0 6.4z', fill: C_AMBER }]]);
+    if (kind === 'dash') return svg([ring(C_GREY, true)]);
+    return svg([ring(C_AMBER)]);
   }
-  var STAGE_ICON = { shortlisted: 'ring', contacted: 'quarter', replied: 'half', proof: 'full', call: 'full' };
   function chevron() {
     return svg([['path', { d: 'm6 4 4 4-4 4', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }]]);
   }
-
+  function extIcon() {
+    return svg([['path', { d: 'M6 3h7v7M13 3 6.5 9.5M11 9.5V13H3V5h3.5', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }]]);
+  }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -886,6 +984,11 @@
     if (typeof v !== 'string') return null;
     var t = Date.parse(v);
     return isNaN(t) ? null : new Date(t);
+  }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  function norm(s) {
+    s = String(s || '').toLowerCase();
+    return s.normalize ? s.normalize('NFD').replace(/[̀-ͯ]/g, '') : s;
   }
 
   // Times always show in IST, whatever the viewer's own clock says.
@@ -905,50 +1008,74 @@
     var days = Math.floor(h / 24);
     return days === 1 ? '1 day ago' : days + ' days ago';
   }
-  function relSpan(d) {
-    var s = el('span', 'rel', ago(d));
-    s.setAttribute('data-at', String(d.getTime()));
-    return s;
-  }
 
   function valid(d) {
     return !!(d && typeof d === 'object' && parseTime(d.updated) && Array.isArray(d.candidates));
   }
 
+  // ---------- derived facts ----------
+  function stageKey(c) { return Object.prototype.hasOwnProperty.call(RANK, c.stage) && c.stage !== 'unknown' ? c.stage : 'unknown'; }
+  function isHeld(c) { return c.stage === 'call' && c.callConditional === true; }
   function proofState(c, key, ok) {
     var v = c.proof && typeof c.proof === 'object' ? c.proof[key] : undefined;
     if (v === true) v = 'yes';
     if (v === false || v === undefined || v === null || v === '') v = 'no';
     return ok.indexOf(v) === -1 ? 'unknown' : v;
   }
-  function hasScreens(c) { return proofState(c, 'screenshots', PROOF_KEYS[2].ok) === 'yes'; }
-
-  function groupOf(c) {
-    if (c.outcome === 'dropped' || c.outcome === 'declined') return 'out';
-    if (!(c.stage in STAGE_INDEX)) return 'check';
-    if (c.stage === 'shortlisted') return 'notyet';
-    if (c.stage === 'contacted') return 'reply';
-    if (hasScreens(c) || c.stage === 'proof') return 'ready';
-    return 'proof';
+  function proofScore(c) {
+    return PROOF_KEYS.reduce(function (sum, p) { return sum + (PROOF_POINTS[p.key][proofState(c, p.key, p.ok)] || 0); }, 0);
+  }
+  function lastTime(c) {
+    var t = c.lastActivity && parseTime(c.lastActivity.at);
+    return t ? t.getTime() : 0;
+  }
+  function countryOf(c) {
+    var loc = str(c.location);
+    for (var i = 0; i < COUNTRIES.length; i++) if (loc.indexOf(COUNTRIES[i]) !== -1) return COUNTRIES[i];
+    return 'Other';
   }
 
-  // Counts are people who reached each step this round; proof counts screenshots only;
-  // calls count only people still in play (a dropped or declined call is not booked), and a call
-  // held on a condition (callConditional) counts as conditional, never as confirmed.
-  function isHeld(c) { return c.stage === 'call' && c.callConditional === true; }
-  function counts(active) {
-    var out = { shortlisted: active.length, contacted: 0, replied: 0, proof: 0, call: 0, held: 0 };
-    active.forEach(function (c) {
-      var i = STAGE_INDEX[c.stage];
-      if (i === undefined) return;
-      if (i >= 1) out.contacted++;
-      if (i >= 2) out.replied++;
-      if (hasScreens(c) || c.stage === 'proof') out.proof++;
-      if (c.stage === 'call' && !c.outcome) { if (isHeld(c)) out.held++; else out.call++; }
+  function buildModel(d) {
+    var named = d.candidates.filter(function (c) { return c && typeof c === 'object' && str(c.id) && str(c.name); });
+    var m = { active: [], left: [], earlier: [], byId: {}, ours: {}, decisions: [], counts: {}, held: 0, countries: {} };
+    named.forEach(function (c) {
+      m.byId[c.id] = c;
+      if (c.closed === true) m.earlier.push(c);
+      else if (c.outcome === 'dropped' || c.outcome === 'declined') m.left.push(c);
+      else m.active.push(c);
     });
-    return out;
+    m.decisions = Array.isArray(d.decisions) ? d.decisions.filter(function (x) { return x && str(x.title); }) : [];
+    m.decisions.forEach(function (x) { if (m.byId[x.candidate] && m.active.indexOf(m.byId[x.candidate]) !== -1) m.ours[x.candidate] = true; });
+    STAGES.concat([UNKNOWN]).forEach(function (s) { m.counts[s.id] = 0; });
+    m.active.forEach(function (c) {
+      var k = stageKey(c);
+      m.counts[k]++;
+      if (isHeld(c)) m.held++;
+      if (k === 'shortlisted') m.ours[c.id] = true;
+      var ctry = countryOf(c);
+      m.countries[ctry] = (m.countries[ctry] || 0) + 1;
+    });
+    return m;
   }
 
+  // ---------- preferences (this browser only) ----------
+  function loadPrefs() {
+    try {
+      var p = JSON.parse(window.localStorage.getItem(PREF_KEY) || 'null');
+      if (!p || typeof p !== 'object') return;
+      if (SORTS[p.sort]) state.sort = p.sort;
+      if (typeof p.stage === 'string' && BY_STAGE[p.stage]) state.stage = p.stage;
+      if (typeof p.country === 'string') state.country = p.country;
+      state.ours = p.ours === true;
+    } catch (e) { /* storage blocked: defaults stay */ }
+  }
+  function savePrefs() {
+    try {
+      window.localStorage.setItem(PREF_KEY, JSON.stringify({ sort: state.sort, stage: state.stage, country: state.country, ours: state.ours }));
+    } catch (e) { /* storage blocked: choices last for this visit only */ }
+  }
+
+  // ---------- render: header, summary, steps ----------
   function renderHeader(d) {
     var r = d.round || {};
     document.getElementById('round-title').textContent = str(r.title) ? 'This round: ' + str(r.title) : '';
@@ -960,40 +1087,86 @@
     document.getElementById('fresh-sub').textContent = stale
       ? 'Over 2 hours old. The hourly update may have stopped.'
       : 'Rewritten by the autopilot every hour.';
+    document.getElementById('rule').textContent = str(r.rule) || 'A call needs ad account screenshots.';
   }
 
-  function renderPipe(d, active) {
-    var n = counts(active);
-    var r = d.round || {};
-    var target = typeof r.callTarget === 'number' ? r.callTarget : null;
-    var subs = {
-      shortlisted: str(r.shortlistNote) || 'this round',
-      contacted: 'of ' + n.shortlisted + ' shortlisted',
-      replied: 'of ' + n.contacted + ' contacted',
-      proof: 'ad account screenshots',
-      call: n.held ? n.held + ' conditional' : (target ? 'target ' + target + ' calls' : 'this round')
-    };
-    var ol = document.getElementById('pipe');
-    ol.textContent = '';
-    STAGES.forEach(function (s) {
-      var li = el('li', n[s.id] === 0 ? 'zero' : '');
-      var lab = el('span', 'lab');
-      lab.appendChild(stageIcon(STAGE_ICON[s.id]));
-      lab.appendChild(document.createTextNode(s.id === 'call' ? 'Calls confirmed' : s.label));
-      var val = el('span', 'val', n[s.id]);
-      if (s.id === 'call' && target) val.appendChild(el('small', null, 'of ' + target));
-      li.appendChild(lab);
-      li.appendChild(val);
-      li.appendChild(el('span', s.id === 'call' && n.held ? 'sub keep' : 'sub', subs[s.id]));
-      ol.appendChild(li);
+  function renderSummary() {
+    var p = document.getElementById('summary');
+    p.textContent = '';
+    var parts = SUMMARY_ORDER.filter(function (id) { return model.counts[id] > 0; });
+    if (!parts.length) {
+      p.appendChild(document.createTextNode('No one is in play this round yet.'));
+    } else {
+      p.appendChild(document.createTextNode('Where things stand: '));
+      parts.forEach(function (id, i) {
+        if (i > 0) p.appendChild(document.createTextNode(i === parts.length - 1 ? ' and ' : ', '));
+        p.appendChild(el('b', null, model.counts[id]));
+        p.appendChild(document.createTextNode(' ' + BY_STAGE[id].phrase));
+      });
+      p.appendChild(document.createTextNode('.'));
+    }
+    var sub = [plural(model.active.length, 'person', 'people') + ' in play this round.'];
+    if (model.decisions.length) sub.push(plural(model.decisions.length, 'decision', 'decisions') + ' waiting on you.');
+    sub.push(plural(model.left.length, 'person', 'people') + ' left this round and ' + plural(model.earlier.length, 'earlier contact', 'earlier contacts') + ' sit in Earlier and closed.');
+    p.appendChild(el('span', 'sub', sub.join(' ')));
+  }
+
+  function step(s) {
+    var n = model.counts[s.id];
+    var max = Math.max.apply(null, STAGES.map(function (x) { return model.counts[x.id]; }).concat([1]));
+    var b = el('button', 'step ' + s.id + (n === 0 ? ' zero' : ''));
+    b.type = 'button';
+    b.setAttribute('data-stage', s.id);
+    b.setAttribute('data-count', String(n));
+    b.setAttribute('data-key', 'step:' + s.id);
+    b.setAttribute('aria-pressed', state.stage === s.id ? 'true' : 'false');
+    b.setAttribute('aria-label', s.label + ': ' + plural(n, 'person', 'people') + ', ' + s.sub + '. ' + (state.stage === s.id ? 'Showing only them; click to show everyone.' : 'Click to show only them.'));
+    var top = el('span', 's-top');
+    top.appendChild(icon(s.icon));
+    top.appendChild(el('span', null, s.label));
+    b.appendChild(top);
+    b.appendChild(el('span', 's-val', n));
+    var subText = s.sub, keep = false;
+    if (s.id === 'call' && model.held) { subText = model.held + ' on a condition'; keep = true; }
+    b.appendChild(el('span', 's-sub' + (keep ? ' keep' : ''), subText));
+    var bar = el('span', 's-bar');
+    var fill = el('span', 's-fill');
+    fill.style.width = (n === 0 ? 0 : Math.max(4, Math.round((n / max) * 100))) + '%';
+    bar.appendChild(fill);
+    b.appendChild(bar);
+    b.addEventListener('click', function () {
+      state.stage = state.stage === s.id ? null : s.id;
+      update();
     });
-    document.getElementById('rule').textContent = str(r.rule);
+    return b;
   }
 
-  function renderWaiting(d, byId) {
+  function renderFunnel() {
+    var box = document.getElementById('funnel');
+    box.textContent = '';
+    var groups = [
+      { title: 'Pipeline, from first contact to a call', items: STAGES.filter(function (s) { return s.group === 'pipe'; }) },
+      { title: 'After the call', items: STAGES.filter(function (s) { return s.group === 'out'; }) }
+    ];
+    if (model.counts.unknown > 0) groups[1].items = groups[1].items.concat([UNKNOWN]);
+    groups.forEach(function (g) {
+      var fg = el('div', 'fgroup');
+      fg.appendChild(el('p', 'fg-label', g.title));
+      var steps = el('div', 'steps');
+      steps.style.setProperty('--n', String(g.items.length));
+      steps.setAttribute('role', 'group');
+      steps.setAttribute('aria-label', g.title + '. Click a step to filter the list.');
+      g.items.forEach(function (s) { steps.appendChild(step(s)); });
+      fg.appendChild(steps);
+      box.appendChild(fg);
+    });
+  }
+
+  // ---------- render: waiting on you ----------
+  function renderWaiting(d) {
     var box = document.getElementById('waiting');
     box.textContent = '';
-    var list = Array.isArray(d.decisions) ? d.decisions.filter(function (x) { return x && str(x.title); }) : [];
+    var list = model.decisions;
     document.getElementById('wait-n').textContent = String(list.length);
     box.classList.toggle('has', list.length > 0);
     if (!list.length) {
@@ -1012,11 +1185,13 @@
       var detail = [str(x.detail), since ? 'Since ' + fmtIST(since) + ' IST.' : ''].filter(Boolean).join(' ');
       if (detail) text.appendChild(el('div', 'd', detail));
       li.appendChild(text);
-      var who = byId[x.candidate];
+      var who = model.byId[x.candidate];
       if (who) {
         var a = el('a', 'btn', 'Open ' + who.name.split(' ')[0]);
         a.href = '#c-' + who.id;
+        a.setAttribute('data-key', 'wait:' + x.candidate);
         a.appendChild(chevron());
+        a.addEventListener('click', function (e) { e.preventDefault(); openPerson(who.id); });
         li.appendChild(a);
       }
       ul.appendChild(li);
@@ -1024,31 +1199,65 @@
     box.appendChild(ul);
   }
 
-  function linkRow(links) {
-    var box = el('div', 'links');
-    (Array.isArray(links) ? links : []).forEach(function (l) {
-      var href = l && safeHref(l.href);
-      if (!href) return;
-      var a = el('a', null, str(l.label) || 'Profile');
-      a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      a.appendChild(svg([['path', { d: 'M6 3h7v7M13 3 6.5 9.5M11 9.5V13H3V5h3.5', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }]]));
-      box.appendChild(a);
+  // ---------- render: toolbar ----------
+  function filtersOn() { return !!(state.stage || state.country !== 'all' || state.ours || state.q); }
+
+  function renderTools() {
+    document.querySelectorAll('#sort button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-sort') === state.sort ? 'true' : 'false');
     });
-    return box.childNodes.length ? box : null;
+    var sel = document.getElementById('country');
+    sel.textContent = '';
+    var all = el('option', null, 'All countries');
+    all.value = 'all';
+    sel.appendChild(all);
+    COUNTRIES.concat(['Other']).forEach(function (c) {
+      var n = model.countries[c] || 0;
+      if (!n && state.country !== c) return;
+      var o = el('option', null, c + ' (' + n + ')');
+      o.value = c;
+      sel.appendChild(o);
+    });
+    sel.value = state.country;
+    if (sel.value !== state.country) { state.country = 'all'; sel.value = 'all'; }
+    var ours = document.getElementById('ours');
+    ours.setAttribute('aria-pressed', state.ours ? 'true' : 'false');
+    document.getElementById('ours-n').textContent = String(Object.keys(model.ours).length);
+    var q = document.getElementById('q');
+    if (q.value !== state.q) q.value = state.q;
   }
 
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
-    return Promise.reject(new Error('no clipboard'));
+  // ---------- render: list ----------
+  function matches(c) {
+    if (state.stage && stageKey(c) !== state.stage) return false;
+    if (state.country !== 'all' && countryOf(c) !== state.country) return false;
+    if (state.ours && !model.ours[c.id]) return false;
+    if (state.q && norm(c.name).indexOf(norm(state.q)) === -1) return false;
+    return true;
+  }
+  function byLatest(a, b) { return lastTime(b) - lastTime(a); }
+  function byStage(a, b) { return (RANK[stageKey(b)] - RANK[stageKey(a)]) || byLatest(a, b); }
+  function sorter() {
+    if (state.sort === 'latest') return function (a, b) { return byLatest(a, b) || a.name.localeCompare(b.name); };
+    if (state.sort === 'proof') return function (a, b) { return (proofScore(b) - proofScore(a)) || byStage(a, b); };
+    if (state.sort === 'name') return function (a, b) { return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }); };
+    return byStage;
   }
 
-  function meter(c) {
-    var wrap = el('div', 'proof');
-    var empty = PROOF_KEYS.every(function (p) { return proofState(c, p.key, p.ok) === 'no'; });
-    if (empty) {
-      wrap.appendChild(el('p', 'proof-none', 'Nothing shared yet'));
-      return wrap;
-    }
+  function miniMeter(c) {
+    var m = el('span', 'mini');
+    var words = [];
+    PROOF_KEYS.forEach(function (p) {
+      var st = proofState(c, p.key, p.ok);
+      m.appendChild(el('span', 'seg ' + st));
+      words.push(p.label.toLowerCase() + ' ' + STATE_WORD[st].toLowerCase());
+    });
+    var wrap = el('span', 'r-proof');
+    wrap.appendChild(m);
+    wrap.appendChild(el('span', 'sr', 'Proof: ' + words.join(', ')));
+    return wrap;
+  }
+  function fullMeter(c) {
     var m = el('div', 'meter');
     var words = [];
     PROOF_KEYS.forEach(function (p) { m.appendChild(el('span', 'seg ' + proofState(c, p.key, p.ok))); });
@@ -1062,51 +1271,67 @@
     });
     m.setAttribute('role', 'img');
     m.setAttribute('aria-label', 'Proof: ' + words.join(', '));
-    wrap.appendChild(m);
-    return wrap;
+    return m;
+  }
+  function linkRow(links) {
+    var box = el('div', 'links');
+    (Array.isArray(links) ? links : []).forEach(function (l) {
+      var href = l && safeHref(l.href);
+      if (!href) return;
+      var a = el('a', null, str(l.label) || 'Profile');
+      a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.appendChild(extIcon());
+      box.appendChild(a);
+    });
+    return box.childNodes.length ? box : null;
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return Promise.reject(new Error('no clipboard'));
   }
 
-  function row(c) {
-    var li = el('li', 'row');
-    li.id = 'c-' + c.id;
+  function stageText(c) {
+    var k = stageKey(c);
+    if (isHeld(c)) return 'Call, ' + (str(c.callCondition) || 'on a condition');
+    return BY_STAGE[k].label;
+  }
 
-    var person = el('div', 'person');
-    person.appendChild(el('span', 'name', c.name));
-    var where = [str(c.location), str(c.about)].filter(Boolean).join(' · ');
-    if (where) person.appendChild(el('span', 'where', where));
-    var pill = el('span', 'pill');
-    var known = STAGES[STAGE_INDEX[c.stage]];
-    var held = isHeld(c) && !c.outcome;
-    var stageLabel = c.outcome === 'dropped' ? 'Dropped' : c.outcome === 'declined' ? 'Declined'
-      : held ? 'Call held' + (str(c.callCondition) ? ', ' + str(c.callCondition) : '')
-      : (known ? known.label : 'Unknown stage');
-    if (held) pill.className = 'pill held';
-    pill.appendChild(stageIcon(c.outcome ? 'cross' : held ? 'half' : (STAGE_ICON[c.stage] || 'ring')));
-    pill.appendChild(document.createTextNode(stageLabel));
-    person.appendChild(pill);
-    if (str(c.status)) person.appendChild(el('span', 'status', str(c.status)));
-    var links = linkRow(c.links);
-    if (links) person.appendChild(links);
-    li.appendChild(person);
-
-    var dl = el('dl', 'notes');
+  function panel(c) {
+    var p = el('div', 'panel');
+    p.id = 'p-' + c.id;
+    p.setAttribute('role', 'region');
+    p.setAttribute('aria-label', 'Details for ' + c.name);
+    var dl = el('dl', 'facts');
     function item(label, value, emptyText) {
-      if (!value && !emptyText) return;
       dl.appendChild(el('dt', null, label));
-      dl.appendChild(el('dd', value ? null : 'none', value || emptyText));
+      var dd = el('dd', value ? null : 'none', value || emptyText);
+      dl.appendChild(dd);
+      return dd;
     }
+    if (str(c.about)) item('About', str(c.about));
+    item('Shared', str(c.shared), 'Nothing yet');
+    item('Missing', str(c.missing), 'Nothing noted');
+    item('Next', str(c.next), 'Nothing planned');
     var act = c.lastActivity && typeof c.lastActivity === 'object' ? c.lastActivity : null;
-    item('Shared', str(c.shared), (STAGE_INDEX[c.stage] || 0) >= 2 ? 'Nothing yet' : '');
-    item('Missing', str(c.missing));
-    item('Next', str(c.next));
-    item('Latest', act ? str(act.text) : '', act ? '' : 'No activity yet');
+    var at = act ? parseTime(act.at) : null;
+    var dd = item('Last activity', act ? str(act.text) : '', act ? 'No note' : 'No activity yet');
+    if (at) dd.appendChild(el('span', 'when', fmtIST(at) + ' IST, ' + ago(at)));
+    p.appendChild(dl);
+
+    var side = el('div', 'side');
+    var pm = el('div');
+    pm.appendChild(el('h4', null, 'Proof meter'));
+    pm.appendChild(fullMeter(c));
+    side.appendChild(pm);
+    var lk = el('div');
+    lk.appendChild(el('h4', null, 'Links'));
+    lk.appendChild(linkRow(c.links) || el('p', 'nolink', 'No public link on file'));
+    side.appendChild(lk);
+    p.appendChild(side);
+
     if (c.message && str(c.message.text)) {
-      var det = el('details', 'msg');
-      var sum = el('summary');
-      sum.appendChild(chevron());
-      sum.appendChild(document.createTextNode(str(c.message.label) || 'Message to send'));
-      det.appendChild(sum);
-      var mbox = el('div', 'msg-box');
+      var mbox = el('div', 'msg');
+      mbox.appendChild(el('h4', null, str(c.message.label) || 'Message to send'));
       var pre = el('p', 'msg-text', str(c.message.text));
       var btn = el('button', 'btn', 'Copy message');
       btn.type = 'button';
@@ -1116,97 +1341,206 @@
       });
       mbox.appendChild(pre);
       mbox.appendChild(btn);
-      det.appendChild(mbox);
-      var dd = el('dd', 'msg');
-      dd.appendChild(det);
-      dl.appendChild(dd);
+      p.appendChild(mbox);
     }
-    li.appendChild(dl);
+    p.hidden = !state.open[c.id];
+    return p;
+  }
 
-    li.appendChild(meter(c));
-
-    var time = el('div', 'time');
-    var at = act ? parseTime(act.at) : null;
-    if (at) {
-      time.appendChild(relSpan(at));
-      time.appendChild(el('span', 'abs', fmtIST(at)));
-    } else {
-      time.appendChild(el('span', 'abs', 'No activity'));
-    }
-    li.appendChild(time);
+  function row(c) {
+    var open = !!state.open[c.id];
+    var li = el('li', 'row' + (open ? ' open' : ''));
+    li.id = 'c-' + c.id;
+    li.setAttribute('data-id', c.id);
+    li.setAttribute('data-stage', stageKey(c));
+    var b = el('button', 'row-btn');
+    b.type = 'button';
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.setAttribute('aria-controls', 'p-' + c.id);
+    b.setAttribute('data-key', 'row:' + c.id);
+    var ic = el('span', 'r-ic');
+    ic.appendChild(icon(isHeld(c) ? 'held' : BY_STAGE[stageKey(c)].icon));
+    b.appendChild(ic);
+    var who = el('span', 'r-who');
+    who.appendChild(el('span', 'name', c.name));
+    if (str(c.location)) who.appendChild(el('span', 'where', str(c.location)));
+    b.appendChild(who);
+    b.appendChild(el('span', 'r-status', str(c.status)));
+    var st = el('span', 'r-stage ' + stageKey(c) + (isHeld(c) ? ' held' : ''), stageText(c));
+    b.appendChild(st);
+    b.appendChild(miniMeter(c));
+    var at = c.lastActivity && parseTime(c.lastActivity.at);
+    var t = el('span', 'r-time' + (at ? '' : ' none'), at ? ago(at) : 'No activity');
+    if (at) { t.setAttribute('data-at', String(at.getTime())); t.title = fmtIST(at) + ' IST'; }
+    b.appendChild(t);
+    var ch = el('span', 'r-ch');
+    ch.appendChild(chevron());
+    b.appendChild(ch);
+    var pnl = panel(c);
+    b.addEventListener('click', function () {
+      var now = !state.open[c.id];
+      if (now) state.open[c.id] = true; else delete state.open[c.id];
+      li.classList.toggle('open', now);
+      b.setAttribute('aria-expanded', now ? 'true' : 'false');
+      pnl.hidden = !now;
+    });
+    li.appendChild(b);
+    li.appendChild(pnl);
     return li;
   }
 
-  function lastTime(c) {
-    var t = c.lastActivity && parseTime(c.lastActivity.at);
-    return t ? t.getTime() : 0;
+  function listHead() {
+    var h = el('div', 'list-head');
+    h.setAttribute('aria-hidden', 'true');
+    h.appendChild(el('span', 'h-who', 'Person'));
+    h.appendChild(el('span', 'h-status', 'Where it stands'));
+    h.appendChild(el('span', 'h-stage', 'Stage'));
+    h.appendChild(el('span', 'h-proof', 'Proof'));
+    h.appendChild(el('span', 'h-time', 'Last activity'));
+    return h;
   }
 
-  function renderList(active) {
+  function renderList() {
     var box = document.getElementById('list');
     box.textContent = '';
-    document.getElementById('list-n').textContent = String(active.length);
-    GROUPS.forEach(function (g) {
-      var members = active.filter(function (c) { return groupOf(c) === g.id; })
-        .sort(function (a, b) {
-          var s = (STAGE_INDEX[b.stage] || 0) - (STAGE_INDEX[a.stage] || 0);
-          return s || lastTime(b) - lastTime(a);
-        });
-      if (!members.length) return;
-      var sec = el('section', 'group ' + g.id);
-      var head = el('h3', 'g-head');
-      head.appendChild(stageIcon(g.icon));
-      head.appendChild(document.createTextNode(g.title));
-      head.appendChild(el('span', 'n', members.length));
-      sec.appendChild(head);
+    var total = model.active.length;
+    var rows = model.active.filter(matches).sort(sorter());
+    document.getElementById('list-n').textContent = String(total);
+    var on = filtersOn();
+    document.getElementById('showing').textContent = on
+      ? 'Showing ' + rows.length + ' of ' + total
+      : 'Showing all ' + plural(total, 'person', 'people') + ' in play';
+    document.getElementById('clear').hidden = !on;
+    box.setAttribute('data-shown', String(rows.length));
+    box.setAttribute('data-sort', state.sort);
+    if (!rows.length) {
+      var e = el('div', 'empty');
+      e.appendChild(el('p', null, state.q
+        ? 'No one in play matches "' + state.q + '" with these filters. People who left are under Earlier and closed.'
+        : 'No one in play matches these filters.'));
+      var b = el('button', 'btn', 'Show everyone');
+      b.type = 'button';
+      b.setAttribute('data-key', 'empty:clear');
+      b.addEventListener('click', clearFilters);
+      e.appendChild(b);
+      box.appendChild(e);
+      return;
+    }
+    box.appendChild(listHead());
+    if (state.sort === 'stage') {
+      SUMMARY_ORDER.forEach(function (id) {
+        var members = rows.filter(function (c) { return stageKey(c) === id; });
+        if (!members.length) return;
+        var sec = el('section', 'group');
+        var head = el('h3', 'g-head');
+        head.appendChild(icon(BY_STAGE[id].icon));
+        head.appendChild(document.createTextNode(BY_STAGE[id].label));
+        head.appendChild(el('span', 'n', members.length));
+        sec.appendChild(head);
+        var ul = el('ul', 'rows');
+        members.forEach(function (c) { ul.appendChild(row(c)); });
+        sec.appendChild(ul);
+        box.appendChild(sec);
+      });
+    } else {
       var ul = el('ul', 'rows');
-      members.forEach(function (c) { ul.appendChild(row(c)); });
-      sec.appendChild(ul);
-      box.appendChild(sec);
-    });
+      rows.forEach(function (c) { ul.appendChild(row(c)); });
+      box.appendChild(ul);
+    }
   }
 
-  function renderClosed(closed) {
-    var ul = document.getElementById('old');
-    ul.textContent = '';
-    document.getElementById('closed-n').textContent = String(closed.length);
-    closed.slice().sort(function (a, b) { return lastTime(b) - lastTime(a); }).forEach(function (c) {
-      var li = el('li');
-      var who = el('div', 'who');
-      who.appendChild(el('b', null, c.name));
-      var sub = [str(c.about), str(c.location)].filter(Boolean).join(' · ');
-      if (sub) who.appendChild(el('span', null, sub));
-      li.appendChild(who);
-      li.appendChild(el('div', 'what', str(c.status)));
-      var right = el('div', 'right');
-      var at = c.lastActivity && parseTime(c.lastActivity.at);
-      if (at) right.appendChild(el('span', null, fmtIST(at).split(',')[0]));
-      var links = linkRow(c.links);
-      if (links) right.appendChild(links);
-      li.appendChild(right);
-      ul.appendChild(li);
+  // ---------- render: earlier and closed ----------
+  function oldItem(c, leftRound) {
+    var li = el('li');
+    li.setAttribute('data-id', c.id);
+    var who = el('div', 'who');
+    who.appendChild(el('b', null, c.name));
+    var sub = [str(c.about), str(c.location)].filter(Boolean).join(', ');
+    if (sub) who.appendChild(el('span', null, sub));
+    li.appendChild(who);
+    var what = el('div', 'what');
+    if (leftRound) {
+      var k = stageKey(c);
+      what.appendChild(el('em', null, (c.outcome === 'declined' ? 'Declined' : 'Dropped') + ' at ' + BY_STAGE[k].label.toLowerCase() + '. '));
+    }
+    what.appendChild(document.createTextNode(str(c.status)));
+    li.appendChild(what);
+    var right = el('div', 'right');
+    var at = c.lastActivity && parseTime(c.lastActivity.at);
+    if (at) right.appendChild(el('span', null, fmtIST(at).split(',')[0]));
+    var links = linkRow(c.links);
+    if (links) right.appendChild(links);
+    li.appendChild(right);
+    return li;
+  }
+  function renderClosed() {
+    var box = document.getElementById('old');
+    box.textContent = '';
+    var q = state.q;
+    function keep(c) { return !q || norm(c.name).indexOf(norm(q)) !== -1; }
+    var left = model.left.filter(keep).sort(byLatest);
+    var earlier = model.earlier.filter(keep).sort(byLatest);
+    var total = model.left.length + model.earlier.length;
+    document.getElementById('closed-n').textContent = q ? (left.length + earlier.length) + ' of ' + total + ' match' : String(total);
+    [['Left this round', left, true, model.left.length], ['Earlier rounds and old contacts', earlier, false, model.earlier.length]].forEach(function (g) {
+      if (!g[3]) return;
+      box.appendChild(el('h3', 'old-head', g[0] + ' (' + g[1].length + ')'));
+      if (!g[1].length) { box.appendChild(el('p', 'old-none', 'No name matches here.')); return; }
+      var ul = el('ul', 'old');
+      g[1].forEach(function (c) { ul.appendChild(oldItem(c, g[2])); });
+      box.appendChild(ul);
     });
+    if (q && (left.length + earlier.length) > 0) document.getElementById('closed').open = true;
+  }
+
+  // ---------- state changes ----------
+  function update() {
+    if (!current) return;
+    savePrefs();
+    renderFunnel();
+    renderTools();
+    renderList();
+    renderClosed();
+  }
+  function clearFilters() {
+    state.stage = null; state.country = 'all'; state.ours = false; state.q = '';
+    update();
+  }
+  function openPerson(id) {
+    if (!model || !model.byId[id]) return;
+    if (model.active.indexOf(model.byId[id]) === -1) {
+      document.getElementById('closed').open = true;
+      return;
+    }
+    state.stage = null; state.country = 'all'; state.ours = false; state.q = '';
+    state.open[id] = true;
+    update();
+    var li = document.getElementById('c-' + id);
+    if (li) {
+      li.scrollIntoView({ block: 'start' });
+      var b = li.querySelector('.row-btn');
+      if (b) b.focus({ preventScroll: true });
+    }
+    if (history.replaceState) history.replaceState(null, '', '#c-' + id);
   }
 
   function render(d) {
-    var open = {};
-    document.querySelectorAll('details.msg[open]').forEach(function (n) { var r = n.closest('.row'); if (r) open[r.id] = true; });
+    var active = document.activeElement;
+    var focusKey = active && active.getAttribute ? active.getAttribute('data-key') : null;
     current = d;
-    var named = d.candidates.filter(function (c) { return c && typeof c === 'object' && str(c.id) && str(c.name); });
-    var active = named.filter(function (c) { return c.closed !== true; });
-    var closed = named.filter(function (c) { return c.closed === true; });
-    var byId = {};
-    named.forEach(function (c) { byId[c.id] = c; });
+    model = buildModel(d);
     renderHeader(d);
-    renderPipe(d, active);
-    renderWaiting(d, byId);
-    renderList(active);
-    renderClosed(closed);
-    Object.keys(open).forEach(function (id) { var r = document.getElementById(id); var m = r && r.querySelector('details.msg'); if (m) m.open = true; });
-    if (!scrolledToHash && location.hash) {
-      scrolledToHash = true;
-      var target = document.getElementById(location.hash.slice(1));
-      if (target) target.scrollIntoView();
+    renderSummary();
+    renderWaiting(d);
+    update();
+    if (focusKey) {
+      var again = document.querySelector('[data-key="' + focusKey.replace(/"/g, '') + '"]');
+      if (again) again.focus({ preventScroll: true });
+    }
+    if (!hashDone && location.hash) {
+      hashDone = true;
+      var m = /^#c-(.+)$/.exec(location.hash);
+      if (m) openPerson(decodeURIComponent(m[1]));
     }
   }
 
@@ -1216,6 +1550,35 @@
     document.querySelectorAll('[data-at]').forEach(function (n) { n.textContent = ago(new Date(Number(n.getAttribute('data-at')))); });
   }
 
+  // ---------- wiring ----------
+  document.getElementById('sort').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-sort]');
+    if (!b) return;
+    state.sort = b.getAttribute('data-sort');
+    update();
+  });
+  document.getElementById('country').addEventListener('change', function (e) {
+    state.country = e.target.value || 'all';
+    update();
+  });
+  document.getElementById('ours').addEventListener('click', function () {
+    state.ours = !state.ours;
+    update();
+  });
+  document.getElementById('q').addEventListener('input', function (e) {
+    state.q = e.target.value.trim();
+    if (!current) return;
+    renderList();
+    renderClosed();
+    document.getElementById('clear').hidden = !filtersOn();
+  });
+  document.getElementById('clear').addEventListener('click', clearFilters);
+  window.addEventListener('hashchange', function () {
+    var m = /^#c-(.+)$/.exec(location.hash);
+    if (m) openPerson(decodeURIComponent(m[1]));
+  });
+
+  // ---------- data loading ----------
   function savedCopy() {
     try {
       var f = JSON.parse(document.getElementById('fallback').textContent);
@@ -1256,6 +1619,7 @@
       .catch(function (e) { showFallback(e && e.message ? e.message : 'network error'); });
   }
 
+  loadPrefs();
   load();
   setInterval(load, 10 * 60 * 1000);
   setInterval(tick, 60 * 1000);
