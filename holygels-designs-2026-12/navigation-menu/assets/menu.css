@@ -1,0 +1,277 @@
+/* Holy Gels "Shop by look" menu, variant design (idea 01). Tokens from brand-guides/holygels/tokens.css.
+   Type: Inter, even sizes only. Radius: buttons 4, cards 8, media 12, swatches round. Selected state: full ring or tint. */
+
+:root {
+  --hgn-ink: var(--brand-black, #000);
+  --hgn-body: var(--brand-ink, #0C0C0F);
+  --hgn-caption: var(--brand-caption, #666);
+  --hgn-line: #EBEBEB;
+  --hgn-chip-line: var(--brand-line, #D3D3D3);
+  --hgn-media: var(--brand-ground-grey, #F4F4F4);
+  --hgn-warm: var(--brand-ground-warm, #F8F4F2);
+  --hgn-burgundy: #93001C;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* layer scale for the mock: sticky header < panel < drawer. On the store the drawer must sit above the kit page countdown (z 999999). */
+  --z-header: 30;
+  --z-panel: 40;
+  --z-drawer: 60;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: 'Inter', Helvetica, Arial, sans-serif; color: var(--hgn-body); background: #fff; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+.hgn-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.hgn-top { position: relative; z-index: var(--z-header); }
+.hgn-backdrop img { width: 100%; height: auto; }
+.hgn-backdrop source + img { width: 100%; }
+
+/* small caps group label, Gelcare "SHOP BY" pattern (art direction card) */
+.hgn-label {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hgn-caption);
+}
+
+/* swatch: a crop of a real set photo in a circle, label under it */
+.hgn-sw {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--hgn-body);
+  font-size: 14px;
+  line-height: 18px;
+  -webkit-tap-highlight-color: transparent;
+}
+.hgn-sw__dot {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--hgn-media);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 160ms var(--ease-out), transform 120ms var(--ease-out);
+}
+.hgn-sw__dot img { width: 100%; height: 100%; object-fit: cover; }
+.hgn-sw__dot--all { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.hgn-sw__dot--all img { width: 100%; height: 100%; }
+.hgn-sw:focus-visible { outline: none; }
+.hgn-sw:focus-visible .hgn-sw__dot,
+.hgn-sw[aria-current="page"] .hgn-sw__dot { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--hgn-ink); }
+@media (hover: hover) and (pointer: fine) {
+  .hgn-sw:hover .hgn-sw__dot { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--hgn-ink); }
+}
+.hgn-sw:active .hgn-sw__dot { transform: scale(0.97); }
+
+/* arrow icons */
+.hgn-ic { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.hgn-ic--20 { width: 20px; height: 20px; }
+
+/* captioned portrait photo, Gelcare editorial door */
+.hgn-door { display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: var(--hgn-ink); }
+.hgn-door__img { border-radius: 12px; overflow: hidden; background: var(--hgn-media); aspect-ratio: 2 / 3; }
+.hgn-door__img img { width: 100%; height: 100%; object-fit: cover; }
+.hgn-door__cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.hgn-door:active { transform: scale(0.99); }
+@media (hover: hover) and (pointer: fine) {
+  .hgn-door:hover .hgn-door__cap span { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+/* ============================ PHONE DRAWER ============================ */
+.hgn-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  background: #fff;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 260ms var(--ease-out), visibility 0s linear 260ms;
+}
+.hgn-drawer.is-open {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 400ms var(--ease-drawer), visibility 0s;
+}
+.no-anim .hgn-drawer, .no-anim .hgn-panel, .no-anim .hgn-panel__inner { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .hgn-drawer, .hgn-drawer.is-open { transform: none; opacity: 0; transition: opacity 120ms linear, visibility 0s linear 120ms; }
+  .hgn-drawer.is-open { opacity: 1; transition: opacity 120ms linear, visibility 0s; }
+}
+body.hgn-lock { overflow: hidden; }
+
+.hgn-dhead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  padding: 0 0 0 20px;
+  background: #fff;
+}
+.hgn-dhead .lh-logo { position: static; transform: none; }
+.hgn-close {
+  display: flex; align-items: center; justify-content: center;
+  width: 54px; height: 54px; margin-right: 0; padding: 18px;
+  background: none; border: 0; color: var(--hgn-body); cursor: pointer;
+}
+.hgn-close svg { width: 18px; height: 18px; fill: none; stroke-width: 12px; }
+.hgn-close:active { transform: scale(0.97); }
+
+.hgn-dbody { flex: none; display: flex; flex-direction: column; gap: 32px; padding: 4px 20px 32px; }
+
+/* route cards: the kit and refill keep a photo and stay first */
+.hgn-routes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hgn-route { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--hgn-ink); }
+.hgn-route__img { aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: var(--hgn-media); }
+.hgn-route__img img { width: 100%; height: 100%; object-fit: cover; }
+.hgn-route__t { display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 600; line-height: 20px; }
+.hgn-route:active { transform: scale(0.98); }
+
+/* colour swatches: 5 per row, two rows */
+.hgn-swgrid { display: grid; grid-template-columns: repeat(5, 1fr); row-gap: 16px; column-gap: 0; }
+
+/* look chips */
+.hgn-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.hgn-chip {
+  display: inline-flex; align-items: center; height: 44px; padding: 0 16px;
+  border: 1px solid var(--hgn-chip-line); border-radius: 4px;
+  font-size: 16px; line-height: 20px; color: var(--hgn-body); text-decoration: none; background: #fff;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+.hgn-chip:active { transform: scale(0.97); background: var(--hgn-media); }
+.hgn-chip[aria-current="page"] { background: var(--hgn-media); border-color: var(--hgn-ink); }
+@media (hover: hover) and (pointer: fine) { .hgn-chip:hover { border-color: var(--hgn-ink); } }
+
+/* two portrait doors side by side */
+.hgn-doors2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* Christmas Gifting photo card */
+.hgn-gift { display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: var(--hgn-ink); }
+.hgn-gift__img { aspect-ratio: 2 / 1; border-radius: 12px; overflow: hidden; background: var(--hgn-media); }
+.hgn-gift__img img { width: 100%; height: 100%; object-fit: cover; }
+/* fix round 1: phone captions keep the arrow right after the words, so the two side by side captions read apart */
+.hgn-doors2 { column-gap: 16px; }
+.hgn-doors2 .hgn-door__cap { justify-content: flex-start; gap: 6px; font-size: 12px; line-height: 16px; white-space: nowrap; } /* 12 px so "NEW YEAR’S PARTY" holds one line in a 169 px column */
+
+/* large type list */
+.hgn-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hgn-line); }
+.hgn-list li { margin: 0; padding: 0; border-bottom: 1px solid var(--hgn-line); }
+.hgn-list a {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 60px; padding: 12px 0;
+  font-size: 22px; font-weight: 400; line-height: 28px; color: var(--hgn-ink); text-decoration: none;
+}
+.hgn-list a:active { background: var(--hgn-media); }
+
+/* account and search */
+.hgn-foot { display: flex; flex-direction: column; gap: 12px; }
+.hgn-search {
+  display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px;
+  border: 1px solid var(--hgn-chip-line); border-radius: 4px;
+  font-size: 16px; line-height: 20px; color: var(--hgn-caption); text-decoration: none;
+}
+.hgn-search svg { width: 20px; height: 20px; fill: none; stroke: var(--hgn-body); stroke-width: 12px; }
+.hgn-acct { display: flex; gap: 24px; }
+.hgn-acct a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; line-height: 20px; color: var(--hgn-body); text-decoration: none; }
+.hgn-acct svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 12px; }
+
+/* flow mode: the drawer laid in page flow so a full page capture shows the whole scroll */
+.is-flow .hgn-top, .is-flow .hgn-backdrop { display: none; }
+.is-flow .hgn-drawer { position: relative; inset: auto; height: auto; overflow: visible; transform: none; visibility: visible; transition: none; opacity: 1; }
+.is-flow .hgn-dhead { position: relative; }
+
+/* season swap (January state) */
+.hgn-jan { display: none; }
+.is-jan .hgn-door.hgn-jan { display: flex; }
+.is-jan .hgn-dec { display: none; }
+
+/* ============================ DESKTOP PANEL ============================ */
+.hgn-panel { display: none; }
+@media (min-width: 1024px) {
+  .hgn-drawer { display: none; }
+  .lh-nav__a[aria-expanded] { position: relative; cursor: pointer; }
+  /* open state: the live theme's dot hover mark, shown while the panel is open */
+  .lh-nav__a[aria-expanded="true"]::after {
+    content: ''; position: absolute; left: 50%; bottom: 12px; width: 4px; height: 4px; margin-left: -2px;
+    border-radius: 50%; background: var(--hgn-ink);
+  }
+  .hgn-panel {
+    display: block;
+    position: absolute;
+    left: 0; right: 0; top: 100%;
+    z-index: var(--z-panel);
+    background: #fff;
+    border-top: 1px solid var(--hgn-line);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 150ms var(--ease-out), visibility 0s linear 150ms;
+  }
+  .hgn-panel__inner { transform: translateY(-8px); transition: transform 150ms var(--ease-out); }
+  .hgn-panel.is-open { visibility: visible; opacity: 1; transition: opacity 200ms var(--ease-out), visibility 0s; }
+  .hgn-panel.is-open .hgn-panel__inner { transform: translateY(0); transition: transform 200ms var(--ease-out); }
+  @media (prefers-reduced-motion: reduce) {
+    .hgn-panel__inner, .hgn-panel.is-open .hgn-panel__inner { transform: none; transition: none; }
+  }
+  .hgn-panel__inner { max-width: 1440px; margin: 0 auto; padding: 48px 60px 0; }
+  .hgn-pgrid { display: grid; grid-template-columns: 288px 300px 1fr; column-gap: 40px; } /* 288: "Nail Care & Accessories" on one line at 24 px */
+
+  .hgn-plist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .hgn-plist a { display: inline-block; font-size: 24px; font-weight: 400; line-height: 36px; color: var(--hgn-ink); text-decoration: none; }
+  .hgn-help { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .hgn-help a { font-size: 14px; line-height: 20px; color: var(--hgn-body); text-decoration: none; }
+  .hgn-plist a:hover, .hgn-help a:hover, .hgn-plinks a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  .hgn-pswgrid { display: grid; grid-template-columns: repeat(5, 60px); row-gap: 16px; }
+  .hgn-pswgrid .hgn-sw { font-size: 12px; line-height: 16px; gap: 6px; }
+  .hgn-pswgrid .hgn-sw__dot { width: 44px; height: 44px; }
+  .hgn-plook { margin-top: 32px; }
+  .hgn-plinks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+  .hgn-plinks a { font-size: 16px; line-height: 24px; color: var(--hgn-body); text-decoration: none; }
+
+  .hgn-pphotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-self: start; }
+
+  /* promo slot carried from today's panel: same link and countdown, restyled as a slim band */
+  .hgn-promo {
+    display: flex; align-items: center; gap: 16px;
+    margin: 32px 0 0; padding: 12px 16px; border-radius: 8px;
+    background: var(--hgn-warm); color: var(--hgn-ink); text-decoration: none;
+  }
+  .hgn-promo__img { width: 48px; height: 48px; border-radius: 8px; overflow: hidden; flex: none; }
+  .hgn-promo__img img { width: 100%; height: 100%; object-fit: cover; }
+  .hgn-promo__k { font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--hgn-caption); }
+  .hgn-promo__t { font-size: 18px; font-weight: 600; line-height: 24px; }
+  .hgn-promo__go { display: inline-flex; align-items: center; gap: 4px; margin-left: 24px; font-size: 14px; font-weight: 600; line-height: 20px; }
+  .hgn-promo__time { margin-left: auto; display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 20px; color: var(--hgn-body); }
+  .hgn-promo__clock { display: flex; align-items: center; gap: 4px; }
+  .hgn-promo__clock b { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px; padding: 0 6px; border-radius: 4px; background: var(--hgn-burgundy); color: #fff; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .hgn-panel__end { height: 40px; }
+}

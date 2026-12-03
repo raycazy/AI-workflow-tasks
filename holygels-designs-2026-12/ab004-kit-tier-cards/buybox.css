@@ -1,0 +1,119 @@
+/* AB 004 Proposed buy box, shared by proposed.html (with toggle) and proposed-no-toggle.html.
+   Live kit page values not in tokens.css: discount badge #93001C (pixel read of the live badge, 18 Nov 2026).
+   FREE labels #15803D and the struck £17.00 at 14 px #666666 follow the 18 Nov design review (AA contrast). */
+:root { --hg-badge: #93001C; --hg-free: #15803D; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--brand-font-main); color: var(--brand-ink); background: var(--brand-white); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
+s { text-decoration-thickness: 1px; }
+
+/* Live kit page at 1440: gallery 592 px from x 100, buy column 590 px from x 800 (18 Nov capture) */
+.page { padding: 40px 0 64px; display: grid; grid-template-columns: 592px 590px; justify-content: center; gap: 108px; align-items: start; }
+.gallery img { width: 100%; display: block; }
+.buy { display: flex; flex-direction: column; max-width: 600px; }
+
+/* Title and rating: the live capture of that line (client title carried verbatim) */
+.title-img img { display: block; width: 620px; max-width: none; margin-left: -16px; }
+
+.price-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.price-row .was { font-size: 20px; color: var(--brand-compare); }
+.price-row .now { font-size: 24px; font-weight: 600; color: var(--brand-black); }
+.price-row .badge { background: var(--hg-badge); color: #fff; font-size: 14px; font-weight: 500; padding: 4px 8px; border-radius: var(--brand-radius-badge); }
+.price-row .unit { background: var(--brand-unit-tag); font-size: 14px; font-weight: 600; padding: 6px 12px 6px 20px; clip-path: polygon(12px 0, 100% 0, 100% 100%, 12px 100%, 0 50%); }
+.ship-note { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 14px; color: var(--brand-muted); }
+.ship-note svg { width: 16px; height: 16px; }
+
+.step { display: flex; align-items: center; gap: 12px; margin-top: 32px; font-size: 20px; font-weight: 500; }
+.step i { width: 24px; height: 24px; border-radius: 50%; background: var(--brand-pink-active); font-style: normal; font-size: 12px; font-weight: 600; display: grid; place-items: center; }
+
+/* Purchase type toggle (proposed.html only) */
+.toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-top: 16px; border: 1px solid var(--brand-tier-border); border-radius: var(--brand-radius-card); }
+.toggle button { min-height: 52px; padding: 8px 12px; border: 1px solid transparent; border-radius: var(--brand-radius); text-align: center; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--brand-unit-grey); display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+.toggle button small { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--hg-badge); }
+.toggle button[aria-pressed="true"] { background: var(--brand-pink-active); border-color: var(--brand-black); color: var(--brand-black); }
+
+/* Tier cards */
+.tiers { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+.card { position: relative; width: 100%; border: 1px solid var(--brand-tier-border); border-radius: var(--brand-radius-card); background: var(--brand-white); padding: 16px; }
+.card.is-open { border: 2px solid transparent; padding: 15px; background: linear-gradient(#FFFAFC, #FFF4F8) padding-box, var(--brand-offer-border) border-box; }
+.card-head { display: grid; grid-template-columns: 24px 1fr auto; align-items: center; gap: 12px; width: 100%; min-height: 44px; }
+.radio { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--brand-black); display: grid; place-items: center; background: #fff; }
+.is-open .radio::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--brand-black); }
+.name { font-size: 18px; font-weight: 600; color: var(--brand-black); }
+.name small { display: block; font-size: 14px; font-weight: 400; color: var(--brand-caption); margin-top: 2px; }
+.per { text-align: right; white-space: nowrap; }
+.per s { font-size: 14px; color: var(--brand-caption); margin-right: 6px; }
+.per strong { font-size: 20px; font-weight: 700; color: var(--brand-black); }
+.per em { font-style: normal; font-size: 14px; font-weight: 500; color: var(--brand-unit-grey); }
+.tag-left, .tag-right { position: absolute; top: -12px; font-size: 12px; font-weight: 600; line-height: 1; padding: 6px 8px; }
+.tag-left { left: 16px; background: var(--brand-green-badge); color: #fff; border-radius: var(--brand-radius); }
+.tag-right { right: 16px; background: var(--hg-badge); color: #fff; border-radius: var(--brand-radius-badge); letter-spacing: 0.02em; }
+.card.has-tag { margin-top: 4px; }
+
+/* Open state */
+.open { display: none; margin-top: 12px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,0.12); }
+.is-open .open { display: flex; flex-direction: column; gap: 12px; }
+.cadence { font-size: 16px; font-weight: 600; color: var(--brand-black); }
+.checks { list-style: none; display: grid; gap: 8px; }
+.checks li { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--brand-ink); }
+.checks svg { width: 16px; height: 16px; flex: none; }
+.gifts-label { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--brand-black); margin-top: 4px; }
+.gifts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.gift { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.gift .tile { position: relative; width: 100%; aspect-ratio: 1; background: var(--brand-pink-tile); border: 1px dashed var(--brand-plum); display: grid; place-items: center; overflow: visible; }
+.gift .tile img { width: 86%; height: 86%; object-fit: contain; mix-blend-mode: multiply; }
+.gift .tile svg { width: 44%; height: 44%; }
+.gift .val { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); background: var(--brand-black); color: #fff; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+.gift p { font-size: 12px; line-height: 1.3; color: var(--brand-black); font-weight: 500; }
+.gift p b { display: block; color: var(--hg-free); font-weight: 700; }
+.included { display: grid; grid-template-columns: 72px 1fr; align-items: center; gap: 12px; }
+.included .tile { aspect-ratio: 1; background: var(--brand-pink-tile); border: 1px dashed var(--brand-plum); display: grid; place-items: center; }
+.included .tile img { width: 86%; height: 86%; object-fit: contain; mix-blend-mode: multiply; }
+.included p { font-size: 16px; font-weight: 500; color: var(--brand-black); }
+.included p b { display: block; font-size: 12px; color: var(--hg-free); font-weight: 700; }
+.guarantee { display: grid; grid-template-columns: 48px 1fr; align-items: stretch; background: var(--brand-white); border: 1px solid var(--brand-pink-active-border); border-radius: var(--brand-radius); overflow: hidden; }
+.guarantee span { background: var(--brand-pink-active); display: grid; place-items: center; }
+.guarantee svg { width: 22px; height: 22px; }
+.guarantee p { padding: 12px 16px; font-size: 16px; font-weight: 600; color: var(--brand-black); }
+
+/* Other purchase type, at the foot of the stack */
+.alt { background: var(--brand-white); }
+.alt .lines { list-style: none; display: grid; gap: 6px; margin-top: 12px; padding-left: 36px; }
+.alt .lines li { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--brand-ink); }
+.alt .lines svg { width: 14px; height: 14px; flex: none; }
+.alt .price { font-size: 20px; font-weight: 700; color: var(--brand-black); }
+
+/* Colours step (carried from live) */
+.slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.slot { display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 14px; }
+.slot div { width: 100%; aspect-ratio: 1; border: 1px dashed var(--brand-black); background: var(--brand-slot-grey); display: grid; place-items: center; }
+.slot div span { width: 28px; height: 44px; border-radius: 14px; border: 1px solid var(--brand-tier-border); background: #fff; display: grid; place-items: center; }
+.slot div svg { width: 12px; height: 12px; }
+
+.atc { margin-top: 24px; width: 100%; min-height: 64px; background: var(--brand-btn-bg); color: var(--brand-btn-text); border-radius: var(--brand-btn-radius); font-weight: var(--brand-btn-weight); font-size: 20px; display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+.atc s { color: var(--brand-compare); font-weight: 600; }
+.stock { margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(51,51,51,0.2); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 500; }
+.stock i { width: 8px; height: 8px; border-radius: 50%; background: var(--brand-green-stock); }
+
+[hidden] { display: none !important; }
+
+@media (max-width: 767px) {
+  .page { display: block; padding: 24px 20px 48px; }
+  .gallery { display: none; }
+  .title-img img { width: calc(100% + 40px); margin-left: -20px; }
+  .wide-only { display: none; } /* live tab reads "Popular" at 390, "Most Popular" at 1440 */
+  .price-row { gap: 8px; }
+  .price-row .now { font-size: 22px; }
+  .price-row .was { font-size: 18px; }
+  .card { padding: 14px 12px; }
+  .card.is-open { padding: 13px 11px; }
+  .card-head { grid-template-columns: 22px 1fr auto; gap: 10px; }
+  .name { font-size: 16px; }
+  .per strong { font-size: 18px; }
+  .per s { margin-right: 4px; }
+  .per em { font-size: 12px; }
+  .gifts { gap: 6px; }
+  .guarantee p { font-size: 14px; }
+  .alt .lines { padding-left: 32px; }
+  .atc { font-size: 16px; min-height: 56px; }
+}

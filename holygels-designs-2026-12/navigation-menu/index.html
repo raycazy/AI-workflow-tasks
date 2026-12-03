@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Holy Gels menu, Shop by look (idea 01 design mock)</title>
+<!-- Design mock for the Holy Gels navigation test, idea 01 "Shop by look".
+     Header chrome: a copy of the live holygels.com header (assets/live-header.css). Menu: assets/menu.css, assets/menu.js.
+     States: ?open=1 (drawer on a phone, Shop All panel on desktop), ?flow=1 (drawer in page flow, for a full scroll capture),
+     ?season=jan (New Year’s Party season photo), ?still=1 (ticker paused, for captures). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="assets/live-header.css">
+<link rel="stylesheet" href="assets/menu.css">
+</head>
+<body>
+
+<div class="hgn-top" id="hgn-header">
+  <!-- announcement bar, as live (tick and stars drawn as SVG) -->
+  <div class="lh-ann" aria-label="Announcements">
+    <div class="lh-ann__track">
+      <span class="lh-ann__item">30 day money back guarantee <svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="4" fill="#3FB950"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="lh-ann__item">Free UK delivery on orders over £40</span>
+      <span class="lh-ann__item">500,000+ Manicures Done At Home <span class="lh-ann__stars" aria-label="5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span></span>
+      <span class="lh-ann__item" aria-hidden="true">30 day money back guarantee <svg viewBox="0 0 20 20"><rect width="20" height="20" rx="4" fill="#3FB950"/><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="lh-ann__item" aria-hidden="true">Free UK delivery on orders over £40</span>
+      <span class="lh-ann__item" aria-hidden="true">500,000+ Manicures Done At Home <span class="lh-ann__stars"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span></span>
+    </div>
+  </div>
+
+  <!-- header bar, as live; Shop All now opens the new panel -->
+  <div class="lh-bar" id="SiteHeader">
+    <button class="lh-burger" id="hgn-burger" type="button" aria-label="Open navigation menu" aria-controls="hgn-drawer" aria-expanded="false">
+      <svg viewBox="0 0 192 192" aria-hidden="true"><path d="M30 96h132M30 48h132M30 144h132" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <a class="lh-logo" href="https://holygels.com/"><img src="assets/logo.png" alt="Holy Gels" width="100" height="30"></a>
+    <nav class="lh-nav" aria-label="Main">
+      <a class="lh-nav__a lh-nav__a--kit" href="https://holygels.com/pages/starter-kit#pink-button"><span class="lh-nav__btn">Get Started →</span></a>
+      <a class="lh-nav__a lh-nav__a--refill" href="https://holygels.com/pages/refill-bundle-gel-nail-refill"><span class="lh-nav__btn">Refill Sets →</span></a>
+      <a class="lh-nav__a" id="hgn-shopall" href="https://holygels.com/collections/all-styles" aria-expanded="false" aria-controls="hgn-panel">Shop All</a>
+      <a class="lh-nav__a" href="https://holygels.com/collections/accessories">Accessories</a>
+      <a class="lh-nav__a" href="https://holygels.com/tools/recurring/login?redirect=customer_portal%2Foverview">Manage Subscription</a>
+    </nav>
+    <div class="lh-icons">
+      <a class="lh-icon lh-icon--search" href="https://holygels.com/search" aria-label="Open search bar"><svg viewBox="0 0 192 192" aria-hidden="true"><path d="M87 150c34.794 0 63-28.206 63-63s-28.206-63-63-63-63 28.206-63 63 28.206 63 63 63ZM131.55 131.55 168 168" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="lh-icon lh-icon--account" href="https://holygels.com/account" aria-label="My account"><svg viewBox="0 0 192 192" aria-hidden="true"><path d="M96 168c39.765 0 72-32.235 72-72 0-39.764-32.235-72-72-72-39.764 0-72 32.236-72 72 0 39.765 32.236 72 72 72Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 120c16.569 0 30-13.431 30-30 0-16.569-13.431-30-30-30-16.569 0-30 13.431-30 30 0 16.569 13.431 30 30 30Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M47.85 149.55a54.002 54.002 0 0 1 76.399-21.577 54.005 54.005 0 0 1 19.901 21.577" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="lh-icon lh-icon--cart" href="https://holygels.com/cart" aria-label="Open cart"><svg viewBox="0 0 192 192" aria-hidden="true"><path d="M156.6 162H35.4a6.075 6.075 0 0 1-6-5.325l-10.65-96A6 6 0 0 1 24.675 54h142.65a6.001 6.001 0 0 1 5.925 6.675l-10.65 96a6.076 6.076 0 0 1-6 5.325v0Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 78V54a30 30 0 1 1 60 0v24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+
+  <!-- ============ DESKTOP: Shop All panel ============ -->
+  <div class="hgn-panel" id="hgn-panel" aria-hidden="true" aria-label="Shop all sets">
+    <div class="hgn-panel__inner">
+      <div class="hgn-pgrid">
+        <div class="hgn-pcol hgn-pcol--list">
+          <ul class="hgn-plist">
+            <li><a href="https://holygels.com/collections/all-styles">All Sets</a></li>
+            <li><a href="https://holygels.com/collections/top-10-best-sellers">Best Sellers</a></li>
+            <li><a href="https://holygels.com/collections/christmas">Christmas</a></li>
+            <li><a href="https://holygels.com/collections/christmas-copy">New Year’s Party</a></li>
+            <li><a href="https://holygels.com/collections/toes-1">Toes</a></li>
+            <li><a href="https://holygels.com/collections/accessories">Nail Care &amp; Accessories</a></li>
+          </ul>
+          <ul class="hgn-help">
+            <li><a href="https://holygels.com/pages/how-to">How to Apply &amp; Remove</a></li>
+            <li><a href="https://holygels.com/tools/recurring/login?redirect=customer_portal%2Foverview">Manage Subscription</a></li>
+          </ul>
+        </div>
+
+        <div class="hgn-pcol hgn-pcol--shopby">
+          <p class="hgn-label" id="hgn-p-colour">Shop by colour</p>
+          <div class="hgn-pswgrid" role="list" aria-labelledby="hgn-p-colour">
+            <a role="listitem" class="hgn-sw" href="https://holygels.com/collections/all-nails/pink"><span class="hgn-sw__dot"><img src="assets/swatches/pink.jpg" alt="" width="44" height="44"></span>Pink</a>
+            <a role="listitem" class="hgn-sw" href="https://holygels.com/collections/all-nails/red"><span class="hgn-sw__dot"><img src="assets/swatches/red.jpg" alt="" width="44" height="44"></span>Red</a>
+            <a role="listitem" class="hgn-sw" href="https://holygels.com/collections/all-nails/nude"><span class="hgn-sw__dot"><img src="assets/swatches/nude.jpg" alt="" width="44" height="44"></span>Nude</a>
+            <a role="listitem" class="hgn-sw" href="https://holygels.com/collections/all-nails/blue"><span class="hgn-sw__dot"><img src="assets/swatches/blue.jpg" alt="" width="44" height="44"></span>Blue</a>
+            <a role="listitem" class="hgn-sw" href="https://holygels.com/collections/all-nails/purple"><span class="hgn-sw__dot"><img src="assets/swatches/purple.jpg" alt="" width="44" height="44"></span>Purple</a>
+            <a role="listitem" class="hgn-sw" href="https://holygels.com/collections/all-nails/brown"><span class="hgn-sw__dot"><img src="assets/swatches/brown.jpg" alt="" width="44" height="44"></span>Brown</a>
+            <a role="listitem" class="hgn-sw" href="https://holygels.com/collections/all-nails/black"><span class="hgn-sw__dot"><img src="assets/swatches/black.jpg" alt="" width="44" height="44"></span>Black</a>
+            <a role="listitem" class="hgn-sw" href="https://holygels.com/collections/all-nails/white"><span class="hgn-sw__dot"><img src="assets/swatches/white.jpg" alt="" width="44" height="44"></span>White</a>
+            <a role="listitem" class="hgn-sw" href="https://holygels.com/collections/all-nails/gold"><span class="hgn-sw__dot"><img src="assets/swatches/gold.jpg" alt="" width="44" height="44"></span>Gold</a>
+            <a role="listitem" class="hgn-sw" href="https://holygels.com/collections/all-styles"><span class="hgn-sw__dot hgn-sw__dot--all"><img src="assets/swatches/red.jpg" alt="" width="22" height="22"><img src="assets/swatches/pink.jpg" alt="" width="22" height="22"><img src="assets/swatches/nude.jpg" alt="" width="22" height="22"><img src="assets/swatches/black.jpg" alt="" width="22" height="22"></span>All Sets</a>
+          </div>
+          <div class="hgn-plook">
+            <p class="hgn-label" id="hgn-p-look">Shop by look</p>
+            <ul class="hgn-plinks" aria-labelledby="hgn-p-look">
+              <li><a href="https://holygels.com/collections/pattern">Pattern</a></li>
+              <li><a href="https://holygels.com/collections/shimmer">Shimmer</a></li>
+              <li><a href="https://holygels.com/collections/solid">Solid</a></li>
+              <li><a href="https://holygels.com/collections/classic">Classic</a></li>
+              <li><a href="https://holygels.com/collections/french-tips">French Tips</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="hgn-pphotos">
+          <a class="hgn-door hgn-dec" href="https://holygels.com/collections/christmas">
+            <span class="hgn-door__img"><img src="assets/photos/season-christmas.jpg" alt="Hand with red glitter Christmas nails holding a stocking by a fireplace" width="214" height="321"></span>
+            <span class="hgn-door__cap"><span>Christmas Sets</span><svg class="hgn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </a>
+          <a class="hgn-door hgn-jan" href="https://holygels.com/collections/christmas-copy">
+            <span class="hgn-door__img"><img src="assets/photos/season-new-years-party.jpg" alt="Hand with holographic silver glitter nails" width="214" height="321"></span>
+            <span class="hgn-door__cap"><span>New Year’s Party</span><svg class="hgn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </a>
+          <a class="hgn-door" href="https://holygels.com/collections/toes-1">
+            <span class="hgn-door__img"><img src="assets/photos/toes.jpg" alt="Toes with red gel nails" width="214" height="321"></span>
+            <span class="hgn-door__cap"><span>Toes</span><svg class="hgn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </a>
+          <a class="hgn-door" href="https://holygels.com/products/christmas-gift-set?aca=6ae2a8a01b70710ebfca66c3&amp;view=christmas-gift-set">
+            <span class="hgn-door__img"><img src="assets/photos/gifting-portrait.jpg" alt="Holy Gels Christmas gift box with nail sets, lamp and nail care" width="214" height="321"></span>
+            <span class="hgn-door__cap"><span>Christmas Gifting</span><svg class="hgn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- promo slot: today's tile, same link and countdown; the label is a theme setting the client updates -->
+      <a class="hgn-promo" href="https://holygels.com/collections/all-styles">
+        <span class="hgn-promo__img"><img src="assets/photos/promo-grid.jpg" alt="" width="48" height="48"></span>
+        <span>
+          <span class="hgn-promo__k">Black Friday</span><br>
+          <span class="hgn-promo__t">Up to 53% OFF Sitewide</span>
+        </span>
+        <span class="hgn-promo__go">Shop the sale <svg class="hgn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span>
+        <span class="hgn-promo__time">Offer ends in <span class="hgn-promo__clock" data-clock><b>11</b>:<b>20</b>:<b>18</b></span></span>
+      </a>
+      <div class="hgn-panel__end"></div>
+    </div>
+  </div>
+</div>
+
+<!-- page under the header: a still of the live homepage, so the open menu reads in context -->
+<div class="hgn-backdrop" aria-hidden="true">
+  <picture>
+    <source media="(max-width: 1023px)" srcset="assets/backdrop/body-390.jpg">
+    <img src="assets/backdrop/body-1440.jpg" alt="">
+  </picture>
+</div>
+
+<!-- ============ PHONE: menu drawer ============ -->
+<div class="hgn-drawer" id="hgn-drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+  <div class="hgn-dhead">
+    <a class="lh-logo" href="https://holygels.com/"><img src="assets/logo.png" alt="Holy Gels" width="100" height="30"></a>
+    <button class="hgn-close" id="hgn-close" type="button" aria-label="Close menu">
+      <svg viewBox="0 0 192 192" aria-hidden="true"><path d="M150 42 42 150M150 150 42 42" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <div class="hgn-dbody">
+    <section class="hgn-routes" id="hgn-routes" aria-label="Start here">
+      <a class="hgn-route" href="https://holygels.com/pages/starter-kit#pink-button">
+        <span class="hgn-route__img"><img src="assets/photos/route-kit.jpg" alt="Hands resting on the Holy Gels starter kit box" width="169" height="127"></span>
+        <span class="hgn-route__t">Get Started <svg class="hgn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span>
+      </a>
+      <a class="hgn-route" href="https://holygels.com/pages/refill-bundle-gel-nail-refill">
+        <span class="hgn-route__img"><img src="assets/photos/route-refill.jpg" alt="Two nails, tortoiseshell and burgundy with a star" width="169" height="127"></span>
+        <span class="hgn-route__t">Refill Sets <svg class="hgn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></span>
+      </a>
+    </section>
+
+    <section class="hgn-colour" id="hgn-colour" aria-labelledby="hgn-d-colour">
+      <h2 class="hgn-label" id="hgn-d-colour">Shop by colour</h2>
+      <div class="hgn-swgrid">
+        <a class="hgn-sw" href="https://holygels.com/collections/all-nails/pink"><span class="hgn-sw__dot"><img src="assets/swatches/pink.jpg" alt="" width="52" height="52"></span>Pink</a>
+        <a class="hgn-sw" href="https://holygels.com/collections/all-nails/red"><span class="hgn-sw__dot"><img src="assets/swatches/red.jpg" alt="" width="52" height="52"></span>Red</a>
+        <a class="hgn-sw" href="https://holygels.com/collections/all-nails/nude"><span class="hgn-sw__dot"><img src="assets/swatches/nude.jpg" alt="" width="52" height="52"></span>Nude</a>
+        <a class="hgn-sw" href="https://holygels.com/collections/all-nails/blue"><span class="hgn-sw__dot"><img src="assets/swatches/blue.jpg" alt="" width="52" height="52"></span>Blue</a>
+        <a class="hgn-sw" href="https://holygels.com/collections/all-nails/purple"><span class="hgn-sw__dot"><img src="assets/swatches/purple.jpg" alt="" width="52" height="52"></span>Purple</a>
+        <a class="hgn-sw" href="https://holygels.com/collections/all-nails/brown"><span class="hgn-sw__dot"><img src="assets/swatches/brown.jpg" alt="" width="52" height="52"></span>Brown</a>
+        <a class="hgn-sw" href="https://holygels.com/collections/all-nails/black"><span class="hgn-sw__dot"><img src="assets/swatches/black.jpg" alt="" width="52" height="52"></span>Black</a>
+        <a class="hgn-sw" href="https://holygels.com/collections/all-nails/white"><span class="hgn-sw__dot"><img src="assets/swatches/white.jpg" alt="" width="52" height="52"></span>White</a>
+        <a class="hgn-sw" href="https://holygels.com/collections/all-nails/gold"><span class="hgn-sw__dot"><img src="assets/swatches/gold.jpg" alt="" width="52" height="52"></span>Gold</a>
+        <a class="hgn-sw" href="https://holygels.com/collections/all-styles"><span class="hgn-sw__dot hgn-sw__dot--all"><img src="assets/swatches/red.jpg" alt="" width="26" height="26"><img src="assets/swatches/pink.jpg" alt="" width="26" height="26"><img src="assets/swatches/nude.jpg" alt="" width="26" height="26"><img src="assets/swatches/black.jpg" alt="" width="26" height="26"></span>All Sets</a>
+      </div>
+    </section>
+
+    <section class="hgn-look" id="hgn-look" aria-labelledby="hgn-d-look">
+      <h2 class="hgn-label" id="hgn-d-look">Shop by look</h2>
+      <div class="hgn-chips">
+        <a class="hgn-chip" href="https://holygels.com/collections/pattern">Pattern</a>
+        <a class="hgn-chip" href="https://holygels.com/collections/shimmer">Shimmer</a>
+        <a class="hgn-chip" href="https://holygels.com/collections/solid">Solid</a>
+        <a class="hgn-chip" href="https://holygels.com/collections/classic">Classic</a>
+        <a class="hgn-chip" href="https://holygels.com/collections/french-tips">French Tips</a>
+      </div>
+    </section>
+
+    <section class="hgn-doors2" id="hgn-season" aria-label="Season and toes">
+      <a class="hgn-door hgn-dec" href="https://holygels.com/collections/christmas">
+        <span class="hgn-door__img"><img src="assets/photos/season-christmas.jpg" alt="Hand with red glitter Christmas nails holding a stocking by a fireplace" width="169" height="254"></span>
+        <span class="hgn-door__cap"><span>Christmas Sets</span><svg class="hgn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+      <a class="hgn-door hgn-jan" href="https://holygels.com/collections/christmas-copy">
+        <span class="hgn-door__img"><img src="assets/photos/season-new-years-party.jpg" alt="Hand with holographic silver glitter nails" width="169" height="254"></span>
+        <span class="hgn-door__cap"><span>New Year’s Party</span><svg class="hgn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+      <a class="hgn-door" href="https://holygels.com/collections/toes-1">
+        <span class="hgn-door__img"><img src="assets/photos/toes.jpg" alt="Toes with red gel nails" width="169" height="254"></span>
+        <span class="hgn-door__cap"><span>Toes</span><svg class="hgn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+    </section>
+
+    <a class="hgn-gift" id="hgn-gifting" href="https://holygels.com/products/christmas-gift-set?aca=6ae2a8a01b70710ebfca66c3&amp;view=christmas-gift-set">
+      <span class="hgn-gift__img"><img src="assets/photos/gifting-wide.jpg" alt="Holy Gels Christmas gift box with nail sets, lamp and nail care" width="350" height="175"></span>
+      <span class="hgn-door__cap"><span>Christmas Gifting</span><svg class="hgn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>    </a>
+
+    <nav aria-label="More">
+      <ul class="hgn-list" id="hgn-list">
+        <li><a href="https://holygels.com/collections/top-10-best-sellers">Best Sellers <svg class="hgn-ic hgn-ic--20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a></li>
+        <li><a href="https://holygels.com/collections/accessories">Nail Care &amp; Accessories <svg class="hgn-ic hgn-ic--20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a></li>
+        <li><a href="https://holygels.com/pages/how-to">How to Apply &amp; Remove <svg class="hgn-ic hgn-ic--20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a></li>
+        <li><a href="https://holygels.com/tools/recurring/login?redirect=customer_portal%2Foverview">Manage Subscription <svg class="hgn-ic hgn-ic--20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a></li>
+      </ul>
+    </nav>
+
+    <div class="hgn-foot" id="hgn-foot">
+      <a class="hgn-search" href="https://holygels.com/search"><svg viewBox="0 0 192 192" aria-hidden="true"><path d="M87 150c34.794 0 63-28.206 63-63s-28.206-63-63-63-63 28.206-63 63 28.206 63 63 63ZM131.55 131.55 168 168" stroke-linecap="round" stroke-linejoin="round"/></svg>Search</a>
+      <div class="hgn-acct">
+        <a href="https://holygels.com/customer_authentication/redirect?locale=en&amp;region_country=GB"><svg viewBox="0 0 192 192" aria-hidden="true"><path d="M96 168c39.765 0 72-32.235 72-72 0-39.764-32.235-72-72-72-39.764 0-72 32.236-72 72 0 39.765 32.236 72 72 72Z" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 120c16.569 0 30-13.431 30-30 0-16.569-13.431-30-30-30-16.569 0-30 13.431-30 30 0 16.569 13.431 30 30 30Z" stroke-linecap="round" stroke-linejoin="round"/><path d="M47.85 149.55a54.002 54.002 0 0 1 76.399-21.577 54.005 54.005 0 0 1 19.901 21.577" stroke-linecap="round" stroke-linejoin="round"/></svg>Log in</a>
+        <a href="https://shopify.com/78905704766/account?locale=en&amp;region_country=GB">Create account</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/menu.js"></script>
+</body>
+</html>

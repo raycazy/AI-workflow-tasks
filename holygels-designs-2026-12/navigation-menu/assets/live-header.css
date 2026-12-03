@@ -1,0 +1,120 @@
+/* Holy Gels live header chrome, copied from holygels.com on 3 Dec 2026 (theme 191055233409, Palo Alto 5.7.0).
+   Values are the live computed styles read with probe-dom and a read only DOM read (scratchpad live/header.json):
+   announcement bar #771026, header bar 60 px, nav type Inter 500 at the theme's own 12.8 px, buttons and icon boxes as measured.
+   This file is Control chrome carried into the mock unchanged; the odd type sizes are the live theme's, not ours.
+   Our design lives in menu.css. */
+
+.lh-ann {
+  position: relative;
+  height: 42.4px;
+  background: #771026;
+  color: #fff;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+}
+.lh-ann__track {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  width: max-content;
+  gap: 0;
+  animation: lh-ticker 38s linear infinite;
+}
+.lh-ann__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 25px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 30px;
+  white-space: nowrap;
+}
+.lh-ann__item svg { width: 20px; height: 20px; flex: none; }
+.lh-ann__stars { display: inline-flex; gap: 6px; }
+.lh-ann__stars svg { width: 18px; height: 18px; }
+@keyframes lh-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.is-still .lh-ann__track { animation: none; transform: translateX(-372px); }
+@media (prefers-reduced-motion: reduce) { .lh-ann__track { animation: none; } }
+
+.lh-bar {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  height: 60px;
+  padding: 0 32px 0 50px;
+  background: #fff;
+  color: #0C0C0F;
+  font-family: 'Inter', sans-serif;
+}
+.lh-logo { display: block; width: 100px; height: 30px; flex: none; }
+.lh-logo img { display: block; width: 100px; height: 30px; object-fit: contain; }
+.lh-nav {
+  position: absolute;
+  left: calc(50% - 388px); /* live: the Get Started cell starts at x 332 at 1440 */
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 60px;
+}
+.lh-nav__a {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  padding: 15px;
+  font-size: 12.8px;
+  font-weight: 500;
+  letter-spacing: 0.32px;
+  line-height: 20px;
+  text-transform: uppercase;
+  color: #0C0C0F;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.lh-nav__a--kit { background: #111111; padding: 10px 18px; }
+.lh-nav__a--refill { height: 65.3px; margin-left: 14.4px; }
+.lh-nav__btn {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 4px;
+  color: #fff;
+  line-height: 15.36px;
+}
+.lh-nav__a--kit .lh-nav__btn { background: #000; }
+.lh-nav__a--refill .lh-nav__btn { background: #93001C; }
+.lh-icons { margin-left: auto; display: flex; align-items: center; }
+.lh-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  color: #0C0C0F;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.lh-icon svg, .lh-burger svg { width: 26px; height: 26px; fill: none; stroke-width: 12px; }
+.lh-icon .cart-indicator { fill: none; stroke: none; }
+.lh-burger { display: none; }
+
+@media (max-width: 1023px) {
+  .lh-ann { height: 34px; }
+  .lh-ann__item { font-size: 12px; line-height: 18px; padding: 0 20px; gap: 4px; } /* live at 390: Inter 12 px, 500, line 18 */
+  .lh-ann__item svg { width: 12px; height: 12px; }
+  .lh-ann__stars { gap: 3px; }
+  .lh-ann__stars svg { width: 11px; height: 11px; }
+  .lh-bar { padding: 0 8px; justify-content: space-between; }
+  .lh-nav { display: none; }
+  .lh-burger {
+    display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; padding: 8px; background: none; border: 0; color: #0C0C0F; cursor: pointer;
+  }
+  .lh-burger svg, .lh-icons .lh-icon svg { width: 28px; height: 28px; }
+  .lh-logo { position: absolute; left: 50%; top: 15px; transform: translateX(-50%); }
+  .lh-icon--account { display: none; }
+  .lh-icon--search { width: 36px; height: 44px; padding: 8px 6px 8px 2px; } /* live: search glyph at x 304 */
+  .lh-icon--cart { width: 44px; height: 44px; }
+}
