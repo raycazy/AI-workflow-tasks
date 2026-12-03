@@ -1,0 +1,94 @@
+/* ============================================================================
+   Holy Gels design tokens (machine readable source of truth)
+   Source: live extraction of holygels.com, 2026-10-26 (fresh Playwright
+   context: homepage, starter kit page, a design PDP, the UpCart drawer).
+   Companion: design-system.html (human reference) + tokens.json (same values).
+
+   USAGE: link this file and use var(--brand-black), var(--brand-pink-active)
+   and the rest instead of hardcoding hex.
+     <link rel="stylesheet" href="/brand-guides/holygels/tokens.css">
+
+   RULE: these are the brand's REAL values. Buy buttons are black, 4px,
+   sentence case Inter 600; theme components are square; pinks are grounds,
+   hot pink #FF006C is rationed. Do not improve them.
+   Seasonal colours (autumn brown #401E00 countdown) are deliberately absent.
+   ============================================================================ */
+:root {
+  /* Brand */
+  --brand-black:            #000000;  /* theme --heading and --PRIMARY-BUTTONS-COLOR-BG: every conversion CTA, headings, prices, footer ground */
+  --brand-ink:              #0C0C0F;  /* theme --text: default body text and header icons */
+  --brand-accent:           #FF006C;  /* theme --accent, --saving-bg, --sold-bg: comparison ticks, cart progress start; small high signal moments only */
+  --brand-magenta:          #FF00A7;  /* checkout accent setting; the 5x numeral in the comparison block (pixel #FD02AB) */
+  --brand-cart-bar:         #FF009D;  /* UpCart reserved cart bar ground (app setting) */
+  --brand-pink-refill:      #EA4884;  /* REFILL SETS header button */
+  --brand-pink-mid:         #FF91B5;  /* mono eyebrows, -73% badge */
+  --brand-pink-rose:        #F7B4CA;  /* home FAQ active tab, comparison heading, active Application / Removal toggle (fill and 1px border) */
+  --brand-pink-announce:    #FFCEE2;  /* announcement bar ground */
+  --brand-pink-stat:        #FFD3E3;  /* stat cards, press band end */
+  --brand-pink-active:      #FFD7E2;  /* selected tier pill, step number circle */
+  --brand-pink-active-border: #F3CBDC;  /* 1px border on the selected tier pill */
+  --brand-pink-idle:        #FFF9FC;  /* unselected tier pill fill */
+  --brand-pink-tile:        #FFF8FB;  /* free gift tile ground */
+  --brand-green-badge:      #00BB5F;  /* Best Value and Most Popular tabs on tier pills */
+  --brand-green-free:       #62D575;  /* FREE label above each gift name */
+  --brand-green-stock:      #75D243;  /* in stock dot */
+  --brand-plum:             #610641;  /* 1px dashed border on gift tiles */
+  --brand-sale-red:         #FF0000;  /* PLP sale price */
+  /* Surface */
+  --brand-white:            #FFFFFF;  /* theme --bg: page ground, header, cart drawer */
+  --brand-ground-grey:      #F4F4F4;  /* product media panels, best seller image grounds */
+  --brand-slot-grey:        #F5F5F5;  /* empty design slot in the bundle builder */
+  --brand-panel:            #FAFAFA;  /* PDP accordion rows */
+  --brand-cart-panel:       #FBFBFB;  /* UpCart upsell tile and drawer footer */
+  --brand-ground-warm:      #F8F4F2;  /* warm off white bands (also #F7F6F5, #FBF6F4) */
+  --brand-unit-tag:         #F4F0F0;  /* per set price tag in the price row */
+  --brand-strip:            #222222;  /* trust strip under the header, FREE Gifts bar */
+  --brand-nav-cell:         #111111;  /* black cell behind GET STARTED in the header */
+  /* Text */
+  --brand-ink-soft:         #333333;  /* starter kit buy box H1, bullets */
+  --brand-cart-ink:         #161616;  /* UpCart titles and prices */
+  --brand-unit-grey:        #515151;  /* italic per set price */
+  --brand-caption:          #666666;  /* delivery frequency captions (AA on white) */
+  --brand-muted:            #888888;  /* struck compare prices, shipping subline (fails AA for small text on white) */
+  --brand-compare:          #A0A0A0;  /* large struck compare price in the price row */
+  --brand-line:             #D3D3D3;  /* theme --border hairline */
+  --brand-toggle-idle-border: rgba(0,0,0,0.2);  /* idle toggle 1px border on a transparent fill */
+  --brand-search-border:    #DFDFDF;  /* bundle builder search input border */
+  --brand-cart-track:       #EBEBEB;  /* UpCart progress track and milestone circles */
+  --brand-tier-border:      #D4D4D4;  /* unselected tier pill border */
+  /* Gradients */
+  --brand-offer-border:     linear-gradient(98deg, #E42787 0.2%, #8246D9 86.04%);  /* offer card 2px border (border-image) */
+  --brand-offer-fill:       linear-gradient(rgba(247,218,223,0.13), rgba(247,218,223,0.41) 100%);  /* offer card fill */
+  --brand-offer-band:       linear-gradient(27deg, #FFD7E2, #FFBFD0 49%, #FFC9D4 100%);  /* offer card header band */
+  --brand-save-pill:        linear-gradient(90deg, #EC4899, #A855F7);  /* Save 73% pill */
+  --brand-tick-dot:         linear-gradient(90deg, #FAAFDF, #FFC9D4 100%);  /* buy box bullet dots */
+  --brand-press-band:       linear-gradient(135deg, #FADCE7, #FFD3E3);  /* AS SEEN IN band */
+  --brand-cart-progress:    linear-gradient(to right, #FF006C, #FF99C2);  /* UpCart free shipping progress fill */
+  /* Type */
+  --brand-font-main:        'Inter', 'Funnel Sans', Helvetica, Arial, sans-serif;  /* dominant face: custom sections, buy box, nav, prices, cart drawer */
+  --brand-font-theme:       'Funnel Sans', sans-serif;  /* Palo Alto theme base: PDP ADD TO CART, footer input, offer card container */
+  --brand-font-mono:        'SF Mono', Menlo, Consolas, Monaco, 'Liberation Mono', monospace;  /* pink eyebrows; system stack, no webfont */
+  --brand-font-stat:        'Poppins', sans-serif;  /* stat cards and comparison blocks only */
+  /* Geometry */
+  --brand-radius-theme:     0px;  /* theme --RADIUS: PDP ATC, tier pills, offer card, inputs, cart buttons */
+  --brand-radius-badge:     2px;  /* -73% badge */
+  --brand-radius:           4px;  /* custom buttons: Pick your Colours, nav CTAs, hero SHOP NOW, Verified chip */
+  --brand-radius-toggle:    1px;  /* Application / Removal toggle */
+  --brand-radius-card:      8px;  /* PDP accordions, UpCart upsell tile, badge tab tops */
+  --brand-radius-media:     12px;  /* home best seller image wrapper (largest radius on the site) */
+  --brand-radius-pill:      20px;  /* Save pill */
+  --brand-shadow:           none;  /* flat: no card or button shadows in the scans */
+  --brand-input-border:     #FFFFFF;  /* footer newsletter input on black (1px solid) */
+  --brand-gutter:           60px;  /* theme --gutter (20px mobile) */
+  --brand-grid-gutter:      20px;  /* theme --grid-gutter */
+  --brand-container:        1400px;  /* most common max width (1200px for narrow bands) */
+  /* Buttons */
+  --brand-btn-bg:           #000000;  /* primary buy button fill and border */
+  --brand-btn-text:         #FFFFFF;  /* primary buy button label */
+  --brand-btn-radius:       4px;  /* button#add-bundle-subscription */
+  --brand-btn-weight:       600;  /* Inter 600 */
+  --brand-btn-size:         19.5px;  /* desktop; 15px at 390 */
+  --brand-btn-pad:          24px;  /* desktop; 22px at 390 */
+  --brand-btn-transform:    none;  /* sentence case */
+  --brand-btn-tracking:     0;  /* no letter spacing */
+}
