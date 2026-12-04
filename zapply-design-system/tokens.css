@@ -1,0 +1,215 @@
+/* ============================================================================
+   Zapply design tokens (machine readable source of truth)
+   Written 2026-12-04 for the homepage redo. Updated 2026-12-05 to the rounds the
+   owner approved (buttons, Franie headings, grounds and depth, brandbook textures).
+   Companion files: design-system.html (human reference, links this file),
+   tokens.json (same values).
+
+     [pages]   used on the three approved homepage versions (outputs/zapply/
+               homepage-design/version-a, -b, -c), 2026-12-05.
+     [ours]    a strength or value the sources do not give; chosen by us and
+               labelled so nobody mistakes it for a brand value.
+
+   SOURCES. Every value carries one label:
+     [book]    client brandbook, August 2026 (zapply-branding.pdf; notes in
+               brandbook-2026-08-notes.md). Colours, gradients, faces, logo rules.
+               The book outranks the live site for new work.
+     [live]    measured on tryzapply.com (brand-guide.md, 2026-11-18; font files
+               and theme geometry variables read again 2026-12-04 from theme t/123).
+               Geometry and component anatomy the book does not define.
+     [derived] a brand colour at an opacity, computed by us. Not a new colour.
+
+   USAGE: link this file first, then use only these variables.
+     <link rel="stylesheet" href="/brand-guides/zapply/tokens.css">
+   The @font-face rules below load the real faces from the Zapply Shopify CDN
+   (CORS open, checked 2026-12-04). Neither face is installed on our Macs, so
+   without this file a page silently falls back to Helvetica Neue.
+
+   HARD RULES
+   1. Blue contrast. White on #009BF6 and #009BF6 on white both measure 2.99:1,
+      under the 3:1 large text bar. The blue never carries text on white and
+      white text never sits on the blue. Allowed: blue fill with navy text
+      (5.43) or black text (7.02); blue text on navy (5.43), on black (7.02),
+      on raised navy (4.63). Not allowed: blue on #194DAA (2.62), so on the
+      Performance Surge gradient text is white (7.83 at the light end).
+   2. Headings are Franie (owner, 2026-12-04: "Using the wrong heading font.
+      This is Fraine"). Body, buttons and prices are Helvetica Now Display.
+      Two exceptions inside a Franie heading: the product name "T1" and every
+      numeral are set in Helvetica Now Display, because Franie draws the
+      figure 1 as a plain stroke and "T1" reads as "TI".
+   3. Even font sizes only. No cream, no red, no second blue: the book names
+      four colours and two gradients.
+   4. No spacing scale is defined here: the live site shares none and the
+      book gives none (see tokens.json "spacing" for what was observed).
+   5. No blue button (owner, 2026-12-04: "cta colors not following brand").
+      On light grounds a navy fill with white text, on dark grounds a white
+      fill with navy text. The blue fill is for pills, tabs and tickers only.
+   6. Dark grounds are never one flat fill across a whole section: a brand
+      gradient, a soft glow that fades out inside its box, and a brandbook
+      texture image (cover, never stretched, never tiled). Nothing sits over
+      people in photos.
+   ============================================================================ */
+
+/* Fonts [live files, book faces]. Family names match the live theme rules
+   ('Helvetica-now', 'Franie') so a :root paste into the theme works as is.
+   Franie weight mapping follows the live theme: 400 is the SemiLight file,
+   500 is Regular, 600 SemiBold, 700 Bold. Use --brand-franie-* weights below. */
+@font-face { font-family: 'Helvetica-now'; font-weight: 400; font-style: normal; font-display: swap;
+  src: url('https://tryzapply.com/cdn/shop/files/HelveticaNowDisplay-Regular_5eaceb36-3265-4d81-8515-8fcee67187d0.woff2?v=1757170900') format('woff2'),
+       url('https://tryzapply.com/cdn/shop/files/HelveticaNowDisplay-Regular_35ad902a-5b02-49a2-8b1b-2711a487267e.woff?v=1757170899') format('woff'); }
+@font-face { font-family: 'Helvetica-now'; font-weight: 500; font-style: normal; font-display: swap;
+  src: url('https://tryzapply.com/cdn/shop/files/HelveticaNowDisplay-Medium.woff2?v=1757170826') format('woff2'),
+       url('https://tryzapply.com/cdn/shop/files/HelveticaNowDisplay-Medium.woff?v=1757170828') format('woff'); }
+@font-face { font-family: 'Helvetica-now'; font-weight: 700; font-style: normal; font-display: swap;
+  src: url('https://tryzapply.com/cdn/shop/files/HelveticaNowDisplay-Bold.woff2?v=1757170712') format('woff2'),
+       url('https://tryzapply.com/cdn/shop/files/HelveticaNowDisplay-Bold.woff?v=1757170713') format('woff'); }
+@font-face { font-family: 'Franie'; font-weight: 400; font-style: normal; font-display: swap;
+  src: url('https://tryzapply.com/cdn/shop/files/Franie-SemiLight.otf?v=1756901543') format('opentype'); }
+@font-face { font-family: 'Franie'; font-weight: 500; font-style: normal; font-display: swap;
+  src: url('https://tryzapply.com/cdn/shop/files/Franie-Regular.otf?v=1756901543') format('opentype'); }
+@font-face { font-family: 'Franie'; font-weight: 600; font-style: normal; font-display: swap;
+  src: url('https://tryzapply.com/cdn/shop/files/Franie-SemiBold.otf?v=1756901544') format('opentype'); }
+@font-face { font-family: 'Franie'; font-weight: 700; font-style: normal; font-display: swap;
+  src: url('https://tryzapply.com/cdn/shop/files/Franie-Bold.otf?v=1756901543') format('opentype'); }
+
+:root {
+  /* Brand colours [book p33] */
+  --brand-navy:              #0A1F44;  /* Zapply Navy: logo, main ink, dark grounds, primary button */
+  --brand-blue:              #009BF6;  /* Performance Blue: highlights and key information. Pills, tabs, tickers, ticks, stars, accent words on dark. Never a button fill */
+  --brand-white:             #FFFFFF;  /* Peak White: main ground, about half of any layout (book p36) */
+  --brand-black:             #000000;  /* Core Black: second dark ground, ink */
+  --brand-surge-end:         #194DAA;  /* gradient stop only, never a flat fill or text colour [book p34] */
+
+  /* Shape aliases kept from the canonical token set */
+  --brand-accent:            #009BF6;  /* = blue */
+  --brand-accent-deep:       #0A1F44;  /* = navy: use for small accent text on light, where blue fails */
+  --brand-dark:              #0A1F44;  /* = navy */
+  --brand-on-accent:         #0A1F44;  /* text on a blue pill, tab or ticker: navy 5.43 (black 7.02 also allowed). Never white */
+
+  /* Gradients [book p34]. Stops are the book's; the angles are read from the page render */
+  --brand-grad-core-depth:   linear-gradient(180deg, #0A1F44 0%, #000000 100%);  /* navy top to black bottom */
+  --brand-grad-surge:        linear-gradient(200deg, #0A1F44 0%, #194DAA 100%);  /* navy top right to blue bottom left */
+
+  /* Depth on dark grounds [pages: version A round 4 and 5, B and C panels]. Each is its own layer
+     with one fill (Figma ready: no stacked backgrounds, no filters, no blend modes) */
+  --brand-glow-blue:         radial-gradient(closest-side, rgba(0, 155, 246, 0.30) 0%, rgba(0, 155, 246, 0.12) 50%, rgba(0, 155, 246, 0) 100%);
+  --brand-glow-navy:         radial-gradient(closest-side, rgba(10, 31, 68, 1) 0%, rgba(10, 31, 68, 0.55) 50%, rgba(10, 31, 68, 0) 100%);
+  --brand-glow-surge:        radial-gradient(closest-side, rgba(25, 77, 170, 0.60) 0%, rgba(25, 77, 170, 0.22) 50%, rgba(25, 77, 170, 0) 100%);
+  --brand-glass-bg:          rgba(0, 0, 0, 0.42);        /* translucent dark card on a lit panel (black at 42%) */
+  --brand-glass-bg-deep:     rgba(0, 0, 0, 0.54);        /* ingredient cards on the Surge panel */
+  --brand-glass-edge:        rgba(255, 255, 255, 0.16);  /* hairline light edge, all four sides */
+  /* Brandbook textures [book p38, files in assets/brandbook-2026-08/textures/web/]. The book says
+     "used subtly" and gives no number: these layer opacities are [ours], set on the image layer */
+  --brand-texture-opacity-dark:  0.3;   /* -light overlay files on black, navy and Core Depth (0.5 read too heavy behind text, checked 2026-12-05) */
+  --brand-texture-opacity-lit:   0.3;   /* -light overlay files on Performance Surge panels */
+  --brand-texture-opacity-light: 0.2;   /* -ink overlay files on white and the pale tint, edges and dividers only */
+
+  /* Light register: surfaces and text */
+  --brand-bg:                #FFFFFF;  /* [book] page ground */
+  --brand-surface-soft:      #F5F6F8;  /* [derived] navy at 4% on white, for an alternate band; navy text 15.03 */
+  --brand-ink:               #0A1F44;  /* [book] headings, 16.25 on white */
+  --brand-body:              #0A1F44;  /* [book] body copy; #000000 is also allowed (21.0) */
+  --brand-muted:             #4F5E78;  /* [derived] navy at 72% on white: captions, 6.55 on white, 6.06 on soft */
+  --brand-line:              #E2E4E9;  /* [derived] navy at 12% on white: hairlines and dividers (decorative) */
+  --brand-input-border:      #788498;  /* [live geometry, book colour] navy at 55% (Dawn --inputs-border-opacity 0.55), 3.78 on white */
+
+  /* Dark register: navy and black grounds */
+  --brand-dark-bg:           #0A1F44;  /* [book] navy ground */
+  --brand-dark-bg-deep:      #000000;  /* [book] black ground */
+  --brand-dark-raised:       #192C4F;  /* [derived] white at 6% on navy: cards on a navy ground; white 13.87, blue 4.63 */
+  --brand-on-dark:           #FFFFFF;  /* text on navy 16.25, on black 21.0 */
+  --brand-on-dark-muted:     rgba(255, 255, 255, 0.72);  /* [derived] = #BAC0CB on navy (8.89), #B8B8B8 on black (10.59) */
+  --brand-on-dark-accent:    #009BF6;  /* blue text on navy 5.43, black 7.02: eyebrows, key numbers */
+  --brand-on-dark-line:      rgba(255, 255, 255, 0.10);  /* [live] idle ingredient tab border on the dark ground */
+  --brand-on-dark-line-faint: rgba(255, 255, 255, 0.08); /* [live] ingredient card border on the dark ground */
+
+  /* Type faces [book p41 to 44], each declared once */
+  --brand-font-sans:         'Helvetica-now', 'Helvetica Now Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --brand-font-franie:       'Franie', 'Helvetica-now', 'Helvetica Now Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --brand-font-heading:      var(--brand-font-franie);  /* [pages, owner ruling] every section heading and the hero headline */
+  --brand-font-head:         var(--brand-font-sans);    /* Helvetica Now Display Bold: buttons, prices, big figures, and T1 or numerals inside a Franie heading. Not for section headings (name kept for older pages) */
+  --brand-font-sub:          var(--brand-font-sans);    /* subheadings: Helvetica Now Display Medium */
+  --brand-font-body:         var(--brand-font-sans);    /* body and numerals: Helvetica Now Display Regular */
+  --brand-font-display:      var(--brand-font-franie);  /* = heading face (the book's differentiation face). Never for "T1" or numerals */
+
+  /* Weights */
+  --brand-weight-regular:    400;  /* Helvetica Now Display Regular */
+  --brand-weight-medium:     500;  /* Helvetica Now Display Medium */
+  --brand-weight-bold:       700;  /* Helvetica Now Display Bold */
+  --brand-franie-regular:    500;  /* Franie Regular file (live theme maps 400 to SemiLight) */
+  --brand-franie-semibold:   600;  /* Franie SemiBold file: section headings on the live site and on versions A and B (C uses 700) */
+  --brand-franie-bold:       700;  /* Franie Bold file: the book's Franie headline weight */
+
+  /* Type scale [even values]: desktop, then mobile. Heading sizes measured on the three approved pages, 2026-12-05 */
+  --brand-size-display:      64px;  --brand-size-display-m: 36px;  /* [pages] guarantee "90 days to decide." A 64, B and C 56 */
+  --brand-size-h1:           56px;  --brand-size-h1-m:      32px;  /* [pages] hero headline: A 56, B 52, C 68; phone 32 on all three */
+  --brand-size-h2:           48px;  --brand-size-h2-m:      28px;  /* [pages] section headings: A and B 48, C 44; phone 28 */
+  --brand-size-h3:           36px;  --brand-size-h3-m:      26px;  /* live product title 36 / 25 */
+  --brand-size-h4:           20px;                                 /* live card title 20 */
+  --brand-size-card-name:    18px;  --brand-size-card-name-m: 16px; /* [pages] ingredient name in Franie 600: A 18, C 16; phone 16 */
+  --brand-size-body-lg:      18px;  --brand-size-body-lg-m: 14px;  /* live buy box body 18 / 13 */
+  --brand-size-body:         16px;  --brand-size-body-m:    14px;  /* live body 14 to 16 */
+  --brand-size-small:        14px;  --brand-size-small-m:   12px;
+  --brand-size-eyebrow:      14px;  /* live eyebrow on dark: uppercase, tracking 3.5px */
+  --brand-size-label:        12px;  /* live eyebrow pill 11, rounded up to even: uppercase, tracking 1.8px */
+  --brand-lh-display:        1.08;  /* live 64 / 69.36 */
+  --brand-lh-head:           1.15;  /* live 1.1 to 1.2 */
+  --brand-lh-body:           1.5;   /* live 1.5 to 1.55 */
+  --brand-track-head:        -1px;  /* live section H2s and product title */
+  --brand-track-eyebrow:     3.5px;
+  --brand-track-label:       1.8px;
+
+  /* Radius tiers [live] */
+  --brand-radius-sm:         6px;    /* PDP add to cart, checked subscription box, small badges */
+  --brand-radius-control:    10px;   /* permanent CTAs ("Shop Now", "Get started today"), Dawn --inputs-radius, search input */
+  --brand-radius-card:       14px;   /* Hall of Fame cards, expert cards, lab badge */
+  --brand-radius-media:      15px;   /* home gallery images, the most frequent radius on the home page (24 nodes) */
+  --brand-radius-pill:       999px;  /* eyebrow pills, "Learn more", tier badges, ingredient tabs */
+  --brand-radius-round:      50%;    /* avatars, carousel arrows, seals */
+  --brand-radius:            10px;   /* default = control */
+
+  /* Elevation [live] */
+  --brand-shadow:            none;   /* default: ingredient cards, expert cards, guarantee box are flat (live box-shadow none, 2026-12-04) */
+  --brand-shadow-card:       0 6px 18px rgba(0, 0, 0, 0.18);  /* photo cards: live Hall of Fame cards (article.hof-card, 2026-12-04) */
+  --brand-shadow-hover:      0 6px 18px rgba(0, 0, 0, 0.35);  /* CTA hover, measured on the sale hero CTA */
+
+  /* Focus [ours: focus states were not measured live] */
+  --brand-focus:             #0A1F44;  /* 2px ring on light grounds (blue on white would be 2.99) */
+  --brand-focus-on-dark:     #009BF6;  /* 2px ring on navy and black grounds */
+
+  /* Buttons [live anatomy, book colours] */
+  --brand-btn-height:        60px;   /* permanent CTAs, desktop and mobile */
+  --brand-btn-pad:           0 36px; /* horizontal padding from the permanent "Learn more" CTA */
+  --brand-btn-size:          22px;   /* permanent CTAs, sentence case */
+  --brand-btn-weight:        700;
+  --brand-btn-transform:     none;
+  --brand-btn-tracking:      0px;
+  --brand-btn-radius:        10px;
+  --brand-btn-height-compact: 52px;  /* buy box CTA, 47 on mobile */
+  --brand-btn-size-compact:  18px;   /* buy box CTA, 16 on mobile */
+  --brand-btn-transform-compact: uppercase;
+  --brand-btn-tracking-compact:  2px;
+  /* Two buttons only (owner review, 2026-12-04: a blue fill was rejected as off brand) */
+  --brand-btn-bg:            #0A1F44;  /* primary on light grounds: navy fill, white text 16.25 */
+  --brand-btn-fg:            #FFFFFF;
+  --brand-btn-inverse-bg:    #FFFFFF;  /* primary on dark grounds: white fill, navy text 16.25 */
+  --brand-btn-inverse-fg:    #0A1F44;
+  --brand-btn-hover-shadow:  0 6px 18px rgba(0, 0, 0, 0.35);  /* hover state on both */
+  --brand-btn-disabled-bg:   #E2E4E9;  /* disabled: hairline grey fill, muted text */
+  --brand-btn-disabled-fg:   #4F5E78;
+  --brand-btn-small-height:  36px;   /* [pages] "Shop" in the review card foot, 14px text, 6px corners */
+  /* The old accent button tokens (--brand-btn-accent-bg, --brand-btn-accent-fg) were removed on 2026-12-05.
+     The blue fill lives on as a pill, tab and ticker colour only: */
+  --brand-pill-accent-bg:    #009BF6;  /* pills ("2+1 FREE"), active tab, offer ticker, dose tag. Never a button */
+  --brand-pill-accent-fg:    #0A1F44;  /* navy on blue 5.43 */
+  --brand-btn-hover-lift:    -1px;     /* translateY on hover, live "Learn more" */
+  --brand-btn-transition:    0.25s ease;
+
+  /* Inputs [live geometry] */
+  --brand-input-radius:      10px;
+  --brand-input-border-width: 1px;
+
+  /* Logo [book] */
+  --brand-logo-min-width:    150px;  /* web minimum */
+  --brand-logo-clear:        12px;   /* half the Z width at 150px; scales as 8.2% of logo width */
+}
