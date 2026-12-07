@@ -33,7 +33,6 @@
     { k: 'wand', name: 'Application Wand', img: 'assets/kit/gift-wand.jpg', v: F.wand.value },
   ];
   var LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><circle cx="12" cy="16" r="1"/><path class="lock-shackle" d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-  var GIFT = '<svg viewBox="0 0 24 24"><g class="gift-lid"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></g><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/></svg>';
   var DASH = '<svg class="bslot__dash" viewBox="0 0 66 66" preserveAspectRatio="none"><rect x="1" y="1" width="64" height="64" rx="8"/></svg>';
 
   /* State */
@@ -150,12 +149,10 @@
         if (p === 'unlock') cls.push('is-unlocked', 'lock-open');
         if (!h && p === 'free' && S.swap === null) { cls.push('is-active', 'lock-open'); }
       } else {
-        ic = GIFT;
-        var kitDone = (p === 'kit' || p === 'cart') && S.swap === null;
-        cls.push(kitDone ? 'is-kitdone' : 'is-kitpending');
-        if (kitDone) cls.push('has-check');
+        ic = ''; /* the free gifts come with every first box, so the slot shows as included from the start */
+        cls.push('is-kitdone', 'has-check');
       }
-      if (h) { cls.push('is-filled'); if (p !== 'cart') cls.push('is-editable'); if ((p === 'unlock' || p === 'kit') && S.swap === null) cls.push('has-check'); }
+      if (h) { cls.push('is-filled'); if (p !== 'cart') cls.push('is-editable'); if (p === 'unlock' && S.swap === null) cls.push('has-check'); }
       if (S.swap === idx) cls.push('is-swapping');
       if (landIndex === idx) cls.push('land');
       var label = s.kind === 'paid' ? (otp() ? s.label : s.label) : s.label;
@@ -184,10 +181,9 @@
       if (p === 'cart') return ['', 'Your <em>box</em>'];
       return ['One time · Your designs', n === 0 ? 'Pick your first <em>design</em>.' : 'Now your <em>second</em>.'];
     }
-    if (p === 'paid') return ['Step 1 of 3 · Your designs', n === 0 ? 'Pick your first <em>design</em>.' : 'Now your <em>second</em>.'];
-    if (p === 'unlock') return ['Step 2 of 3 · Unlocked', 'Nice <em>pick</em>.'];
-    if (p === 'free') return ['Step 2 of 3 · Free design', 'Pick your <em>free</em> design.'];
-    if (p === 'kit') return ['Step 3 of 3 · Your free gifts', 'Box <em>complete</em>.'];
+    if (p === 'paid') return ['Step 1 of 2 · Your designs', n === 0 ? 'Pick your first <em>design</em>.' : 'Now your <em>second</em>.'];
+    if (p === 'unlock') return ['Step 2 of 2 · Unlocked', 'Nice <em>pick</em>.'];
+    if (p === 'free') return ['Step 2 of 2 · Free design', 'Pick your <em>free</em> design.'];
     return ['', 'Your <em>box</em>'];
   }
   function renderHead(animate) {
@@ -198,7 +194,7 @@
     if (animate && !still()) { wrap.classList.remove('is-swap'); void wrap.offsetWidth; wrap.classList.add('is-swap'); }
   }
   function renderProgress() {
-    var on = { paid: 1, unlock: 2, free: 2, kit: 3, cart: 3 }[S.phase] || 1;
+    var on = { paid: 1, unlock: 2, free: 2, cart: 2 }[S.phase] || 1;
     if (S.swap !== null) on = S.swap < 2 ? 1 : 2;
     $$('#bb-progress span').forEach(function (s, i) { s.classList.toggle('is-on', i < on); });
   }
@@ -264,7 +260,7 @@
       if (idx < 2) S.paid[idx] = h; else S.free[0] = h;
       renderBSlots(idx); renderBuyBox();
       busy = true;
-      later(MOT.swapback.d, function () { busy = false; S.swap = null; setPhase(S.prev || 'kit', true); });
+      later(MOT.swapback.d, function () { busy = false; S.swap = null; setPhase(S.prev || 'paid', true); });
       return;
     }
     var g = S.phase === 'free' ? S.free : (S.phase === 'paid' ? S.paid : null);
@@ -282,7 +278,7 @@
       } else if (S.phase === 'paid' && otp()) {
         later(MOT.phase.other, function () { busy = false; setPhase('cart', true); });
       } else {
-        later(MOT.phase.other, function () { busy = false; setPhase('kit', true); });
+        later(MOT.phase.other, function () { busy = false; setPhase('cart', true); });
       }
     }
   }
@@ -302,24 +298,22 @@
     var h = idx < 2 ? S.paid[idx] : S.free[0];
     var k = $('#keep-btn'); k.hidden = false; k.textContent = 'Keep ' + design(h).t;
   }
-  $('#keep-btn').addEventListener('click', function () { S.swap = null; setPhase(S.prev || 'kit', true); });
+  $('#keep-btn').addEventListener('click', function () { S.swap = null; setPhase(S.prev || 'paid', true); });
 
   /* Phases */
   function setPhase(p, animate) {
     var phone = isPhone();
     var before = sheet.getBoundingClientRect();
-    var prevPhase = S.phase;
     S.phase = p;
     bb.dataset.phase = 'none';
-    var wine = p === 'unlock' || p === 'kit';
+    var wine = p === 'unlock';
     bb.classList.toggle('is-wine', wine && S.swap === null);
     bb.classList.toggle('is-otp', otp());
-    var viewId = S.swap !== null ? 'view-pick' : ({ paid: 'view-pick', free: 'view-pick', unlock: 'view-unlock', kit: 'view-kit', cart: 'view-cart' }[p]);
+    var viewId = S.swap !== null ? 'view-pick' : ({ paid: 'view-pick', free: 'view-pick', unlock: 'view-unlock', cart: 'view-cart' }[p]);
     $$('.bb__view').forEach(function (v) { v.hidden = v.id !== viewId; v.classList.remove('is-enter'); });
     if (S.swap === null) $('#keep-btn').hidden = true;
     renderBSlots(); renderHead(animate); renderProgress();
     if (viewId === 'view-pick') { refreshCards(); updateArrows(); }
-    if (p === 'kit') renderKitView();
     if (p === 'cart') renderCart();
     if (p === 'unlock') fitCollage();
     var v = $('#' + viewId);
@@ -332,7 +326,6 @@
         sheet.animate([{ height: before.height + 'px' }, { height: after.height + 'px' }], { duration: MOT.height.d, easing: MOT.height.e });
       }
       if (p === 'unlock' && S.swap === null) unlockFx();
-      if (p === 'kit' && prevPhase === 'free' && S.swap === null) kitFx();
     }
     if (p === 'cart') armShip();
     if (viewId === 'view-pick') sheet.scrollTop = 0;
@@ -342,11 +335,6 @@
     $('#collage').style.setProperty('--z', z.toFixed(3));
     var picks = (D.tabs.filter(function (t) { return t.key === 'xmas'; })[0].items).slice(0, 4);
     $$('#collage .tile img').forEach(function (im, i) { var d = design(picks[i]); im.src = d.img; im.alt = ''; });
-  }
-  function renderKitView() {
-    $('#kitv-list').innerHTML = KIT.map(function (k, i) {
-      return '<li class="kitv__row" style="animation-delay:' + (MOT.kitrows.delay + MOT.kitrows.stagger * i) + 'ms"><span class="kitv__img"><img src="' + k.img + '" alt=""></span><span class="kitv__name">' + k.name + '</span><span class="kitv__meta"><s class="kitv__was">' + money(k.v) + '</s><span class="tag">Free</span></span></li>';
-    }).join('');
   }
   function renderCart() {
     var lines = S.paid.map(function (h, i) {
@@ -388,7 +376,7 @@
   }
   function closeBuilder(force) {
     if (!S.open) return;
-    var finished = S.phase === 'kit' || S.phase === 'cart';
+    var finished = S.phase === 'cart';
     var any = S.paid.some(Boolean) || S.free.some(Boolean);
     if (!force && !finished && any) { showConfirm(); return; }
     if (finished) S.added = true;
@@ -415,7 +403,6 @@
     closeBuilder(false);
   });
   $('#unlock-btn').addEventListener('click', function () { setPhase('free', true); });
-  $('#kit-btn').addEventListener('click', function () { setPhase('cart', true); });
   $('#checkout-btn').addEventListener('click', function () { /* prototype: checkout is not wired */ });
 
   /* Drag to close (phone) */
@@ -450,28 +437,6 @@
   function center(el) { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
   function unlockFx() {
     later(MOT.confetti.delay, function () { var b = $('#collage .badge'); var c = center(b); burst(c.x, c.y, MOT.confetti.count, MOT.confetti.power, true); });
-  }
-  function kitFx() {
-    var slot = $('.bslot--kit'); if (!slot) return;
-    slot.classList.add('gift-pop');
-    var c = center($('.bslot__box', slot));
-    if (still()) return;
-    var layer = $('#chips');
-    KIT.forEach(function (k, i) {
-      var chip = document.createElement('span'); chip.className = 'chip'; chip.innerHTML = '<img src="' + k.img + '" alt="">';
-      chip.style.left = c.x + 'px'; chip.style.top = c.y + 'px'; chip.style.opacity = '0'; layer.appendChild(chip);
-      var x = (i - 1) * 44, up = -(62 + (i % 2) * 10);
-      setTimeout(function () {
-        var a = chip.animate([
-          { transform: 'translate(0,0) scale(.2)', opacity: 0 },
-          { transform: 'translate(' + x + 'px,' + up + 'px) scale(1.05)', opacity: 1, offset: 0.45 },
-          { transform: 'translate(' + x + 'px,' + up + 'px) scale(1)', opacity: 1, offset: 0.75 },
-          { transform: 'translate(' + x + 'px,' + (up - 26) + 'px) scale(.85)', opacity: 0 },
-        ], { duration: MOT.chips.d, easing: MOT.chips.e, fill: 'forwards' });
-        a.onfinish = function () { chip.remove(); };
-      }, MOT.chips.delay + MOT.chips.stagger * i);
-    });
-    later(MOT.kitconfetti.delay, function () { burst(c.x, c.y, MOT.kitconfetti.count, MOT.kitconfetti.power, true); });
   }
 
   /* Confetti on a canvas: physics from FLOW.md section 3 */
@@ -566,10 +531,9 @@
     'pick1': function () { reset('on'); S.paid = [P.a, null]; renderBuyBox(); openBuilder(); },
     'unlock': function () { reset('on'); S.paid = [P.a, P.b]; S.phase = 'unlock'; renderBuyBox(); openBuilder(); },
     'free': function () { reset('on'); S.paid = [P.a, P.b]; S.phase = 'free'; renderBuyBox(); openBuilder(); },
-    'kit': function () { reset('on'); S.paid = [P.a, P.b]; S.free = [P.f]; S.phase = 'kit'; renderBuyBox(); openBuilder(); },
-    'swap': function () { STATES.kit(); startSwap(0); },
+    'swap': function () { STATES.free(); startSwap(0); },
     'confirm': function () { STATES.pick1(); showConfirm(); },
-    'cart': function () { STATES.kit(); setPhase('cart', false); },
+    'cart': function () { reset('on'); S.paid = [P.a, P.b]; S.free = [P.f]; S.phase = 'cart'; renderBuyBox(); openBuilder(); },
     'cart-bottom': function () { STATES.cart(); sheet.scrollTop = sheet.scrollHeight; },
     'otp-step1': function () { reset('off'); openBuilder(); },
     'otp-cart': function () { reset('off'); S.paid = [P.a, P.b]; S.phase = 'cart'; renderBuyBox(); openBuilder(); },
@@ -581,7 +545,7 @@
   /* Init */
   renderGalleryThumbs(); renderKitList(); renderBuyBox(); renderTabs(); renderCards(); S.tabsDone = true; renderBSlots(); renderProgress();
   var proof = q.get('proof');
-  var seq = proof === 'view' ? ['step1', 'pick1', 'unlock', 'free', 'kit', 'swap', 'confirm', 'cart', 'cart-bottom', 'otp-step1', 'otp-cart', 'sticky']
+  var seq = proof === 'view' ? ['step1', 'pick1', 'unlock', 'free', 'swap', 'confirm', 'cart', 'cart-bottom', 'otp-step1', 'otp-cart', 'sticky']
     : (proof === 'full' ? ['buybox-on', 'buybox-off', 'buybox-added'] : null);
   var start = q.get('state') || (seq ? seq[0] : null);
   if (start && STATES[start]) {
