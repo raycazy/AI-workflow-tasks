@@ -42,6 +42,7 @@
 
   /* ---------- Buy box ---------- */
   function renderGalleryThumbs() {
+    if (!$('#gallery-thumbs')) return; /* the live gallery is static markup now */
     var picks = ['rose-champagne', 'wine-red', 'precious-red', 'classic-white-french-tip'].filter(design);
     $('#gallery-thumbs').innerHTML = '<img src="assets/kit/starter-kit.jpg" alt="">' + picks.map(function (h) { return '<img src="' + design(h).img + '" alt="' + esc(design(h).t) + '">'; }).join('');
   }
@@ -62,9 +63,9 @@
       '<span class="tag tag--slot tag--free">Free</span><span class="tag tag--slot tag--incl">Included</span>' +
       '<span class="pslot__box"><span class="pslot__main">' + (f ? '<img src="' + design(f).img + '" alt="">' : icon('plus')) + '</span>' +
       '<span class="pslot__alt"><img src="assets/kit/gift-lamp.jpg" alt=""></span></span>' +
-      '<span class="pslot__label">' + (on ? (f ? esc(design(f).t) : 'Design 3') : 'UV lamp') + '</span></button>';
-    html += '<button class="pslot pslot--kit pslot--extra" data-slot="3" aria-label="Free starter kit"' + (on ? '' : ' tabindex="-1"') + '><span class="tag tag--slot tag--free">Free</span>' +
-      '<span class="pslot__box"><img class="kitimg" src="assets/kit/starter-kit.jpg" alt=""></span><span class="pslot__label">Starter kit</span></button>';
+      '<span class="pslot__label">' + (on ? (f ? esc(design(f).t) : 'Free design') : 'UV lamp') + '</span></button>';
+    html += '<button class="pslot pslot--kit pslot--extra" data-slot="3" aria-label="Free gifts"' + (on ? '' : ' tabindex="-1"') + '>' +
+      '<span class="pslot__box"><span class="giftstack">' + KIT.map(function (k) { return '<img src="' + k.img + '" alt="">'; }).join('') + '</span></span><span class="pslot__label">Free gifts</span></button>';
     $('#pslots').innerHTML = html;
   }
   function renderKitList() {
@@ -79,14 +80,14 @@
     $('#offer').classList.toggle('is-on', on);
     $('#plan-switch').setAttribute('aria-checked', on ? 'true' : 'false');
     $('#offer-title').textContent = on ? 'Buy 2, get 1 free' : 'Pick your designs';
-    $('#offer-sub').textContent = on ? 'First box: 3 designs and the starter kit for ' + short(F.firstBox.value) : '2 designs, one time. UV lamp included.';
+    $('#offer-sub').textContent = on ? 'First box: 3 designs and the free gifts for ' + short(F.firstBox.value) : '2 designs, one time. UV lamp included.';
     $('#offer-price').textContent = money(on ? F.perSetOn.value : F.perSetOff.value);
     $('#offer-per').textContent = on ? 'per set, first box' : 'per set';
     var done = S.added;
-    $('#main-btn-label').textContent = done ? 'Go to checkout' : 'Pick your designs';
+    $('#main-btn-label').textContent = done ? 'Add to cart' : 'Pick your designs';
     $('#main-btn-price').textContent = money(on ? F.firstBox.value : F.otpPrice.value);
     var was = $('#main-btn-was'); was.textContent = 'Worth ' + money(F.totalValueOn.value); was.hidden = !on;
-    $('#sticky-btn').textContent = done ? 'Go to checkout' : 'Pick your designs';
+    $('#sticky-btn').textContent = done ? 'Add to cart' : 'Pick your designs';
   }
   function renderBuyBox() { renderPageSlots(); renderOfferText(); }
 
@@ -96,7 +97,7 @@
     renderBuyBox();
   });
   $('#main-btn').addEventListener('click', function () { openBuilder(); });
-  $('#strip-btn').addEventListener('click', function () { if (S.plan !== 'on') { S.plan = 'on'; renderBuyBox(); } openBuilder(); });
+  if ($('#strip-btn')) $('#strip-btn').addEventListener('click', function () { if (S.plan !== 'on') { S.plan = 'on'; renderBuyBox(); } openBuilder(); });
   $('#sticky-btn').addEventListener('click', function () { openBuilder(); });
   $('#pslots').addEventListener('click', function (e) {
     var b = e.target.closest('.pslot'); if (!b) return;
@@ -115,6 +116,12 @@
       $('#sticky-btn').tabIndex = show ? 0 : -1;
     }
     window.hgStickyCheck = function () { set(btn.getBoundingClientRect().bottom < 0 && !S.open); };
+    /* Jumps (Home key, anchor links) can skip from above the button to below it without an intersection change */
+    var tick = false;
+    window.addEventListener('scroll', function () {
+      if (tick) return; tick = true;
+      requestAnimationFrame(function () { tick = false; window.hgStickyCheck(); });
+    }, { passive: true });
     if (!('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (en) {
       var e = en[0];
@@ -126,7 +133,7 @@
   function otp() { return S.plan === 'off'; }
   function slotsSpec() {
     var spec = [{ kind: 'paid', i: 0, label: 'Design 1' }, { kind: 'paid', i: 1, label: 'Design 2' }];
-    if (!otp()) { spec.push({ kind: 'free', i: 0, label: 'Free' }); spec.push({ kind: 'kit', label: 'Free kit' }); }
+    if (!otp()) { spec.push({ kind: 'free', i: 0, label: 'Free design' }); spec.push({ kind: 'kit', label: 'Free gifts' }); }
     return spec;
   }
   function renderBSlots(landIndex) {
@@ -144,7 +151,9 @@
         if (!h && p === 'free' && S.swap === null) { cls.push('is-active', 'lock-open'); }
       } else {
         ic = GIFT;
-        cls.push((p === 'kit' || p === 'cart') && S.swap === null ? 'is-kitdone' : 'is-kitpending');
+        var kitDone = (p === 'kit' || p === 'cart') && S.swap === null;
+        cls.push(kitDone ? 'is-kitdone' : 'is-kitpending');
+        if (kitDone) cls.push('has-check');
       }
       if (h) { cls.push('is-filled'); if (p !== 'cart') cls.push('is-editable'); if ((p === 'unlock' || p === 'kit') && S.swap === null) cls.push('has-check'); }
       if (S.swap === idx) cls.push('is-swapping');
@@ -152,6 +161,7 @@
       var label = s.kind === 'paid' ? (otp() ? s.label : s.label) : s.label;
       html += '<button class="' + cls.join(' ') + '" data-idx="' + idx + '" aria-label="' + (h ? 'Change ' + s.label + ', ' + esc(design(h).t) : s.label) + '"' + (s.kind === 'kit' ? ' tabindex="-1"' : '') + '>' +
         '<span class="bslot__box">' + DASH + '<span class="bslot__icon">' + ic + '</span>' + (h ? '<img class="bslot__img" src="' + design(h).img + '" alt="">' : '') +
+        (s.kind === 'kit' ? '<span class="giftstack">' + KIT.map(function (k) { return '<img src="' + k.img + '" alt="">'; }).join('') + '</span>' : '') +
         '<span class="bslot__check">' + icon('check') + '</span><span class="bslot__swapbadge">' + icon('swap') + '</span></span>' +
         '<span class="bslot__label">' + label + '</span></button>';
     });
@@ -177,7 +187,7 @@
     if (p === 'paid') return ['Step 1 of 3 · Your designs', n === 0 ? 'Pick your first <em>design</em>.' : 'Now your <em>second</em>.'];
     if (p === 'unlock') return ['Step 2 of 3 · Unlocked', 'Nice <em>pick</em>.'];
     if (p === 'free') return ['Step 2 of 3 · Free design', 'Pick your <em>free</em> design.'];
-    if (p === 'kit') return ['Step 3 of 3 · Your gift', 'Box <em>complete</em>.'];
+    if (p === 'kit') return ['Step 3 of 3 · Your free gifts', 'Box <em>complete</em>.'];
     return ['', 'Your <em>box</em>'];
   }
   function renderHead(animate) {
@@ -351,14 +361,14 @@
       KIT.forEach(function (k, i) { rows += '<li class="frow' + (i === 0 ? ' frow--div' : '') + '"><span class="frow__img"><img src="' + k.img + '" alt=""></span><span>' + k.name + '</span><s class="frow__was">' + money(k.v) + '</s><span class="tag">Free</span></li>'; });
       $('#freebox-list').innerHTML = rows;
       $('#ship-was').textContent = money(F.delivery.value);
-      $('#planline').innerHTML = '<strong>Your subscription:</strong> 2 new designs for ' + short(F.renewal.value) + ' every ' + F.cadence.value + ' weeks, starting ' + F.firstRenewal.value + ' weeks after this box. It renews automatically until you cancel. Skip, swap designs or cancel anytime in your account. The free design and starter kit come in this first box only.';
+      $('#planline').innerHTML = '<strong>Your subscription:</strong> 2 new designs for ' + short(F.renewal.value) + ' every ' + F.cadence.value + ' weeks, starting ' + F.firstRenewal.value + ' weeks after this box. It renews automatically until you cancel. Skip, swap designs or cancel anytime in your account. The free design and free gifts come in this first box only.';
       $('#tot-value').textContent = money(F.totalValueOn.value);
       $('#tot-total').textContent = money(F.firstBox.value);
-      $('#checkout-btn').textContent = 'Go to checkout · ' + money(F.firstBox.value);
+      $('#checkout-btn').textContent = 'Add to cart · ' + money(F.firstBox.value);
     } else {
       $('#planline').innerHTML = '<strong>One time order.</strong> Nothing renews. Delivery is worked out at checkout.';
       $('#tot-total').textContent = money(F.otpPrice.value);
-      $('#checkout-btn').textContent = 'Go to checkout · ' + money(F.otpPrice.value);
+      $('#checkout-btn').textContent = 'Add to cart · ' + money(F.otpPrice.value);
     }
   }
 
