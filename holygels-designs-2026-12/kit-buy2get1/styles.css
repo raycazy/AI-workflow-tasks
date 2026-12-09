@@ -16,6 +16,8 @@
   --warm: var(--brand-ground-warm, #F8F4F2);
   --grey: var(--brand-ground-grey, #F4F4F4);
   --free: #15803D;
+  --gold: #D8A167;            /* Holy Gels Christmas gold (brand preferences, 28 Oct); Hassan #67, #68 */
+  --gold-grad: linear-gradient(135deg, #F1D29A 0%, #D8A167 100%);
   --r-btn: 4px; --r-card: 8px; --r-media: 12px; --r-pill: 20px;
   --ease-std: cubic-bezier(.22,.8,.24,1);
   --z-sticky: 20; --z-modal: 40; --z-dialog: 45; --z-fx: 46; --z-proof: 60;
@@ -47,8 +49,13 @@ em { font-style: normal; }
 .offer__price strong { font-size: 24px; line-height: 28px; font-weight: 700; }
 .offer__price span { font-size: 12px; line-height: 16px; color: rgba(255,255,255,.75); max-width: 64px; margin-left: auto; }
 
-.pslots { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; column-gap: 10px; transition: grid-template-columns var(--m-kitcollapse-d) var(--m-kitcollapse-e); }
-.offer:not(.is-on) .pslots { grid-template-columns: 1fr 1fr 1fr 0fr; }
+.pslots { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 10px; }
+.offer:not(.is-on) .pslots { grid-template-columns: 1fr 1fr 1fr 1fr; }
+/* Free design tile in gold (Hassan #67 tag, #68 ring) */
+.pslot--free .pslot__box { box-shadow: 0 0 0 2px var(--gold), 0 0 18px rgba(216,161,103,.45); }
+.pslots .tag--slot.tag--free { background: var(--gold-grad); color: var(--black); box-shadow: 0 0 0 1px #C48F55, 0 2px 8px rgba(0,0,0,.18); }
+.pslot--lamp .pslot__box { overflow: hidden; }
+.pslot--lamp .tag--incl { opacity: 1; }
 .pslot { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
 .pslot__box { position: relative; width: 100%; height: 96px; border-radius: var(--r-card); background: #fff; color: var(--ink); display: flex; align-items: center; justify-content: center; transform-origin: 50% 60%; }
 .pslot__box svg.i { font-size: 26px; stroke-width: 1.2; }
@@ -231,9 +238,10 @@ em { font-style: normal; }
 .tabs__base { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); min-width: 100%; }
 .tab { position: relative; flex-shrink: 0; display: flex; align-items: center; gap: 8px; height: 48px; font-size: 16px; line-height: 22px; font-weight: 500; color: var(--muted); white-space: nowrap; }
 .tab__n { font-size: 12px; line-height: 16px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--grey); color: var(--ink); }
-.tab.is-on { color: var(--black); font-weight: 600; }
-.tab.is-on .tab__n { background: var(--black); color: #fff; }
-.tab.is-on::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--black); z-index: 1; }
+/* Selected category in the brand burgundy (Hassan #72) */
+.tab.is-on { color: var(--burg); font-weight: 600; }
+.tab.is-on .tab__n { background: var(--burg); color: #fff; }
+.tab.is-on::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--burg); z-index: 1; }
 
 /* Carousel */
 .car { position: relative; }
@@ -241,10 +249,19 @@ em { font-style: normal; }
 .car__track::-webkit-scrollbar { display: none; }
 .car__arrow { display: none; }
 .card { flex: 0 0 min(64vw, 280px); scroll-snap-align: start; text-align: left; display: flex; flex-direction: column; gap: 10px; }
-.card__media { position: relative; aspect-ratio: 170 / 216; border-radius: var(--r-media); overflow: hidden; background: var(--grey); transform: translateZ(0); }
+.card__media { position: relative; aspect-ratio: 1 / 1; border-radius: var(--r-media); overflow: hidden; background: var(--grey); transform: translateZ(0); }
 .card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--m-cardtap-d) var(--m-cardtap-e); }
+/* Square card with a swipe strip of the design's own photos (Hassan #70, #71) */
+.card__strip { display: flex; width: 100%; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.card__strip::-webkit-scrollbar { display: none; }
+.card__strip img { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; background: #fff; }
+.card__dots { position: absolute; left: 0; right: 0; bottom: 62px; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
+.card__dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.55); box-shadow: 0 0 0 1px rgba(0,0,0,.12); transition: background 160ms ease, transform 160ms ease; }
+.card__dots i.is-on { background: #fff; transform: scale(1.25); }
+.card__nav { display: none; }
 .card:active .card__media img { transform: scale(.97); }
-.card.is-picked .card__media img { transform: scale(.965); border-radius: 12px; }
+.card__strip { transition: transform var(--m-cardtap-d) var(--m-cardtap-e); }
+.card.is-picked .card__strip { transform: scale(.965); border-radius: 12px; }
 .card__media::after { content: ''; position: absolute; inset: 0; border-radius: var(--r-media); border: 2px solid var(--black); opacity: 0; transition: opacity var(--m-picked-d) var(--m-picked-e); pointer-events: none; }
 .card.is-picked .card__media::after { opacity: 1; }
 .card.shake .card__media img { animation: hgShake var(--m-shake-d) linear; }
@@ -319,11 +336,27 @@ em { font-style: normal; }
 .ship__burst i { position: absolute; width: 6px; height: 8px; border-radius: 1px; }
 .planline { background: var(--warm); border-radius: var(--r-card); padding: 12px 14px; font-size: 14px; line-height: 20px; color: var(--ink); }
 .planline strong { font-weight: 700; }
+/* Summary upsells (Hassan #73): real storefront products */
+.upsells { display: flex; flex-direction: column; gap: 10px; }
+.upsells__title { font-size: 16px; line-height: 22px; font-weight: 600; color: var(--black); }
+.upsells__list { display: flex; flex-direction: column; gap: 8px; }
+.ups { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 8px 8px 8px 8px; border-radius: var(--r-card); background: #fff; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 160ms ease; }
+.ups.is-added { box-shadow: inset 0 0 0 2px var(--burg); }
+.ups__img { width: 56px; height: 56px; border-radius: var(--r-card); overflow: hidden; background: var(--grey); }
+.ups__img img { width: 100%; height: 100%; object-fit: cover; }
+.ups__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ups__name { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--black); }
+.ups__price { font-size: 14px; line-height: 20px; color: var(--ink); }
+.ups__btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 92px; height: 44px; padding: 0 14px; border-radius: var(--r-btn); background: var(--black); color: #fff; font-size: 14px; font-weight: 600; }
+.ups__btn svg { font-size: 16px; }
+.ups.is-added .ups__btn { background: #fff; color: var(--burg); box-shadow: inset 0 0 0 1.5px var(--burg); }
 .totals { display: flex; flex-direction: column; gap: 6px; }
 .totals > div { display: flex; justify-content: space-between; align-items: baseline; }
 .totals__value { font-size: 14px; color: var(--muted); }
 .totals__total dt { font-size: 18px; font-weight: 500; }
 .totals__total dd { font-size: 24px; font-weight: 700; color: var(--black); }
+.renewline { margin-top: -6px; font-size: 14px; line-height: 20px; color: var(--ink); text-align: center; }
+.card.nav-hide .card__nav { display: none !important; }
 .cart__rating { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 14px; flex-wrap: wrap; }
 .bb.is-otp .freebox, .bb.is-otp .ship, .bb.is-otp .totals__value { display: none; }
 
@@ -415,6 +448,12 @@ html.no-anim .ship__fill::after { animation: none !important; opacity: 0; }
   .card { flex: 0 0 calc((100% - 64px) / 5); }
   .card__name { font-size: 18px; line-height: 24px; }
   .card__pill { height: 48px; font-size: 16px; }
+  .card__dots { bottom: 66px; }
+  .card__nav { display: flex; position: absolute; top: 30%; z-index: 2; width: 32px; height: 32px; margin-top: -16px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--black); box-shadow: 0 2px 8px rgba(0,0,0,.16); align-items: center; justify-content: center; font-size: 16px; opacity: .8; transition: opacity 120ms ease; }
+  .card__nav--l { left: 8px; }
+  .card__nav--r { right: 8px; }
+  .card:hover .card__nav, .card__nav:focus-visible { opacity: 1; }
+  .card__nav[disabled] { opacity: 0 !important; pointer-events: none; }
   .car__arrow { display: flex; position: absolute; top: calc((100% - 34px) / 2); z-index: 2; width: 48px; height: 48px; margin-top: -24px; border-radius: 50%; background: #fff; color: var(--black); box-shadow: 0 4px 16px rgba(0,0,0,.14); align-items: center; justify-content: center; font-size: 20px; transition: opacity 120ms ease; }
   .car__arrow--l { left: -22px; }
   .car__arrow--r { right: -22px; }

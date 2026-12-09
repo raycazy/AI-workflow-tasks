@@ -36,8 +36,12 @@
   var DASH = '<svg class="bslot__dash" viewBox="0 0 66 66" preserveAspectRatio="none"><rect x="1" y="1" width="64" height="64" rx="8"/></svg>';
 
   /* State */
-  var S = { plan: 'on', paid: [null, null], free: [null], phase: 'paid', open: false, swap: null, prev: null, added: false, tab: 'all' };
+  var S = { plan: 'on', paid: [null, null], free: [null], phase: 'paid', open: false, swap: null, prev: null, added: false, tab: 'all', ups: {} };
   var bb = $('#bb'), sheet = $('#bb-sheet');
+  var GAL = window.HG_GALLERY || {};
+  var UPS = F.upsells.value;
+  /* The one time box holds 3 designs (Hassan #75, proposed); the subscription box holds 2 paid designs plus the free one */
+  function blankPaid() { return S.plan === 'off' ? new Array(F.otpSets.value).fill(null) : [null, null]; }
 
   /* ---------- Buy box ---------- */
   function renderGalleryThumbs() {
@@ -47,24 +51,27 @@
   }
   function renderPageSlots() {
     var on = S.plan === 'on';
-    var labels = ['Design 1', 'Design 2'];
+    var labels = ['Design 1', 'Design 2', 'Design 3'];
     var html = '';
     var firstEmpty = S.paid.indexOf(null);
-    for (var i = 0; i < 2; i++) {
+    for (var i = 0; i < S.paid.length; i++) {
       var h = S.paid[i];
       html += '<button class="pslot' + (h ? ' is-filled' : '') + (i === firstEmpty ? ' is-next' : '') + (i === 0 ? ' is-first' : '') + '" data-slot="' + i + '" aria-label="' + (h ? 'Change ' + labels[i] + ', ' + esc(design(h).t) : 'Choose ' + labels[i]) + '">' +
         '<span class="pslot__box">' + (h ? '<img src="' + design(h).img + '" alt="">' : icon('plus')) +
         '<svg class="ants" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="1" y="1" width="98" height="98" rx="9" vector-effect="non-scaling-stroke"/></svg></span>' +
         '<span class="pslot__label">' + (h ? esc(design(h).t) : labels[i]) + '</span></button>';
     }
-    var f = S.free[0];
-    html += '<button class="pslot pslot--free' + (f ? ' is-filled' : '') + '" data-slot="2" aria-label="' + (on ? 'Choose your free design' : 'UV lamp, included') + '">' +
-      '<span class="tag tag--slot tag--free">Free</span><span class="tag tag--slot tag--incl">Included</span>' +
-      '<span class="pslot__box"><span class="pslot__main">' + (f ? '<img src="' + design(f).img + '" alt="">' : icon('plus')) + '</span>' +
-      '<span class="pslot__alt"><img src="assets/kit/gift-lamp.jpg" alt=""></span></span>' +
-      '<span class="pslot__label">' + (on ? (f ? esc(design(f).t) : 'Free design') : 'UV lamp') + '</span></button>';
-    html += '<button class="pslot pslot--kit pslot--extra" data-slot="3" aria-label="Free gifts"' + (on ? '' : ' tabindex="-1"') + '>' +
-      '<span class="pslot__box"><span class="giftstack">' + KIT.map(function (k) { return '<img src="' + k.img + '" alt="">'; }).join('') + '</span></span><span class="pslot__label">Free gifts</span></button>';
+    if (on) {
+      /* Free design tile: gold tag (Hassan #67) and gold ring (#68). The free gifts tile left the row (#66); the gifts list below still names them */
+      var f = S.free[0];
+      html += '<button class="pslot pslot--free' + (f ? ' is-filled' : '') + '" data-slot="2" aria-label="Choose your free design">' +
+        '<span class="tag tag--slot tag--free">Free</span>' +
+        '<span class="pslot__box"><span class="pslot__main">' + (f ? '<img src="' + design(f).img + '" alt="">' : icon('plus')) + '</span></span>' +
+        '<span class="pslot__label">' + (f ? esc(design(f).t) : 'Free design') + '</span></button>';
+    } else {
+      html += '<div class="pslot pslot--lamp" aria-label="UV lamp, included"><span class="tag tag--slot tag--incl">Included</span>' +
+        '<span class="pslot__box"><img src="assets/kit/gift-lamp.jpg" alt=""></span><span class="pslot__label">UV lamp</span></div>';
+    }
     $('#pslots').innerHTML = html;
   }
   function renderKitList() {
@@ -79,7 +86,9 @@
     $('#offer').classList.toggle('is-on', on);
     $('#plan-switch').setAttribute('aria-checked', on ? 'true' : 'false');
     $('#offer-title').textContent = on ? 'Buy 2, get 1 free' : 'Pick your designs';
-    $('#offer-sub').textContent = on ? 'First box: 3 designs and the free gifts for ' + short(F.firstBox.value) : '2 designs, one time. UV lamp included.';
+    $('#offer-sub').textContent = on ? 'First box: 3 designs and the free gifts for ' + short(F.firstBox.value) : F.otpSets.value + ' designs, one time. UV lamp included.';
+    /* Hassan #69 (switch on) and #74 (switch off), his wording */
+    $('#plan-title').textContent = on ? 'Get 1 FREE design + 3 FREE gifts with a flexible subscription' : 'Unlock 1 FREE design + 3 FREE gifts with our flexible subscription';
     $('#offer-price').textContent = money(on ? F.perSetOn.value : F.perSetOff.value);
     $('#offer-per').textContent = on ? 'per set, first box' : 'per set';
     var done = S.added;
@@ -92,18 +101,19 @@
 
   $('#plan-switch').addEventListener('click', function () {
     S.plan = S.plan === 'on' ? 'off' : 'on';
-    S.paid = [null, null]; S.free = [null]; S.phase = 'paid'; S.added = false; S.swap = null;
+    S.paid = blankPaid(); S.free = [null]; S.phase = 'paid'; S.added = false; S.swap = null; S.ups = {};
     renderBuyBox();
   });
   $('#main-btn').addEventListener('click', function () { openBuilder(); });
-  if ($('#strip-btn')) $('#strip-btn').addEventListener('click', function () { if (S.plan !== 'on') { S.plan = 'on'; renderBuyBox(); } openBuilder(); });
+  if ($('#strip-btn')) $('#strip-btn').addEventListener('click', function () { if (S.plan !== 'on') { S.plan = 'on'; S.paid = blankPaid(); S.free = [null]; S.phase = 'paid'; S.added = false; S.ups = {}; renderBuyBox(); } openBuilder(); });
   $('#sticky-btn').addEventListener('click', function () { openBuilder(); });
   $('#pslots').addEventListener('click', function (e) {
-    var b = e.target.closest('.pslot'); if (!b) return;
+    var b = e.target.closest('button.pslot'); if (!b) return;
     var i = +b.dataset.slot;
     openBuilder();
-    var filled = i < 2 ? S.paid[i] : (i === 2 ? S.free[0] : null);
-    var stepFull = i < 2 ? S.paid.indexOf(null) === -1 : S.free[0];
+    var paidSlot = otp() || i < 2;
+    var filled = paidSlot ? S.paid[i] : S.free[0];
+    var stepFull = paidSlot ? S.paid.indexOf(null) === -1 : S.free[0];
     if (filled && stepFull && S.plan === 'on') setTimeout(function () { startSwap(i); }, still() ? 0 : 60);
   });
 
@@ -132,7 +142,8 @@
   function otp() { return S.plan === 'off'; }
   function slotsSpec() {
     var spec = [{ kind: 'paid', i: 0, label: 'Design 1' }, { kind: 'paid', i: 1, label: 'Design 2' }];
-    if (!otp()) { spec.push({ kind: 'free', i: 0, label: 'Free design' }); spec.push({ kind: 'kit', label: 'Free gifts' }); }
+    if (otp()) spec.push({ kind: 'paid', i: 2, label: 'Design 3' });
+    else { spec.push({ kind: 'free', i: 0, label: 'Free design' }); spec.push({ kind: 'kit', label: 'Free gifts' }); }
     return spec;
   }
   function renderBSlots(landIndex) {
@@ -173,13 +184,13 @@
   function headText() {
     var p = S.phase;
     if (S.swap !== null) {
-      var lab = S.swap === 2 ? 'Changing your free design' : 'Changing design ' + (S.swap + 1);
+      var lab = (S.swap === 2 && !otp()) ? 'Changing your free design' : 'Changing design ' + (S.swap + 1);
       return [lab, 'Pick a <em>new</em> design.'];
     }
     var n = S.paid.filter(Boolean).length;
     if (otp()) {
       if (p === 'cart') return ['', 'Your <em>box</em>'];
-      return ['One time · Your designs', n === 0 ? 'Pick your first <em>design</em>.' : 'Now your <em>second</em>.'];
+      return ['One time · Your designs', n === 0 ? 'Pick your first <em>design</em>.' : (n === 1 ? 'Now your <em>second</em>.' : 'Now your <em>third</em>.')];
     }
     if (p === 'paid') return ['Step 1 of 2 · Your designs', n === 0 ? 'Pick your first <em>design</em>.' : 'Now your <em>second</em>.'];
     if (p === 'unlock') return ['Step 2 of 2 · Unlocked', 'Nice <em>pick</em>.'];
@@ -195,7 +206,7 @@
   }
   function renderProgress() {
     var on = { paid: 1, unlock: 2, free: 2, cart: 2 }[S.phase] || 1;
-    if (S.swap !== null) on = S.swap < 2 ? 1 : 2;
+    if (S.swap !== null) on = (S.swap < 2 || otp()) ? 1 : 2;
     $$('#bb-progress span').forEach(function (s, i) { s.classList.toggle('is-on', i < on); });
   }
 
@@ -217,8 +228,16 @@
     var freeStep = S.phase === 'free' && S.swap === null;
     $('#car-track').innerHTML = tab.items.map(function (h, i) {
       var d = design(h), n = countIn(h);
+      /* Square card that swipes through this design's own photos (Hassan #70, #71) */
+      var imgs = [d.img].concat(GAL[h] || []);
+      var many = imgs.length > 1;
       return '<div class="card' + (n ? ' is-picked' : '') + '" data-h="' + h + '" data-i="' + i + '" role="button" tabindex="0" aria-label="Add ' + esc(d.t) + '">' +
-        '<div class="card__media"><img src="' + d.img + '" alt="' + esc(d.t) + ' gel nail wraps" loading="' + (i < 6 ? 'eager' : 'lazy') + '">' +
+        '<div class="card__media"><div class="card__strip">' + imgs.map(function (src, k) {
+          return '<img src="' + src + '" alt="' + esc(d.t) + (k ? ' gel nail wraps, photo ' + (k + 1) : ' gel nail wraps') + '" loading="' + (k === 0 && i < 6 ? 'eager' : 'lazy') + '"' + (k ? ' onerror="window.hgDropImg(this)"' : '') + '>';
+        }).join('') + '</div>' +
+        (many ? '<span class="card__dots" aria-hidden="true">' + imgs.map(function (s, k) { return '<i' + (k ? '' : ' class="is-on"') + '></i>'; }).join('') + '</span>' +
+          '<button class="card__nav card__nav--l" aria-label="Previous photo of ' + esc(d.t) + '" disabled>' + icon('chevl') + '</button>' +
+          '<button class="card__nav card__nav--r" aria-label="Next photo of ' + esc(d.t) + '">' + icon('chev') + '</button>' : '') +
         (d.best ? '<span class="card__badge">Bestseller</span>' : '') +
         '<span class="card__pill card__add">' + icon('plus') + (freeStep ? 'Add for free' : 'Add') + '</span>' +
         '<span class="card__pill card__step"><button class="card__minus" aria-label="Remove one">' + icon('minus') + '</button><span class="card__n">' + (n || 1) + '</span><button class="card__plus" aria-label="Add one more">' + icon('plus') + '</button></span>' +
@@ -236,9 +255,28 @@
   }
   $('#car-track').addEventListener('click', function (e) {
     var c = e.target.closest('.card'); if (!c) return;
+    var nav = e.target.closest('.card__nav');
+    if (nav) { var st = $('.card__strip', c); st.scrollBy({ left: (nav.classList.contains('card__nav--l') ? -1 : 1) * st.clientWidth, behavior: still() ? 'auto' : 'smooth' }); return; }
     if (e.target.closest('.card__minus')) { removeOne(c.dataset.h); return; }
     pick(c.dataset.h, c);
   });
+  /* Photo strip inside each card: dots and arrows follow the swipe */
+  function syncStrip(st) {
+    var c = st.closest('.card'), n = st.children.length;
+    var at = Math.round(st.scrollLeft / Math.max(1, st.clientWidth));
+    $$('.card__dots i', c).forEach(function (d, k) { d.classList.toggle('is-on', k === at); });
+    var l = $('.card__nav--l', c), r = $('.card__nav--r', c);
+    if (l) l.disabled = at <= 0;
+    if (r) r.disabled = at >= n - 1;
+  }
+  $('#car-track').addEventListener('scroll', function (e) { if (e.target.classList && e.target.classList.contains('card__strip')) syncStrip(e.target); }, true);
+  window.hgDropImg = function (img) {
+    var st = img.parentNode, c = st && st.closest('.card'); if (!c) return;
+    img.remove();
+    var dots = $$('.card__dots i', c); if (dots.length) dots[dots.length - 1].remove();
+    if (st.children.length < 2) { $$('.card__dots, .card__nav', c).forEach(function (x) { x.remove(); }); }
+    else syncStrip(st);
+  };
   $('#car-track').addEventListener('keydown', function (e) {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')) { e.preventDefault(); pick(e.target.dataset.h, e.target); }
   });
@@ -246,6 +284,14 @@
     var t = $('#car-track');
     $('#car-prev').disabled = t.scrollLeft < 4;
     $('#car-next').disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 4;
+    /* A card sitting under a row arrow drops its own photo arrows, so the two never stack (review fix 1) */
+    var box = function (b) { return (!b.disabled && getComputedStyle(b).display !== 'none') ? b.getBoundingClientRect() : null; };
+    var lr = box($('#car-prev')), rr = box($('#car-next'));
+    $$('#car-track .card').forEach(function (c) {
+      var m = $('.card__media', c).getBoundingClientRect();
+      var hit = function (r) { return r && m.left < r.right && m.right > r.left; };
+      c.classList.toggle('nav-hide', hit(lr) || hit(rr));
+    });
   }
   $('#car-track').addEventListener('scroll', updateArrows, { passive: true });
   $('#car-prev').addEventListener('click', function () { var t = $('#car-track'); t.scrollBy({ left: -t.clientWidth, behavior: still() ? 'auto' : 'smooth' }); });
@@ -257,7 +303,7 @@
     if (busy) return;
     if (S.swap !== null) {
       var idx = S.swap;
-      if (idx < 2) S.paid[idx] = h; else S.free[0] = h;
+      if (otp() || idx < 2) S.paid[idx] = h; else S.free[0] = h;
       renderBSlots(idx); renderBuyBox();
       busy = true;
       later(MOT.swapback.d, function () { busy = false; S.swap = null; setPhase(S.prev || 'paid', true); });
@@ -295,7 +341,7 @@
     S.prev = S.phase;
     S.swap = idx;
     setPhase(S.phase, true);
-    var h = idx < 2 ? S.paid[idx] : S.free[0];
+    var h = (otp() || idx < 2) ? S.paid[idx] : S.free[0];
     var k = $('#keep-btn'); k.hidden = false; k.textContent = 'Keep ' + design(h).t;
   }
   $('#keep-btn').addEventListener('click', function () { S.swap = null; setPhase(S.prev || 'paid', true); });
@@ -343,22 +389,48 @@
     });
     if (otp()) lines.push('<li class="cline"><span class="cline__img"><img src="assets/kit/gift-lamp.jpg" alt=""></span><span><p class="cline__name">UV Lamp</p><p class="cline__sub">Included</p></span><span class="cline__price"></span></li>');
     $('#cart-lines').innerHTML = lines.join('');
+    /* Hassan #73 sits on the subscription summary; the one time summary stays as reviewed */
+    $('#upsells').hidden = otp(); if (otp()) S.ups = {};
+    renderUpsells();
     if (!otp()) {
       var f = design(S.free[0]);
       var rows = '<li class="frow"><span class="frow__img"><img src="' + f.img + '" alt=""></span><span>' + esc(f.t) + '</span><s class="frow__was">' + money(F.designValue.value) + '</s><span class="tag">Free</span></li>';
       KIT.forEach(function (k, i) { rows += '<li class="frow' + (i === 0 ? ' frow--div' : '') + '"><span class="frow__img"><img src="' + k.img + '" alt=""></span><span>' + k.name + '</span><s class="frow__was">' + money(k.v) + '</s><span class="tag">Free</span></li>'; });
       $('#freebox-list').innerHTML = rows;
       $('#ship-was').textContent = money(F.delivery.value);
-      $('#planline').innerHTML = '<strong>Your subscription:</strong> 2 new designs for ' + short(F.renewal.value) + ' every ' + F.cadence.value + ' weeks, starting ' + F.firstRenewal.value + ' weeks after this box. It renews automatically until you cancel. Skip, swap designs or cancel anytime in your account. The free design and free gifts come in this first box only.';
-      $('#tot-value').textContent = money(F.totalValueOn.value);
-      $('#tot-total').textContent = money(F.firstBox.value);
-      $('#checkout-btn').textContent = 'Add to cart · ' + money(F.firstBox.value);
+      /* Hassan #73: two upsells replace the subscription text box */
+      $('#planline').innerHTML = ''; $('#planline').hidden = true;
+      /* Review fix 1: the renewal stays stated under the button */
+      $('#renewline').hidden = false;
+      $('#renewline').textContent = 'Renews at 2 designs for ' + short(F.renewal.value) + ' every ' + F.cadence.value + ' weeks from week ' + F.firstRenewal.value + '. Cancel anytime.';
     } else {
-      $('#planline').innerHTML = '<strong>One time order.</strong> Nothing renews. Delivery is worked out at checkout.';
-      $('#tot-total').textContent = money(F.otpPrice.value);
-      $('#checkout-btn').textContent = 'Add to cart · ' + money(F.otpPrice.value);
+      $('#renewline').hidden = true;
+      $('#planline').hidden = false;
+      $('#planline').innerHTML = '<strong>One time order.</strong> Nothing renews. UK delivery is free on orders over ' + short(F.threshold.value) + '.';
     }
+    renderTotals();
   }
+  function upsTotal() { return UPS.reduce(function (s, u) { return s + (S.ups[u.id] ? u.price : 0); }, 0); }
+  function renderTotals() {
+    var base = otp() ? F.otpPrice.value : F.firstBox.value, extra = upsTotal();
+    if (!otp()) $('#tot-value').textContent = money(F.totalValueOn.value + extra);
+    $('#tot-total').textContent = money(base + extra);
+    $('#checkout-btn').textContent = 'Add to cart · ' + money(base + extra);
+  }
+  function renderUpsells() {
+    $('#upsells-list').innerHTML = UPS.map(function (u) {
+      var on = !!S.ups[u.id];
+      return '<li class="ups' + (on ? ' is-added' : '') + '"><span class="ups__img"><img src="' + u.img + '" alt="" loading="lazy"></span>' +
+        '<span class="ups__body"><span class="ups__name">' + esc(u.t) + '</span><span class="ups__price">' + money(u.price) + '</span></span>' +
+        '<button class="ups__btn" data-up="' + u.id + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove ' : 'Add ') + esc(u.t) + '">' + (on ? icon('check') + 'Added' : icon('plus') + 'Add') + '</button></li>';
+    }).join('');
+  }
+  $('#upsells-list').addEventListener('click', function (e) {
+    var b = e.target.closest('.ups__btn'); if (!b) return;
+    var id = b.dataset.up; S.ups[id] = !S.ups[id];
+    renderUpsells(); renderTotals();
+    var nb = $('.ups__btn[data-up="' + id + '"]'); if (nb) nb.focus({ preventScroll: true });
+  });
 
   /* Open and close */
   function openBuilder() {
@@ -392,7 +464,7 @@
   $('#confirm-scrim').addEventListener('click', function () { $('#confirm').hidden = true; });
   $('#confirm-leave').addEventListener('click', function () {
     $('#confirm').hidden = true;
-    S.paid = [null, null]; S.free = [null]; S.phase = 'paid'; S.swap = null;
+    S.paid = blankPaid(); S.free = [null]; S.phase = 'paid'; S.swap = null; S.ups = {};
     closeBuilder(true); refreshCards();
   });
   $('#bb-close').addEventListener('click', function () { closeBuilder(false); });
@@ -521,7 +593,7 @@
     timers.forEach(clearTimeout); timers = []; busy = false;
     if (S.open) { S.open = false; bb.classList.remove('is-open'); document.documentElement.classList.remove('bb-locked'); }
     $('#confirm').hidden = true;
-    S.plan = plan || 'on'; S.paid = [null, null]; S.free = [null]; S.phase = 'paid'; S.swap = null; S.prev = null; S.added = false; S.tab = 'all';
+    S.plan = plan || 'on'; S.paid = blankPaid(); S.free = [null]; S.phase = 'paid'; S.swap = null; S.prev = null; S.added = false; S.tab = 'all'; S.ups = {};
     S.tabsDone = false; renderBuyBox(); window.scrollTo(0, 0);
   }
   var STATES = {
@@ -535,8 +607,10 @@
     'confirm': function () { STATES.pick1(); showConfirm(); },
     'cart': function () { reset('on'); S.paid = [P.a, P.b]; S.free = [P.f]; S.phase = 'cart'; renderBuyBox(); openBuilder(); },
     'cart-bottom': function () { STATES.cart(); sheet.scrollTop = sheet.scrollHeight; },
+    'cart-ups': function () { STATES.cart(); S.ups[UPS[0].id] = true; renderCart(); },
     'otp-step1': function () { reset('off'); openBuilder(); },
-    'otp-cart': function () { reset('off'); S.paid = [P.a, P.b]; S.phase = 'cart'; renderBuyBox(); openBuilder(); },
+    'otp-pick2': function () { reset('off'); S.paid = [P.a, P.b, null]; renderBuyBox(); openBuilder(); },
+    'otp-cart': function () { reset('off'); S.paid = [P.a, P.b, P.f]; S.phase = 'cart'; renderBuyBox(); openBuilder(); },
     'buybox-added': function () { STATES.cart(); closeBuilder(false); window.scrollTo(0, 0); },
     'sticky': function () { reset('on'); var b = $('#main-btn'); var y = b.getBoundingClientRect().bottom + window.scrollY + 40; document.body.style.minHeight = (y + window.innerHeight + 40) + 'px'; window.scrollTo(0, y); requestAnimationFrame(window.hgStickyCheck); },
   };
