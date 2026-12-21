@@ -1582,12 +1582,15 @@ html.lenis, html.lenis body { height: auto; }
 /* Services: Dylan's side photo stays a portrait on every screen */
 .p-services__ai .y-duo { --ratio: 4 / 5 !important; aspect-ratio: 4 / 5; }
 
-/* Team: how Dylan and Kanishka started */
-.p-origin { display: grid; gap: var(--y-space-5); margin-block: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); }
-.p-origin__body { display: grid; gap: var(--y-space-4); max-width: 60ch; }
-.p-origin__body .y-body { color: var(--ui-fg-2); }
+/* Team: how Dylan and Kanishka started (story left, rooftop photo right) */
+.p-origin-s { padding-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); }
+.p-origin { display: grid; gap: var(--y-space-6); align-items: center; }
+.p-origin__text { display: grid; gap: var(--y-space-5); max-width: 56ch; }
+.p-origin__text .y-body { color: var(--ui-fg-2); }
+.p-origin__fig { max-width: 440px; width: 100%; }
 @media (min-width: 1024px) {
-  .p-origin { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--y-gutter); align-items: start; }
+  .p-origin { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: calc(var(--y-gutter) * 2); }
+  .p-origin__fig { justify-self: end; }
 }
 /* Founder rows: photo, name and bio centred on one line */
 @media (min-width: 760px) { .p-file { align-items: center; } .p-file__text { align-items: center; } .p-file__bio { padding-top: 0; } }
