@@ -103,7 +103,7 @@
   --y-space-7: 3rem;
   --y-space-8: 4rem;
   --y-space-9: 6rem;
-  --y-section: clamp(4.5rem, 3.3rem + 4.8vw, 7.5rem); /* 72 to 120 */
+  --y-section: clamp(3.5rem, 2.6rem + 3.2vw, 5.5rem); /* 56 to 88 (tightened Dec 22: less empty space between sections) */
   --y-page-x: clamp(1.25rem, 0.55rem + 2.67vw, 3rem);
   --y-gutter: clamp(1rem, 0.77rem + 0.95vw, 1.5rem);
   --y-container: 82rem;
@@ -1490,8 +1490,9 @@ html.lenis, html.lenis body { height: auto; }
   .p-plate__fig { justify-self: end; width: 100%; }
 }
 /* Team: two silent loops, then the rooftop inset offset right */
-.p-loops { margin: clamp(2rem, 1.5rem + 2vw, 3.5rem) 0 0; max-width: 960px; }
-.p-loops__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--y-gutter); }
+.p-loops { margin: clamp(2rem, 1.5rem + 2vw, 3.5rem) 0 0; }
+.p-loops__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--y-gutter); }
+@media (max-width: 759.98px) { .p-loops__grid { grid-template-columns: minmax(0, 1fr); } }
 .p-loop video, .p-loop__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .p-loop video { background: transparent; }
 /* black and white over the moving picture, using only opacity to warm it */
@@ -1577,3 +1578,6 @@ html.lenis, html.lenis body { height: auto; }
 .p-shelf.is-track .p-shelf__pin { justify-content: flex-start; padding-top: calc(var(--y-header-h) + clamp(1.5rem, 4vh, 3rem)); }
 .p-plate { padding-bottom: clamp(2rem, 1rem + 3vw, 4rem); }
 .p-plate + .p-close { padding-top: clamp(3rem, 2rem + 3vw, 5rem); }
+
+/* Services: Dylan's side photo stays a portrait on every screen */
+.p-services__ai .y-duo { --ratio: 4 / 5 !important; aspect-ratio: 4 / 5; }
