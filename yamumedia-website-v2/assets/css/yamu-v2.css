@@ -1522,3 +1522,20 @@ html.lenis, html.lenis body { height: auto; }
   .p-services__head, .p-journal__head { grid-template-columns: minmax(0, 1fr) 300px; column-gap: calc(var(--y-gutter) * 3); align-items: end; }
 }
 .p-apply__ai { margin-top: var(--y-space-7); max-width: 560px; }
+
+/* Mobile: primary page buttons run the full width of the column (the form's Back/Continue row keeps its own layout) */
+@media (max-width: 759.98px) {
+  main .y-btn--lg { display: flex; width: 100%; }
+  main .p-qstep__foot .y-btn--lg { display: inline-flex; width: auto; }
+  .p-cta, .p-hero__act .p-cta, .p-cover__foot .p-cta { align-items: stretch; }
+  .p-lost__actions { display: grid; gap: var(--y-space-3); }
+}
+/* Below desktop the side images run the full column width, like the band above them */
+@media (max-width: 1023.98px) {
+  .p-services__ai, .p-journal__ai { max-width: none; }
+  .p-services__ai .y-duo, .p-journal__ai .y-duo { --ratio: 3 / 2 !important; aspect-ratio: 3 / 2; }
+}
+/* Team mosaic: first name plus role */
+.p-mosaic__role { color: var(--ui-fg-2); font-size: 0.75rem; line-height: 1.3; white-space: normal !important; overflow: visible !important; margin-top: -0.35rem; }
+.p-mosaic li { align-content: start; }
+.p-mosaic li .p-mosaic__role { font-size: 0.75rem; margin-top: -0.3rem; }
