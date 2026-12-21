@@ -261,6 +261,22 @@
     show(0, false);
   }
 
+  /* 2d. Silent loops (Team): play only while in view, never with reduced motion; the poster image shows otherwise */
+  function initLoops() {
+    var loops = $$('[data-loop] video');
+    if (!loops.length || !('IntersectionObserver' in window)) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var v = en.target;
+        if (en.isIntersecting && !reduce.matches) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        else if (!v.paused) v.pause();
+      });
+    }, { threshold: 0.35 });
+    loops.forEach(function (v) { io.observe(v); });
+    reduce.addEventListener && reduce.addEventListener('change', function () { if (reduce.matches) loops.forEach(function (v) { v.pause(); }); });
+  }
+
   /* 3. Motion ---------------------------------------------------------- */
   function initMotion() {
     var gsap = window.gsap, ScrollTrigger = window.ScrollTrigger, SplitText = window.SplitText;
@@ -741,6 +757,7 @@
     $$('[data-y-menu-toggle]').forEach(initMenu);
     $$('[data-steps]').forEach(initSteps);
     $$('[data-voices]').forEach(initVoices);
+    initLoops();
     try { initMotion(); } catch (err) {
       root.classList.remove('y-intro', 'y-motion');
       if (window.console) console.warn('YAMU motion off:', err);
