@@ -1562,3 +1562,18 @@ html.lenis, html.lenis body { height: auto; }
 @media (min-width: 760px) {
   .p-cta .y-btn--lg { min-width: 22rem; max-width: 100%; padding-inline: 2.25rem; }
 }
+
+/* Hero (desktop): the CTA matches the founder strip width, small print centred under it */
+@media (min-width: 1024px) {
+  .p-hero__act { align-items: stretch; width: fit-content; justify-self: end; }
+  .p-hero__act .p-cta { align-items: stretch; }
+  .p-hero__act .p-cta .y-btn--lg { min-width: 0; width: 100%; }
+}
+.p-hero__act .p-cta > .y-small { text-align: center; }
+@media (max-width: 759.98px) { .p-cta > .y-small { text-align: center; } }
+
+/* Tighter gaps: symptom shelf starts right under the header instead of centring in the screen,
+   and the founders plate runs straight into the closing block */
+.p-shelf.is-track .p-shelf__pin { justify-content: flex-start; padding-top: calc(var(--y-header-h) + clamp(1.5rem, 4vh, 3rem)); }
+.p-plate { padding-bottom: clamp(2rem, 1rem + 3vw, 4rem); }
+.p-plate + .p-close { padding-top: clamp(3rem, 2rem + 3vw, 5rem); }

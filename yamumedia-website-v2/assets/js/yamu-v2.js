@@ -489,12 +489,12 @@
       var fade = audit ? $('.p-audit__pin > .y-container', audit) : null;
       var tl = gsap.timeline({
         scrollTrigger: {
-          trigger: shelf, start: 'top 85%', end: 'top 45%', scrub: true,
+          trigger: shelf, start: 'top 80%', end: 'top 18%', scrub: true,
           onUpdate: function () { if (state.updateHeader) state.updateHeader(); }
         }
       });
       tl.fromTo(lights, { opacity: 0 }, { opacity: 1, ease: 'none' }, 0);
-      if (fade) tl.fromTo(fade, { opacity: 1 }, { opacity: 0, ease: 'none', duration: 0.3 }, 0);
+      if (fade) tl.fromTo(fade, { opacity: 1 }, { opacity: 0, ease: 'power1.in', duration: 1 }, 0); /* dims across the whole change so the screen never sits empty */
     }
 
     /* 3.7 Symptom shelf: pinned horizontal track on desktop, stacked elsewhere */
