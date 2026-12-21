@@ -1593,3 +1593,13 @@ html.lenis, html.lenis body { height: auto; }
 @media (min-width: 760px) { .p-file { align-items: center; } .p-file__text { align-items: center; } .p-file__bio { padding-top: 0; } }
 /* Closing blocks: the panel has its own padding and crop marks, so the section above it needs less */
 .p-close { padding-top: clamp(1.5rem, 1rem + 2vw, 3rem); }
+
+/* Team hero: less space on top, heading on two lines, photo grid centred against the text */
+.p-cover:has(.p-team__hero) { padding-top: clamp(1rem, 0.5rem + 1.5vw, 2.25rem); }
+.p-cover__frame:has(.p-team__hero) { padding-top: clamp(1.25rem, 0.75rem + 1.25vw, 2.25rem); padding-bottom: clamp(1.25rem, 0.75rem + 1.25vw, 2.25rem); }
+.p-team__text .p-cover__title { margin-top: clamp(1rem, 0.75rem + 1vw, 1.75rem); }
+.p-team__text .p-team__foot { margin-top: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); }
+@media (min-width: 1024px) {
+  .p-team__hero { align-items: center; }
+  .p-team__text .p-cover__title { max-width: none; font-size: clamp(2.75rem, 1.2rem + 3.4vw, 4.75rem); text-wrap: balance; }
+}
