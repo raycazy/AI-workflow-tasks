@@ -16,7 +16,7 @@
 <script>(function(h){h.classList.add('y-js');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches)h.classList.add('y-intro');setTimeout(function(){if(!window.YAMU)h.classList.remove('y-js','y-intro')},2500)})(document.documentElement)</script>
 <link rel="preload" href="assets/fonts/newsreader-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/geist-mono-variable.woff2" as="font" type="font/woff2" crossorigin>
+
 <link rel="stylesheet" href="assets/css/yamu-v2.css">
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
@@ -88,34 +88,73 @@
       </div>
       <div class="p-apply__form" data-hold>
         <form class="p-sheet-form f-crop" action="#" onsubmit="return false" novalidate aria-label="Application" data-steps data-crop>
-          <div class="p-sheet-form__top" aria-hidden="true"><span class="f-note f-note--ink" data-step-count>01 / 05</span><span class="p-qbar" data-step-bar><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="p-sheet-form__top" aria-hidden="true"><span class="f-note f-note--ink" data-step-count>01 / 09</span><span class="p-qbar" data-step-bar><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
           <p class="y-visually-hidden" aria-live="polite" data-step-live></p>
           <fieldset class="p-qstep" data-step="1" aria-describedby="q1-help">
-            <legend class="p-qstep__legend"><span class="f-note f-note--ink" aria-hidden="true">Q.&#160;01</span><span class="t-d4 p-qstep__q" tabindex="-1">Where are you right now with ads?</span></legend>
-            <p class="y-small y-muted p-qstep__help" id="q1-help">This sets the starting point of your roadmap.</p>
+            <legend class="p-qstep__legend"><span class="f-note f-note--ink" aria-hidden="true">Q.&#160;01</span><span class="t-d4 p-qstep__q" tabindex="-1">What do you sell?</span></legend>
+            <p class="y-small y-muted p-qstep__help" id="q1-help">To find out if we’re a good fit, we have a few questions.</p>
             <div class="y-choices y-choices--list">
-              <label class="y-choice"><input type="radio" name="stage" value="1"><span class="y-choice__box">I’ve never run ads</span></label>
-              <label class="y-choice"><input type="radio" name="stage" value="2"><span class="y-choice__box">I’ve dabbled, but no consistent wins</span></label>
-              <label class="y-choice"><input type="radio" name="stage" value="3"><span class="y-choice__box">I run ads, but want better results</span></label>
-              <label class="y-choice"><input type="radio" name="stage" value="4"><span class="y-choice__box">I’m experienced and scaling</span></label>
+              <label class="y-choice"><input type="radio" name="sell" value="1"><span class="y-choice__box">Product</span></label>
+              <label class="y-choice"><input type="radio" name="sell" value="2"><span class="y-choice__box">Service or SaaS</span></label>
             </div>
           </fieldset>
           <div class="p-qsep" aria-hidden="true"></div>
           <fieldset class="p-qstep" data-step="2" aria-describedby="q2-help">
-            <legend class="p-qstep__legend"><span class="f-note f-note--ink" aria-hidden="true">Q.&#160;02</span><span class="t-d4 p-qstep__q" tabindex="-1">What is your target monthly revenue within the next 12 months?</span></legend>
-            <p class="y-small y-muted p-qstep__help" id="q2-help">We’re asking so we can build you a growth plan to help you achieve this.</p>
+            <legend class="p-qstep__legend"><span class="f-note f-note--ink" aria-hidden="true">Q.&#160;02</span><span class="t-d4 p-qstep__q" tabindex="-1">What’s your website URL?</span></legend>
+            <p class="y-small y-muted p-qstep__help" id="q2-help">Don’t have one? Type “don’t have”.</p>
+            <label class="p-field"><span class="f-note">Your company website</span><input type="text" name="website" inputmode="url" autocomplete="url" spellcheck="false" data-required></label>
+            <div class="p-qstep__foot"><button class="p-qback" type="button" data-back><svg class="y-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></button><button class="y-btn y-btn--solid y-btn--lg" type="button" data-next><span class="y-btn__in">Continue <svg class="y-icon y-icon--arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+          </fieldset>
+          <div class="p-qsep" aria-hidden="true"></div>
+          <fieldset class="p-qstep" data-step="3" aria-describedby="q3-help">
+            <legend class="p-qstep__legend"><span class="f-note f-note--ink" aria-hidden="true">Q.&#160;03</span><span class="t-d4 p-qstep__q" tabindex="-1">What’s your average monthly ad spend over the last 3 months, across all ad platforms?</span></legend>
+            <p class="y-small y-muted p-qstep__help" id="q3-help">This helps us know which levers to pull for you.</p>
             <div class="y-choices y-choices--list">
-              <label class="y-choice"><input type="radio" name="revenue" value="1"><span class="y-choice__box">$25k to $50k</span></label>
-              <label class="y-choice"><input type="radio" name="revenue" value="2"><span class="y-choice__box">$50k to $250k</span></label>
-              <label class="y-choice"><input type="radio" name="revenue" value="3"><span class="y-choice__box">$250k to $500k</span></label>
-              <label class="y-choice"><input type="radio" name="revenue" value="4"><span class="y-choice__box">$500k to $1M</span></label>
-              <label class="y-choice"><input type="radio" name="revenue" value="5"><span class="y-choice__box">$1M+</span></label>
+              <label class="y-choice"><input type="radio" name="adspend" value="1"><span class="y-choice__box">Under $5k</span></label>
+              <label class="y-choice"><input type="radio" name="adspend" value="2"><span class="y-choice__box">$5k to $20k a month</span></label>
+              <label class="y-choice"><input type="radio" name="adspend" value="3"><span class="y-choice__box">$20k to $50k a month</span></label>
+              <label class="y-choice"><input type="radio" name="adspend" value="4"><span class="y-choice__box">$50k to $100k a month</span></label>
+              <label class="y-choice"><input type="radio" name="adspend" value="5"><span class="y-choice__box">$100k to $250k a month</span></label>
+              <label class="y-choice"><input type="radio" name="adspend" value="6"><span class="y-choice__box">$250k+ a month</span></label>
             </div>
             <div class="p-qstep__foot"><button class="p-qback" type="button" data-back><svg class="y-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></button></div>
           </fieldset>
           <div class="p-qsep" aria-hidden="true"></div>
-          <fieldset class="p-qstep" data-step="3">
-            <legend class="p-qstep__legend"><span class="f-note f-note--ink" aria-hidden="true">Q.&#160;03</span><span class="t-d4 p-qstep__q" tabindex="-1">When are you looking to get started?</span></legend>
+          <fieldset class="p-qstep" data-step="4" aria-describedby="q4-help">
+            <legend class="p-qstep__legend"><span class="f-note f-note--ink" aria-hidden="true">Q.&#160;04</span><span class="t-d4 p-qstep__q" tabindex="-1">What’s your average monthly revenue over the last 12 months?</span></legend>
+            <p class="y-small y-muted p-qstep__help" id="q4-help">We ask so we only suggest strategies that will make a meaningful difference to your revenue.</p>
+            <div class="y-choices y-choices--list">
+              <label class="y-choice"><input type="radio" name="revenue" value="1"><span class="y-choice__box">Under $50k</span></label>
+              <label class="y-choice"><input type="radio" name="revenue" value="2"><span class="y-choice__box">$50k to $100k</span></label>
+              <label class="y-choice"><input type="radio" name="revenue" value="3"><span class="y-choice__box">$100k to $250k</span></label>
+              <label class="y-choice"><input type="radio" name="revenue" value="4"><span class="y-choice__box">$250k to $500k</span></label>
+              <label class="y-choice"><input type="radio" name="revenue" value="5"><span class="y-choice__box">$500k+</span></label>
+            </div>
+            <div class="p-qstep__foot"><button class="p-qback" type="button" data-back><svg class="y-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></button></div>
+          </fieldset>
+          <div class="p-qsep" aria-hidden="true"></div>
+          <fieldset class="p-qstep" data-step="5" aria-describedby="q5-help">
+            <legend class="p-qstep__legend"><span class="f-note f-note--ink" aria-hidden="true">Q.&#160;05</span><span class="t-d4 p-qstep__q" tabindex="-1">What is your target monthly revenue within the next 12 months?</span></legend>
+            <p class="y-small y-muted p-qstep__help" id="q5-help">We’re asking so we can build you a growth plan to help you achieve this.</p>
+            <div class="y-choices y-choices--list">
+              <label class="y-choice"><input type="radio" name="target" value="1"><span class="y-choice__box">$50k to $100k</span></label>
+              <label class="y-choice"><input type="radio" name="target" value="2"><span class="y-choice__box">$100k to $250k</span></label>
+              <label class="y-choice"><input type="radio" name="target" value="3"><span class="y-choice__box">$250k to $500k</span></label>
+              <label class="y-choice"><input type="radio" name="target" value="4"><span class="y-choice__box">$500k to $1M</span></label>
+              <label class="y-choice"><input type="radio" name="target" value="5"><span class="y-choice__box">$1M+</span></label>
+            </div>
+            <div class="p-qstep__foot"><button class="p-qback" type="button" data-back><svg class="y-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></button></div>
+          </fieldset>
+          <div class="p-qsep" aria-hidden="true"></div>
+          <fieldset class="p-qstep" data-step="6" aria-describedby="q6-help">
+            <legend class="p-qstep__legend"><span class="f-note f-note--ink" aria-hidden="true">Q.&#160;06</span><span class="t-d4 p-qstep__q" tabindex="-1">What’s the biggest obstacle holding you back from hitting your revenue goal?</span></legend>
+            <p class="y-small y-muted p-qstep__help" id="q6-help">Give as much detail as you can about what you feel is holding you back.</p>
+            <label class="p-field"><span class="f-note">Write here</span><textarea name="obstacle" rows="5" data-required></textarea></label>
+            <div class="p-qstep__foot"><button class="p-qback" type="button" data-back><svg class="y-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></button><button class="y-btn y-btn--solid y-btn--lg" type="button" data-next><span class="y-btn__in">Continue <svg class="y-icon y-icon--arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+          </fieldset>
+          <div class="p-qsep" aria-hidden="true"></div>
+          <fieldset class="p-qstep" data-step="7">
+            <legend class="p-qstep__legend"><span class="f-note f-note--ink" aria-hidden="true">Q.&#160;07</span><span class="t-d4 p-qstep__q" tabindex="-1">When are you looking to get started?</span></legend>
             <div class="y-choices y-choices--list">
               <label class="y-choice"><input type="radio" name="timing" value="1"><span class="y-choice__box">Immediately</span></label>
               <label class="y-choice"><input type="radio" name="timing" value="2"><span class="y-choice__box">In the next 2 weeks</span></label>
@@ -127,21 +166,23 @@
             <div class="p-qstep__foot"><button class="p-qback" type="button" data-back><svg class="y-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></button></div>
           </fieldset>
           <div class="p-qsep" aria-hidden="true"></div>
-          <fieldset class="p-qstep" data-step="4" aria-describedby="q4-help">
-            <legend class="p-qstep__legend"><span class="f-note f-note--ink" aria-hidden="true">Q.&#160;04</span><span class="t-d4 p-qstep__q" tabindex="-1">What’s your website URL?</span></legend>
-            <p class="y-small y-muted p-qstep__help" id="q4-help">Don’t have one? Type “don’t have”.</p>
-            <label class="p-field"><span class="f-note">Your company website</span><input type="text" name="website" inputmode="url" autocomplete="url" spellcheck="false" data-required></label>
-            <div class="p-qstep__foot"><button class="p-qback" type="button" data-back><svg class="y-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></button><button class="y-btn y-btn--solid y-btn--lg" type="button" data-next><span class="y-btn__in">Continue <svg class="y-icon y-icon--arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+          <fieldset class="p-qstep" data-step="8">
+            <legend class="p-qstep__legend"><span class="f-note f-note--ink" aria-hidden="true">Q.&#160;08</span><span class="t-d4 p-qstep__q" tabindex="-1">Your time is valuable, and so is ours. If you qualify for a call, do you promise you will show up at the time you choose?</span></legend>
+            <div class="y-choices y-choices--list">
+              <label class="y-choice"><input type="radio" name="showup" value="1"><span class="y-choice__box">Yes</span></label>
+              <label class="y-choice"><input type="radio" name="showup" value="2"><span class="y-choice__box">No</span></label>
+            </div>
+            <div class="p-qstep__foot"><button class="p-qback" type="button" data-back><svg class="y-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></button></div>
           </fieldset>
           <div class="p-qsep" aria-hidden="true"></div>
-          <fieldset class="p-qstep" data-step="5">
-            <legend class="p-qstep__legend"><span class="f-note f-note--ink" aria-hidden="true">Q.&#160;05</span><span class="t-d4 p-qstep__q" tabindex="-1">Looks like a match. Let’s arrange your qualifying call.</span></legend>
+          <fieldset class="p-qstep" data-step="9">
+            <legend class="p-qstep__legend"><span class="f-note f-note--ink" aria-hidden="true">Q.&#160;09</span><span class="t-d4 p-qstep__q" tabindex="-1">Looks like a match. Let’s arrange your audit qualifying call.</span></legend>
             <div class="p-fields">
               <label class="p-field"><span class="f-note">Your name</span><input type="text" name="name" autocomplete="name"></label>
               <label class="p-field"><span class="f-note">Your email address</span><input type="email" name="email" autocomplete="email"></label>
               <label class="p-field"><span class="f-note">Your phone number</span><input type="tel" name="phone" autocomplete="tel"></label>
             </div>
-            <label class="p-check"><input type="checkbox" name="sms_consent"><span>I agree to receive text messages from YAMU Media about my booked call, including confirmations, reminders and rescheduling, at the number I provided. Message frequency varies. Msg and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</span></label>
+            <label class="p-check"><input type="checkbox" name="sms_consent"><span>I agree to receive text messages from YAMU Media about my application and strategy call, including confirmations, reminders and follow up, at the phone number I provided. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</span></label>
             <label class="p-check"><input type="checkbox" name="privacy"><span>I accept the privacy policy.</span></label>
             <div class="p-qstep__foot"><button class="p-qback" type="button" data-back><svg class="y-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></button><button class="y-btn y-btn--primary y-btn--lg" type="submit" data-magnetic><span class="y-btn__in">Continue to select a time <svg class="y-icon y-icon--arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
           </fieldset>

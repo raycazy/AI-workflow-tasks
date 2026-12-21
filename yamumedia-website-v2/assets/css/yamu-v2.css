@@ -8,7 +8,7 @@
   only through classes that yamu-v2.js adds inside gsap.matchMedia().
 
   Fonts are self hosted (SIL OFL 1.1, see assets/fonts):
-    Newsreader (display serif), Geist (text and UI), Geist Mono (labels).
+    Two fonts only: Newsreader (display serif) and Geist (text, UI and labels).
 
   Structure
     0. Fonts            5. Report furniture
@@ -33,13 +33,6 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: "Geist Mono";
-  src: url("../fonts/geist-mono-variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
 /* Metric matched fallbacks, so the swap does not move the layout */
 @font-face {
   font-family: "Newsreader Fallback";
@@ -55,14 +48,6 @@
   size-adjust: 102.71%;
   ascent-override: 98.34%;
   descent-override: 28.24%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Geist Mono Fallback";
-  src: local("Courier New"), local("CourierNewPSMT");
-  size-adjust: 100%;
-  ascent-override: 101.02%;
-  descent-override: 29.01%;
   line-gap-override: 0%;
 }
 
@@ -96,7 +81,7 @@
 
   --y-font-serif: "Newsreader", "Newsreader Fallback", Georgia, "Times New Roman", serif;
   --y-font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --y-font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --y-font-mono: var(--y-font-sans); /* labels: Geist, sentence case (Bhaskar, Dec 21: no mono, two fonts only) */
 
   /* Display scale (Newsreader), fluid from 390px to 1440px */
   --t-mega: clamp(3.1rem, 1.55rem + 6.6vw, 8.25rem);   /* 50 to 120 */
@@ -107,7 +92,7 @@
   --t-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
   --t-body: clamp(1rem, 0.976rem + 0.1vw, 1.0625rem);
   --t-small: 0.875rem;
-  --t-label: 0.71875rem;                               /* 11.5, mono */
+  --t-label: 0.8125rem;                                /* 13, labels */
 
   --y-space-1: 0.25rem;
   --y-space-2: 0.5rem;
@@ -306,17 +291,17 @@ body.y-lock { overflow: hidden; }
 
 /* 5. Report furniture ================================================== */
 
-/* Mono margin note: [01], AREA 03 OF 07, FIG. 2 */
+/* Margin note: 01, Area 03 of 07, Fig. 2 */
 .f-note,
 .y-label {
   font-family: var(--y-font-mono);
   font-size: var(--t-label);
   font-weight: 400;
   line-height: 1.35;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  
   color: var(--ui-fg-3);
-  font-feature-settings: "tnum" 1, "zero" 1;
+  font-feature-settings: "tnum" 1;
 }
 .f-note--ink { color: var(--ui-fg); }
 
@@ -325,8 +310,6 @@ body.y-lock { overflow: hidden; }
   display: flex;
   align-items: baseline;
   gap: var(--y-space-5);
-  padding-top: var(--y-space-4);
-  border-top: 1px solid var(--ui-line);
   margin-bottom: clamp(2.5rem, 1.6rem + 3.4vw, 5rem);
 }
 .f-run__num { flex: none; min-width: 3.25rem; color: var(--ui-fg); }
@@ -724,7 +707,7 @@ body.y-lock { overflow: hidden; }
   font-variant-numeric: lining-nums tabular-nums;
   white-space: nowrap;
 }
-.p-fig__u { font-family: var(--y-font-mono); font-size: var(--t-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ui-fg-3); margin-left: 0.5em; vertical-align: 0.6em; white-space: nowrap; }
+.p-fig__u { font-family: var(--y-font-mono); font-size: var(--t-label); letter-spacing: 0;  color: var(--ui-fg-3); margin-left: 0.5em; vertical-align: 0.6em; white-space: nowrap; }
 .p-fig__l { max-width: 24ch; font-size: var(--t-small); color: var(--ui-fg-2); line-height: 1.5; }
 @media (max-width: 759px) {
   .p-fig:nth-child(odd) { padding-right: var(--y-space-4); }
@@ -848,7 +831,7 @@ body.y-lock { overflow: hidden; }
   .p-hero__foot-in { display: flex; flex-direction: column; gap: var(--y-space-5); }
   .p-hero__act { display: contents; }
   .p-strip { order: -1; }
-  .p-strip .f-note { font-size: 0.625rem; letter-spacing: 0.04em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .p-strip .f-note { font-size: 0.625rem; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 @media (min-width: 1024px) {
   .p-hero__foot-in { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: var(--y-gutter); align-items: end; }
@@ -922,9 +905,9 @@ body.y-lock { overflow: hidden; }
   border: 1px solid var(--ui-fg);
   background: var(--ui-bg);
   font-family: var(--y-font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  
   white-space: nowrap;
   color: var(--ui-fg);
   isolation: isolate;
@@ -1105,9 +1088,9 @@ body.y-lock { overflow: hidden; }
   border: 1px solid var(--ui-fg);
   background: var(--ui-bg);
   font-family: var(--y-font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  
   white-space: nowrap;
 }
 .p-tag__sq { width: 7px; height: 7px; background: currentColor; }
@@ -1260,12 +1243,13 @@ body.y-lock { overflow: hidden; }
 .y-choices--list { grid-template-columns: minmax(0, 1fr); }
 .y-choices--list .y-choice__box { font-family: var(--y-font-sans); font-size: 0.9375rem; letter-spacing: -0.005em; min-height: 52px; }
 .p-qstep__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--y-space-4); }
-.p-qback { display: none; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.25rem; border: 0; background: none; color: var(--ui-fg-2); font-family: var(--y-font-mono); font-size: var(--t-label); letter-spacing: 0.08em; text-transform: uppercase; }
+.p-qback { display: none; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.25rem; border: 0; background: none; color: var(--ui-fg-2); font-family: var(--y-font-mono); font-size: var(--t-label); letter-spacing: 0;  }
 .p-qback:hover { color: var(--ui-fg); }
 .p-qback .y-icon { font-size: 1rem; }
 .p-fields { display: grid; gap: var(--y-space-4); }
 .p-field { display: grid; gap: 0.5rem; }
-.p-field input {
+.p-field input,
+.p-field textarea {
   width: 100%;
   min-height: 52px;
   padding: 0.75rem 1rem;
@@ -1276,14 +1260,15 @@ body.y-lock { overflow: hidden; }
   font-family: var(--y-font-sans);
   font-size: 1rem;
 }
-.p-field input:hover { border-color: var(--ui-fg-3); }
-.p-field input:focus-visible { outline: 2px solid var(--ui-focus-outer); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ui-focus-inner); }
-.p-field input[aria-invalid="true"] { border-color: var(--y-error, #B3261E); box-shadow: inset 0 0 0 1px var(--y-error, #B3261E); }
+.p-field input:hover, .p-field textarea:hover { border-color: var(--ui-fg-3); }
+.p-field textarea { min-height: 8.5rem; resize: vertical; line-height: 1.5; }
+.p-field input:focus-visible, .p-field textarea:focus-visible { outline: 2px solid var(--ui-focus-outer); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ui-focus-inner); }
+.p-field input[aria-invalid="true"], .p-field textarea[aria-invalid="true"] { border-color: var(--y-error, #B3261E); box-shadow: inset 0 0 0 1px var(--y-error, #B3261E); }
 .p-check { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0.75rem; align-items: start; font-size: var(--t-small); line-height: 1.5; color: var(--ui-fg-2); cursor: pointer; }
 .p-check input { width: 1.125rem; height: 1.125rem; margin: 0.15rem 0 0; accent-color: var(--y-ink); }
 .p-check a { color: var(--ui-fg); text-decoration: underline; text-underline-offset: 0.2em; }
 .p-qbar { display: none; gap: 4px; align-items: center; }
-.p-qbar i { width: 22px; height: 2px; background: var(--ui-line-2); }
+.p-qbar i { width: 14px; height: 2px; background: var(--ui-line-2); }
 .p-qbar i.is-on { background: var(--ui-fg); }
 [data-step-count] { display: none; }
 .p-sheet-form.is-stepped [data-step-count] { display: inline; }
@@ -1343,7 +1328,7 @@ html:not(.y-js) .p-apply__form { position: static; }
   font-family: var(--y-font-mono);
   font-size: var(--t-label);
   font-weight: 400;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--ui-fg-3);
 }
 @media (min-width: 1200px) {
@@ -1464,12 +1449,12 @@ html.lenis, html.lenis body { height: auto; }
 .p-hub__label, .p-hub__q, .p-card__q { text-wrap: balance; }
 /* 5. diagram labels fit between 1024 and 1200 */
 @media (max-width: 1199px) {
-  .p-node { font-size: 0.625rem; letter-spacing: 0.04em; gap: 0.35rem; padding: 0.3rem 0.45rem; }
+  .p-node { font-size: 0.625rem; letter-spacing: 0; gap: 0.35rem; padding: 0.3rem 0.45rem; }
 }
 /* 6. audit on mobile: names under the numbers, tighter areas, the diagram stays in view while the areas scroll */
 @media (max-width: 599px) {
   .p-node { flex-wrap: wrap; justify-content: center; max-width: 6.25rem; white-space: normal; text-align: center; row-gap: 0.15rem; padding: 0.3rem 0.4rem; }
-  .p-node__name { display: block; flex-basis: 100%; font-size: 0.5rem; letter-spacing: 0.04em; line-height: 1.2; }
+  .p-node__name { display: block; flex-basis: 100%; font-size: 0.5rem; letter-spacing: 0; line-height: 1.2; }
 }
 @media (max-width: 1023px) {
   .p-area { padding: var(--y-space-4) 0; gap: 0.35rem; }
