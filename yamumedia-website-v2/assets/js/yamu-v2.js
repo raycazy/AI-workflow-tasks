@@ -40,13 +40,10 @@
     function update() {
       ticking = false;
       var y = window.scrollY;
-      var dy = y - lastY;
       header.classList.toggle('is-scrolled', y > 4);
       header.classList.toggle('is-top', hasHero && y < 8);
-      var focusInside = header.contains(doc.activeElement);
-      if (state.menuOpen || focusInside || y < 160) header.classList.remove('is-hidden');
-      else if (dy > 6) header.classList.add('is-hidden');
-      else if (dy < -6) header.classList.remove('is-hidden');
+      /* the header stays visible at all times (Bhaskar, Dec 22) */
+      header.classList.remove('is-hidden');
       lastY = y;
       /* tone follows whatever sits under the header: an ink section, or the lights off layer */
       var ink = defaultInk && !inks.length;
@@ -766,4 +763,15 @@
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+/* Symptom card diagrams: draw the orange line once the card is in view */
+(function () {
+  var els = document.querySelectorAll('.p-card__viz');
+  if (!els.length) return;
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { threshold: 0.4 });
+  els.forEach(function (e) { io.observe(e); });
 })();

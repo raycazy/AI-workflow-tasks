@@ -1539,3 +1539,22 @@ html.lenis, html.lenis body { height: auto; }
 .p-mosaic__role { color: var(--ui-fg-2); font-size: 0.75rem; line-height: 1.3; white-space: normal !important; overflow: visible !important; margin-top: -0.35rem; }
 .p-mosaic li { align-content: start; }
 .p-mosaic li .p-mosaic__role { font-size: 0.75rem; margin-top: -0.3rem; }
+
+/* Home: the "How we choose" heading uses the full column below desktop */
+@media (max-width: 1023.98px) { .p-choose__title { max-width: none; } }
+
+/* Symptom cards: a small line diagram fills the space between symptom and cause */
+.p-card__viz { display: block; width: 100%; height: auto; max-height: 7.5rem; margin-top: auto; overflow: visible; }
+.p-card__viz + .p-card__cause { margin-top: 0; }
+.p-card__viz .v-l { fill: none; stroke: var(--ui-fg-3); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+.p-card__viz .v-d { fill: none; stroke: var(--ui-line-2); stroke-width: 1; stroke-dasharray: 2 4; vector-effect: non-scaling-stroke; }
+.p-card__viz .v-a { fill: none; stroke: var(--y-orange); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.p-card__viz .v-dot { fill: var(--ui-fg-3); }
+.p-card__viz .v-dot--ink { fill: var(--ui-fg); }
+.p-card__viz .v-dot--a { fill: var(--y-orange); }
+.p-card__viz .v-t { fill: var(--ui-fg-2); font-family: var(--y-font-sans); font-size: 11px; }
+.p-shelf.is-track .p-card__viz { max-height: min(7.5rem, 13vh); }
+@media (prefers-reduced-motion: no-preference) {
+  .y-js .p-card__viz .v-a { stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset 1.1s var(--y-ease-out) 0.2s; }
+  .y-js .p-card.is-struck .p-card__viz .v-a, .y-js .p-card__viz.is-in .v-a { stroke-dashoffset: 0; }
+}
