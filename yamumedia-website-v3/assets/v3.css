@@ -24,7 +24,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--f-b); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
@@ -660,3 +661,26 @@ div.vo__media { cursor: auto; }
 .e-legal .e-prose { margin-top: 0; font-size: 1rem; }
 .e-legal .pill { display: inline-flex; padding: .45rem 1rem; border: 1px solid var(--line-2); border-radius: 999px; font-size: .875rem; color: var(--fg-2); }
 .e-hero .pill { margin-bottom: 1.5rem; }
+
+/* review fixes, E site (Dec 22 night) */
+.e-prose [id] { scroll-margin-top: 96px; }
+body { font-variant-ligatures: no-common-ligatures; }
+.vo__media video.vo__prev { object-fit: cover; }
+.vo--portrait div.vo__media video { object-fit: cover; }
+@media (min-width: 760px) and (max-width: 1099.98px) {
+  .vo--landscape:nth-child(3), .vo--portrait { grid-column: 1 / -1; column-gap: 1.5rem; align-items: center; }
+  .vo--landscape:nth-child(3) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .vo--portrait { grid-template-columns: 240px minmax(0, 1fr); }
+  .vo--landscape:nth-child(3) .vo__media, .vo--portrait .vo__media { grid-row: span 2; }
+  .vo--landscape:nth-child(3) :is(.vo__q, .vo__who), .vo--portrait :is(.vo__q, .vo__who) { grid-column: 2; }
+  .vo--landscape:nth-child(3) .vo__q, .vo--portrait .vo__q { align-self: end; }
+  .vo--landscape:nth-child(3) .vo__who, .vo--portrait .vo__who { margin-top: 0; align-self: start; }
+}
+@media (max-width: 759.98px) {
+  .vo--portrait { grid-template-columns: 132px minmax(0, 1fr); column-gap: 1rem; align-items: start; }
+  .vo--portrait .vo__media { grid-row: span 2; }
+  .vo--portrait :is(.vo__q, .vo__who) { grid-column: 2; }
+  .vo--portrait .vo__who { margin-top: 0; }
+  .vo--portrait .vo__q { font-size: 1rem; }
+  .vo--portrait .vo__play { left: .5rem; bottom: .5rem; padding: .35rem .6rem .35rem .45rem; font-size: .8rem; }
+}

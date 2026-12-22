@@ -25,7 +25,8 @@ document.addEventListener('play', function (ev) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.querySelectorAll('[data-video] img[data-preview]').forEach(function (img) {
     var b = img.closest('[data-video]'), pv;
-    b.addEventListener('pointerenter', function () {
+    b.addEventListener('pointerenter', function (ev) {
+      if (ev.pointerType && ev.pointerType !== 'mouse') return;
       if (!pv) {
         pv = document.createElement('video');
         pv.className = 'vo__prev'; pv.muted = true; pv.setAttribute('muted', ''); pv.loop = true; pv.playsInline = true;
@@ -85,3 +86,6 @@ document.addEventListener('play', function (ev) {
 })();
 /* mobile menu closes after a tap on one of its links */
 document.querySelectorAll('.mnav a').forEach(function (a) { a.addEventListener('click', function () { var d = a.closest('details'); if (d) d.open = false; }); });
+/* mobile menu also closes on Escape or a tap outside it */
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.querySelectorAll('.mnav[open]').forEach(function (d) { d.open = false; d.querySelector('summary').focus(); }); });
+document.addEventListener('click', function (e) { document.querySelectorAll('.mnav[open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; }); });
