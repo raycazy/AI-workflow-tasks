@@ -14,8 +14,30 @@
     }, { once: true });
   });
 })();
-/* only one testimonial plays at a time */
-document.addEventListener('play', function (ev) { document.querySelectorAll('.voices video').forEach(function (o) { if (o !== ev.target) o.pause(); }); }, true);
+/* only one testimonial plays at a time (muted hover previews are left out both ways) */
+document.addEventListener('play', function (ev) {
+  if (ev.target.classList && ev.target.classList.contains('vo__prev')) return;
+  document.querySelectorAll('video:not(.vo__prev)').forEach(function (o) { if (o !== ev.target) o.pause(); });
+}, true);
+/* hover: a muted 5 second loop on mouse devices; a click still opens the full video with sound */
+(function () {
+  if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('[data-video] img[data-preview]').forEach(function (img) {
+    var b = img.closest('[data-video]'), pv;
+    b.addEventListener('pointerenter', function () {
+      if (!pv) {
+        pv = document.createElement('video');
+        pv.className = 'vo__prev'; pv.muted = true; pv.setAttribute('muted', ''); pv.loop = true; pv.playsInline = true;
+        pv.preload = 'none'; pv.setAttribute('aria-hidden', 'true'); pv.tabIndex = -1; pv.src = img.dataset.preview;
+        img.insertAdjacentElement('afterend', pv);
+      }
+      b.classList.add('is-previewing');
+      pv.play().catch(function () {});
+    });
+    b.addEventListener('pointerleave', function () { b.classList.remove('is-previewing'); if (pv) pv.pause(); });
+  });
+})();
 /* Apply: one question per screen (static preview, nothing is sent) */
 (function () {
   var form = document.querySelector('[data-steps]');
