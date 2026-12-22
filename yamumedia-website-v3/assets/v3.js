@@ -28,19 +28,38 @@ document.addEventListener('play', function (ev) { document.querySelectorAll('.vo
     steps.forEach(function (s, k) { s.hidden = k !== cur; });
     if (bar) bar.style.width = ((cur + 1) / total * 100) + '%';
     if (live) live.textContent = 'Question ' + (cur + 1) + ' of ' + total;
-    if (focus) { var q = steps[cur].querySelector('.ap-q'); if (q) q.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+    if (focus) { var f = steps[cur].querySelector('[data-required]') || steps[cur].querySelector('.ap-q'); if (f) f.focus({ preventScroll: true }); window.scrollTo(0, 0); }
   }
   function next() {
     var req = steps[cur].querySelector('[data-required]');
-    if (req && !req.value.trim()) { req.setAttribute('aria-invalid', 'true'); req.focus(); return; }
+    var err = steps[cur].querySelector('.ap-err');
+    if (req && !req.value.trim()) { req.setAttribute('aria-invalid', 'true'); if (err) err.hidden = false; req.focus(); return; }
     if (req) req.removeAttribute('aria-invalid');
+    if (err) err.hidden = true;
+    var radios = steps[cur].querySelectorAll('input[type="radio"]');
+    if (radios.length && !steps[cur].querySelector('input[type="radio"]:checked')) { if (err) err.hidden = false; radios[0].focus(); return; }
     show(cur + 1, true);
   }
-  form.addEventListener('change', function (e) { if (e.target.type === 'radio') setTimeout(next, 220); });
+  var ptr = false, timer;
+  form.addEventListener('pointerdown', function (e) { ptr = !!e.target.closest('.ap-tile'); });
+  form.addEventListener('keydown', function () { ptr = false; }, true);
+  form.addEventListener('change', function (e) {
+    if (e.target.type !== 'radio') return;
+    var re = e.target.closest('.ap-step').querySelector('.ap-err'); if (re) re.hidden = true;
+    var at = cur, byPointer = ptr; ptr = false;
+    clearTimeout(timer);
+    if (byPointer) timer = setTimeout(function () { if (cur === at) next(); }, 220);
+  });
   form.addEventListener('click', function (e) {
     if (e.target.closest('[data-next]')) next();
     if (e.target.closest('[data-back]')) show(cur - 1, true);
   });
-  form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.matches('input[type="text"]')) { e.preventDefault(); next(); } });
+  form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.matches('input[data-required], input[type="radio"]')) { e.preventDefault(); next(); } });
+  form.addEventListener('input', function (e) {
+    if (e.target.matches('[data-required]') && e.target.value.trim()) { e.target.removeAttribute('aria-invalid'); var er = e.target.closest('.ap-step').querySelector('.ap-err'); if (er) er.hidden = true; }
+  });
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
   show(0, false);
 })();
+/* mobile menu closes after a tap on one of its links */
+document.querySelectorAll('.mnav a').forEach(function (a) { a.addEventListener('click', function () { var d = a.closest('details'); if (d) d.open = false; }); });
