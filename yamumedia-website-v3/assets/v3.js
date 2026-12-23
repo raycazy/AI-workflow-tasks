@@ -89,3 +89,17 @@ document.querySelectorAll('.mnav a').forEach(function (a) { a.addEventListener('
 /* mobile menu also closes on Escape or a tap outside it */
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') document.querySelectorAll('.mnav[open]').forEach(function (d) { d.open = false; d.querySelector('summary').focus(); }); });
 document.addEventListener('click', function (e) { document.querySelectorAll('.mnav[open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; }); });
+
+/* logo carousel pause button (E homepage) */
+document.documentElement.classList.add('js-mq');
+document.querySelectorAll('[data-marquee-toggle]').forEach(function (b) {
+  var m = b.closest('section').querySelector('[data-marquee]');
+  var label = b.querySelector('span');
+  var ic = b.querySelector('svg path');
+  b.addEventListener('click', function () {
+    var on = !m.classList.contains('is-paused');
+    m.classList.toggle('is-paused', on);
+    label.textContent = on ? 'Play logos' : 'Pause logos';
+    if (ic) ic.setAttribute('d', on ? 'M7 5l12 7-12 7z' : 'M8 5v14M16 5v14');
+  });
+});
