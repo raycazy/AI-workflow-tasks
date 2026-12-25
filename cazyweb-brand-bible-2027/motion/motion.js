@@ -1,4 +1,4 @@
-/* Runs the demos. At rest every demo is its finished frame, written in the HTML and CSS,
+/* Runs the demos, and only when the reader asks. At rest every demo is its finished frame, written in the HTML and CSS,
    so the page is whole without this file. Timelines live in demos.js, app parts in components.js. */
 (() => {
   'use strict';
@@ -10,7 +10,7 @@
 
   const demos = $$('.demo').map((el) => ({
     el, id: el.dataset.demo, stage: $('.stage', el), view: $('.view', el), range: $('.scrub', el),
-    head: $('.score__head', el), time: $('.clock', el), auto: !('click' in el.dataset), clean: [], seen: 0, plays: 0
+    head: $('.score__head', el), time: $('.clock', el), clean: [], plays: 0
   }));
 
   /* Tokens are read from the CSS each time a demo is built, never repeated here. */
@@ -37,8 +37,11 @@
     if (d.range && d.tl && !d.tl.paused()) slide(d, d.view.scrollTop / span(d));
   };
   const span = (d) => Math.max(1, d.view.scrollHeight - d.view.clientHeight);
-  /* Where a framed page comes to rest. The results are taller than a phone frame: there it stops with the chart at the top, and the slider goes on. */
-  const restAt = window.cwRest = (d) => Math.min(d.view.dataset.rest, ($('.v-wins', d.view)?.offsetTop ?? Infinity) / span(d));
+  /* Where a framed page comes to rest. The wins are taller than a narrow frame: there it stops as the homepage's chart does, finished, 22% down the frame, and the slider goes on. */
+  const restAt = window.cwRest = (d) => {
+    const v = d.view, p = matchMedia('(max-width: 859px)').matches && $('.v-hold .v-plot', v);
+    return p ? Math.min(1, (p.getBoundingClientRect().top - v.getBoundingClientRect().top + v.scrollTop - v.clientHeight * .22) / span(d)) : +v.dataset.rest;
+  };
   const rest = (d) => { if (d.view) { d.view.scrollTop = restAt(d) * span(d); slide(d, restAt(d)); } };
 
   /* Back to the finished frame: everything the timeline touched is handed back to the HTML. */
@@ -55,23 +58,28 @@
     d.ctx = G.context(() => { d.tl = window.cwDemos[d.id](d, tokens()); });
     d.tl.pause();
   }
+  /* One thing at a time: whatever still runs goes back to its finished frame. */
+  const halt = (but) => { hush(); demos.forEach((d) => { if (d !== but && d.el.dataset.state === 'playing') { stop(d); rest(d); paint(d); state(d, 'rest'); } }); };
+  /* The button says Play until its demo has run once. */
+  function again(d) {
+    if (d.plays++) return;
+    const b = $('.replay', d.el); b.lastChild.textContent = 'Replay';
+    b.setAttribute('aria-label', b.getAttribute('aria-label').replace('Play', 'Replay')); $('use', b).setAttribute('href', '#i-replay');
+  }
   function play(d) {
-    hush();
+    halt(d);
     if (still()) { stop(d); rest(d); paint(d); state(d, 'done'); return; }
-    build(d); state(d, 'playing');
+    again(d); build(d); state(d, 'playing');
     d.tl.eventCallback('onUpdate', () => paint(d));
     d.tl.eventCallback('onComplete', () => {
       paint(d); state(d, 'done');
       if (!d.view) setTimeout(() => { if (d.el.dataset.state === 'done' && d.tl && !d.held) stop(d); });
-      later();
     });
     /* The first frame is a cut: going back to the start is not part of the move. */
     d.stage.classList.add('mx-cut'); requestAnimationFrame(() => requestAnimationFrame(() => d.stage.classList.remove('mx-cut')));
     d.tl.play(0);
   }
 
-  /* One demo at a time starts by itself, after it has been in view for a moment. A click always plays. */
-  let timer;
   /* Real clips: they play on a click only, one thing at a time, and never off screen or on a hidden tab. */
   const clips = $$('.take').map((el) => ({ el, v: $('video', el), b: $('.replay', el), time: $('.clock', el) }));
   /* The drawn player, started by hand and not by its replay, follows the same rules. */
@@ -84,28 +92,37 @@
     c.v.controls = !G; /* without the scripts the browser's own controls stay */
     c.b.addEventListener('click', () => {
       if (busy()) { c.v.pause(); return; }
-      hush(); demos.forEach((d) => { if (d.el.dataset.state === 'playing') { stop(d); rest(d); paint(d); state(d, 'rest'); } });
+      halt();
       c.v.play().catch(() => { c.v.controls = true; });
     });
     c.v.addEventListener('play', tick);
-    ['pause', 'ended'].forEach((n) => c.v.addEventListener(n, () => { tell(); later(); }));
+    ['pause', 'ended'].forEach((n) => c.v.addEventListener(n, tell));
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); else later(); });
-  const later = () => { clearTimeout(timer); timer = setTimeout(next, 320); };
-  function next() {
-    if (still() || document.hidden || demos.some((d) => d.el.dataset.state === 'playing') || clips.some((c) => !c.v.paused && !c.v.ended) || demos.some(byHand)) return;
-    const d = demos.find((x) => x.auto && !x.plays && x.seen > .6);
-    if (d) { d.plays++; play(d); }
-  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); });
+
+  /* Nothing starts by itself. A mouse that moves onto a stage and stays a moment plays that demo once, and once more when it comes back.
+     Left out: the films and the load test (button only), the three demos whose own move already follows the reader's mouse,
+     and a demo the reader has taken over by hand. */
+  const STAY = 120, follows = (d) => ['line-hover', 's-read'].includes(d.id) || d.id === 's-follow' && d.stage.cwPart.mouse();
+  let over, timer, x, y;
+  document.addEventListener('pointermove', (e) => {
+    const moved = e.clientX !== x || e.clientY !== y; x = e.clientX; y = e.clientY;
+    if (e.pointerType === 'touch' || !moved) return; /* the page scrolled under a resting mouse: not a question */
+    const s = e.target.closest('.stage'), d = s && demos.find((v) => v.stage === s);
+    if (d === over) return;
+    over = d; clearTimeout(timer);
+    if (!d || 'click' in d.el.dataset || follows(d)) return;
+    timer = setTimeout(() => { if (!still() && !d.hand && !d.held && d.el.dataset.state !== 'playing') play(d); }, STAY);
+  });
+  document.documentElement.addEventListener('pointerleave', () => { over = null; clearTimeout(timer); });
+
   if ('IntersectionObserver' in window) {
     const eye = new IntersectionObserver((list) => {
       list.forEach((e) => {
         const d = demos.find((x) => x.stage === e.target);
-        d.seen = Math.max(e.intersectionRatio, e.intersectionRect.height / innerHeight);
         if (!e.isIntersecting && (d.ctx || byHand(d)) && !d.held) { stop(d); rest(d); paint(d); state(d, 'rest'); }
       });
-      later();
-    }, { threshold: [0, .3, .65, .95] });
+    });
     demos.forEach((d) => eye.observe(d.stage));
     const far = new IntersectionObserver((list) => list.forEach((e) => { if (!e.isIntersecting) e.target.pause(); }));
     clips.forEach((c) => far.observe(c.v));
@@ -116,18 +133,18 @@
   demos.forEach((d) => {
     state(d, 'rest');
     $('.replay', d.el).addEventListener('click', () => {
-      d.plays++; d.el.dataset.clicks = +(d.el.dataset.clicks || 0) + 1; play(d);
+      d.el.dataset.clicks = +(d.el.dataset.clicks || 0) + 1; play(d);
     });
-    /* A real hand on a live part ends the replay and takes over. The demo then no longer starts by itself. */
+    /* A real hand on a live part ends the replay and takes over. From then on only the button plays it. */
     if (d.stage.cwPart) ['pointerdown', 'keydown'].forEach((n) => d.stage.addEventListener(n, (e) => {
       if (!e.isTrusted) return;
-      d.plays++;
+      d.hand = true;
       if (d.tl) { stop(d); paint(d); state(d, 'rest'); }
     }, true));
     if (!d.view) return;
     new ResizeObserver(() => { if (d.el.dataset.state !== 'playing') rest(d); }).observe(d.view);
     d.range.addEventListener('input', () => {
-      d.plays++;
+      d.hand = true;
       const to = d.range.value / 100, first = !d.tl; d.range.style.setProperty('--p', to);
       /* Back at the top the moves that play once are ready again. */
       if (!still() && (first || !to)) build(d);
@@ -145,7 +162,6 @@
     $$('.switch').forEach((b) => { b.setAttribute('aria-checked', still()); b.disabled = media.matches; });
     $$('.switch__why').forEach((p) => { p.hidden = !media.matches; });
     demos.forEach((d) => { stop(d); rest(d); paint(d); state(d, 'rest'); });
-    later();
   }
   $$('.switch').forEach((b) => b.addEventListener('click', () => { chosen = !chosen; motion(); }));
   media.addEventListener('change', motion);
@@ -168,7 +184,6 @@
   if (hold && G) document.fonts.ready.then(() => {
     const [id, p] = hold.split('@'), d = demos.find((x) => x.id === id);
     if (!d) return;
-    demos.forEach((x) => { x.auto = false; });
     d.held = true; d.stage.scrollIntoView({ block: 'center', behavior: 'instant' });
     build(d); d.tl.progress(+p || 0, false).pause(); paint(d); state(d, 'held');
   });

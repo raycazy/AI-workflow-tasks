@@ -2,18 +2,30 @@
 <html lang="en" data-bb-rail="full" data-bb-root="./">
 <head>
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/favicon/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon/favicon-16.png">
+<link rel="apple-touch-icon" href="img/favicon/apple-touch-icon-180.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cazyweb brand bible 2027</title>
 <meta name="description" content="How Cazyweb looks, moves and sounds in 2027: brand, website, app, promotion, video and code in one place.">
 <meta name="theme-color" content="#0D0F12">
-<link rel="icon" href="img/logo/icon.svg" type="image/svg+xml">
+
+
+
+
 <link rel="preload" as="image" media="(min-width: 768px)" href="img/cover-dark-1440.webp" imagesrcset="img/cover-dark-1440.webp 1440w, img/cover-dark-2160.webp 2160w, img/cover-dark-2880.webp 2880w" imagesizes="212vh" fetchpriority="high">
 <link rel="preload" as="image" media="(max-width: 767px)" href="img/cover-dark-tall-780.webp" imagesrcset="img/cover-dark-tall-780.webp 780w, img/cover-dark-tall-1170.webp 1170w" imagesizes="118vw" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/ppneuemontreal-medium.woff2" crossorigin>
-<link rel="stylesheet" href="assets/tokens.css?v=493c226f">
-<link rel="stylesheet" href="bible.css?v=03ca6524">
-<script defer src="bible.js?v=aa6db6cd"></script>
+<link rel="stylesheet" href="assets/tokens.css?v=e219b57a">
+<link rel="stylesheet" href="bible.css?v=91c84ab2">
+<script defer src="bible.js?v=d3c9f719"></script>
+<script defer src="motion/vendor/gsap.min.js?v=28033e44"></script>
+<script defer src="motion/vendor/scrolltrigger.min.js?v=ad33c2df"></script>
+<script defer src="motion/vendor/customease.min.js?v=400f27df"></script>
+<script defer src="move.js?v=a418367a"></script>
+<script defer src="home.js?v=f53566d1"></script>
 <style>
 .bb-home-cover { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100vh; min-height: 100svh; padding-bottom: 36px; }
 .bb-home-cover__pic { position: absolute; inset: 0 0 0 -232px; overflow: hidden; }
@@ -23,11 +35,42 @@
 .bb-home-cover__img--light { display: none; }
 .bb-light .bb-home-cover__img--dark { display: none; }
 .bb-light .bb-home-cover__img--light { display: block; }
-.bb-home-cover__text { position: relative; width: 100%; }
+.bb-home-cover__face { position: absolute; left: calc(50% + 116px - 106svh); top: -10svh; width: 212svh; aspect-ratio: 16 / 9; pointer-events: none; }
+.bb-bare .bb-home-cover__face { left: calc(50% - 106svh); }
+.bb-home-cover__unlit { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.bb-home-cover__run { fill: none; stroke: #000; stroke-width: 90; stroke-dasharray: 1 1; }
+.bb-home-cover__copy { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; visibility: hidden;
+  -webkit-mask: linear-gradient(to right, transparent 32.5%, #000 35.4%, #000 64.4%, transparent 67.3%), linear-gradient(to bottom, transparent 11%, #000 14.4%, #000 61%, transparent 62.6%); -webkit-mask-composite: source-in;
+  mask: linear-gradient(to right, transparent 32.5%, #000 35.4%, #000 64.4%, transparent 67.3%), linear-gradient(to bottom, transparent 11%, #000 14.4%, #000 61%, transparent 62.6%); mask-composite: intersect; }
+.bb-on-lean .bb-home-cover__copy { visibility: visible; }
+.bb-home-cover__light { position: absolute; left: 35.069%; top: 13.58%; width: 29.514%; height: 48.148%; overflow: hidden; opacity: 0; mix-blend-mode: color-dodge; transition: opacity var(--cw-dur-slow) var(--bb-out); -webkit-mask: url(img/cover-mask-dark.webp) 0 0 / 100% 100%; mask: url(img/cover-mask-dark.webp) 0 0 / 100% 100%; }
+.bb-light .bb-home-cover__light { -webkit-mask-image: url(img/cover-mask-light.webp); mask-image: url(img/cover-mask-light.webp); }
+.bb-home-cover__light.bb-on { opacity: 1; }
+.bb-home-cover__light i { position: absolute; left: 0; top: 0; width: 76%; aspect-ratio: 1; margin: -38% 0 0 -38%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / .72), rgb(255 255 255 / .34) 45%, rgb(255 255 255 / 0)); will-change: transform; }
+.bb-home-cover__lid { position: absolute; inset: 0; visibility: hidden; }
+.bb-home-cover__lid canvas { position: absolute; transform-origin: 50% 100%; }
+.bb-home-cover__wink { position: absolute; left: 35.5%; top: 14%; width: 28.7%; height: 47.5%; margin: 0; padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.bb-home-cover__wink:focus-visible { outline: none; box-shadow: var(--bb-focus); }
+@media (prefers-reduced-motion: no-preference) {
+  .bb-home-cover__bit { animation: bb-settle var(--cw-dur-enter) var(--cw-ease-out) backwards; }
+  .bb-home-cover__bit + .bb-home-cover__bit { animation-delay: var(--cw-stagger); }
+  .bb-on-run .bb-home-cover__unlit { animation: bb-covered calc(440ms + var(--cw-dur-draw)) linear; }
+  .bb-on-run .bb-home-cover__run { animation: bb-run var(--cw-dur-draw) var(--cw-ease-draw) 440ms both; }
+  .bb-on-run .bb-home-cover__rest { animation: bb-rest var(--cw-dur-draw) var(--cw-ease-draw) 440ms both; }
+}
+@keyframes bb-settle { from { opacity: 0; transform: translateY(16px); } }
+@keyframes bb-covered { from, to { visibility: visible; } }
+@keyframes bb-run { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes bb-rest { to { opacity: 0; } }
+.bb-home-cover__text { position: relative; width: 100%; pointer-events: none; }
+.bb-home-cover__text a { pointer-events: auto; }
+.bb-home-cover__bit { display: inline-block; }
 .bb-home-cover__idea { margin: 0; padding-bottom: 26px; border-bottom: 1px solid var(--bb-hair-2); font: 500 clamp(56px, 7.3vw, 124px)/1 var(--bb-font); letter-spacing: -0.035em; }
-.bb-home-cover__row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 32px; margin: 20px 0 0; font-size: 20px; line-height: 28px; }
+.bb-home-cover__row { display: flex; align-items: center; gap: 8px 32px; margin: 20px 0 0; font-size: 20px; line-height: 28px; }
 .bb-home-cover__what { font-weight: 500; }
 .bb-home-cover__line { color: var(--bb-ink-2); }
+.bb-home-open { min-height: 52px; margin-left: auto; padding: 0 24px; border-color: transparent; background: var(--bb-ink); color: var(--bb-ground); font-size: 18px; line-height: 24px; transition: background-color var(--bb-fast) var(--bb-out), transform var(--bb-fast) var(--bb-out); }
+.bb-home-open:hover { background: var(--bb-ink-2); }
 .bb-home-uses { margin-top: 40px; border-top: 1px solid var(--bb-hair); }
 .bb-home-use { border-bottom: 1px solid var(--bb-hair); }
 .bb-home-use__a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 24px; align-items: center; gap: 24px; padding: 30px 0; color: inherit; text-decoration: none; border-radius: 8px; }
@@ -43,27 +86,35 @@
 .bb-home-chart__svg { display: block; width: 100%; height: auto; overflow: visible; }
 .bb-home-chart__path { fill: none; stroke: var(--bb-blue); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .bb-home-dot { fill: var(--bb-ground); stroke: var(--bb-blue); stroke-width: 2; transition: fill var(--bb-fast) var(--bb-out); }
+.bb-home-chart__lit { position: absolute; inset: 0; clip-path: inset(-24px 100% -24px -24px); transition: clip-path var(--cw-dur-slow) var(--bb-out); }
+.bb-home-chart__lit .bb-home-chart__path { stroke: var(--bb-blue-ink); stroke-width: 3.5; }
 .bb-home-doors__list { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 1.6cqw; }
 .bb-home-door { position: relative; }
 .bb-home-door__a { display: block; border-radius: 12px; color: inherit; text-decoration: none; }
-.bb-home-door__pic { position: absolute; left: 0; right: 0; bottom: 100%; overflow: hidden; border: 1px solid var(--bb-hair-2); border-radius: 12px; transition: border-color var(--bb-fast) var(--bb-out); }
+.bb-home-door__pic { position: absolute; left: 0; right: 0; bottom: 100%; overflow: hidden; border: 1px solid var(--bb-hair-2); border-radius: 12px; background: var(--bb-panel); transition: border-color var(--bb-fast) var(--bb-out); }
 .bb-home-door__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
 .bb-home-door__name { display: block; padding-top: 18px; font: 500 18px/24px var(--bb-font); }
 .bb-home-door__say { display: block; margin-top: 2px; color: var(--bb-ink-2); font-size: 16px; line-height: 23px; text-wrap: pretty; }
 .bb-home-use__a:focus-visible { outline: none; box-shadow: var(--bb-focus); }
+.bb-home-door__a { transition: opacity var(--bb-base) var(--bb-out); }
+.bb-home-chart[data-at] .bb-home-door__a:not(:hover, :focus-visible) { opacity: .6; }
+.bb-home-door__a:focus-visible .bb-home-door__img { transform: none !important; }
 .bb-home-door__a:focus-visible { outline: none; }
 .bb-home-door__a:focus-visible .bb-home-door__pic { box-shadow: var(--bb-focus); }
 .bb-home-door__a:focus-visible .bb-home-door__name { text-decoration: underline; text-underline-offset: 4px; }
 .bb-sws { display: grid; gap: 12px; }
-.bb-sws__slab { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: hidden; border: 1px solid var(--bb-hair-2); border-radius: 12px; }
+.bb-sws__slab { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; overflow: hidden; background: var(--bb-hair-2); border: 1px solid var(--bb-hair-2); border-radius: 12px; }
 .bb-sw { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 8px; min-width: 0; min-height: 124px; padding: 12px 14px 0; }
-.bb-sw--graphite { grid-column: span 2; }
+.bb-sw--plate { padding-top: 48px; }
+.bb-sw--plate::before { content: ""; position: absolute; inset: 0 0 auto; height: 36px; background: var(--bb-chip); }
 .bb-sw__main { position: static; flex-direction: column; align-items: flex-start; gap: 0; }
 .bb-sw__main::before { inset: 0; }
 .bb-sw__name { font: 500 16px/22px var(--bb-font); white-space: nowrap; }
 .bb-sw__token { font: 400 13px/20px var(--bb-mono); white-space: nowrap; }
 .bb-sw__hex { z-index: 1; min-height: 44px; font-size: 12px; }
 .bb-sw__hex::before { inset: 0 -14px; }
+.bb-sw__sign { position: absolute; right: 14px; top: 14px; }
+.bb-sw__main:active :is(.bb-sw__name, .bb-sw__token), .bb-sw__hex:active { opacity: .72; }
 .bb-sw__main:focus-visible { box-shadow: none; }
 .bb-sw__main:focus-visible::before { box-shadow: inset 0 0 0 2px currentColor; }
 .bb-sw__hex:focus-visible { box-shadow: 0 0 0 2px currentColor; }
@@ -73,17 +124,35 @@
 @media (max-width: 767px) { .bb-home-spec { row-gap: 24px; } }
 .bb-home-smile { display: block; width: 100%; height: auto; overflow: visible; }
 .bb-time { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 0 16px; align-items: center; padding: 8px 0; }
-.bb-time__use { color: var(--bb-ink-2); font-size: 16px; line-height: 24px; }
-.bb-time__bar { grid-column: 1 / -1; height: 3px; margin-top: 8px; border-radius: 2px; background: var(--bb-ink-3); }
+.bb-time__use { color: var(--bb-ink-2); font-size: 16px; line-height: 24px; transition: color var(--bb-fast) var(--bb-out); }
+.bb-times .bb-copy { z-index: 1; justify-self: start; }
+.bb-time { position: relative; }
+.bb-time__try { position: absolute; inset: 0; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; border: 0; border-radius: 4px; background: none; cursor: pointer; }
+.bb-time__try:focus-visible { outline: none; box-shadow: var(--bb-focus); }
+.bb-time__run { position: absolute; inset: 0; border-radius: 2px; background: var(--bb-ink); opacity: 0; transform-origin: 0 50%; }
+.bb-time__bar { transition: background-color var(--bb-fast) var(--bb-out); }
+.bb-time:has(.bb-time__try:active) .bb-time__use { color: var(--bb-ink); }
+.bb-roll { display: inline-block; clip-path: inset(0 -0.3em); }
+.bb-roll > span { position: relative; display: inline-block; }
+.bb-roll i { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); font-style: normal; }
+.bb-time__bar { position: relative; grid-column: 1 / -1; height: 3px; margin-top: 8px; border-radius: 2px; background: var(--bb-ink-3); }
 .bb-home-never { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 24px 56px; padding-block: 160px; }
 .bb-home-never__h { margin: 0; font: 500 clamp(56px, 7.3vw, 124px)/.9 var(--bb-font); letter-spacing: -0.035em; }
 .bb-home-never__i { font: 500 clamp(28px, 3.5vw, 54px)/1.22 var(--bb-font); letter-spacing: -0.02em; color: var(--bb-ink-2); }
 .bb-home-foot { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 5fr); gap: 24px 56px; align-items: start; padding-block: 40px 56px; border-top: 1px solid var(--bb-hair); font-size: 16px; line-height: 24px; color: var(--bb-ink-2); }
 .bb-home-foot__logo { display: block; width: 140px; height: 28px; fill: var(--bb-ink); }
 .bb-home-foot__b { display: block; color: var(--bb-ink); font-weight: 500; }
+.bb-home-news__b { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-block: -10px; border-radius: 4px; color: var(--bb-ink); font-weight: 500; list-style: none; cursor: pointer; }
+.bb-home-news__b::-webkit-details-marker { display: none; }
+.bb-home-news__b:focus-visible { outline: none; box-shadow: var(--bb-focus); }
+.bb-home-news__b .bb-i { transition: transform var(--cw-dur-base) var(--cw-ease-out); }
+.bb-home-news[open] .bb-home-news__b .bb-i { transform: rotate(180deg); }
+.bb-home-news__l { display: grid; gap: 12px; margin-top: 20px; text-wrap: pretty; }
 @media (hover: hover) {
+  .bb-home-news__b:hover { text-decoration: underline; text-underline-offset: 4px; }
   .bb-home-use__a:hover .bb-i { transform: translateX(6px); color: var(--bb-ink); }
   .bb-home-door__a:hover .bb-home-door__pic { border-color: var(--bb-ink-3); }
+  .bb-time:has(.bb-time__try:hover) .bb-time__bar { background: var(--bb-ink-2); }
   .bb-sw__main:hover .bb-sw__name, .bb-sw__hex:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
 .bb-home-chart:has([data-door="brand"]:is(:hover, :focus-visible)) [data-for="brand"],
@@ -101,13 +170,16 @@
   .bb-home-cover__pic { left: 0; }
   .bb-home-cover { min-height: calc(100vh - 56px); min-height: calc(100svh - 56px); }
   .bb-home-cover__img { left: 50%; }
+  .bb-home-cover__face { left: calc(50% - 106svh); }
 }
 @media (max-width: 767px) {
   .bb-home-cover { padding-bottom: 28px; }
   .bb-home-cover__img { width: 118vw; top: min(0px, calc((100svh - 844px) * .5)); }
+  .bb-home-cover__face, .bb-bare .bb-home-cover__face { left: calc(50% - 159.549vw); width: 319.099vw; top: min(0px, calc((100svh - 844px) * .5)); }
   .bb-home-cover__idea { font-size: clamp(46px, 14.4vw, 72px); padding-bottom: 20px; }
-  .bb-home-cover__turn { display: block; }
-  .bb-home-cover__row { flex-direction: column; margin-top: 16px; font-size: 18px; line-height: 26px; gap: 0; }
+  .bb-home-cover__bit { display: block; }
+  .bb-home-open { margin: 16px 0 0; }
+  .bb-home-cover__row { flex-direction: column; align-items: flex-start; margin-top: 16px; font-size: 18px; line-height: 26px; gap: 0; }
   .bb-home-uses { margin-top: 28px; }
   .bb-home-use__a { grid-template-columns: minmax(0, 1fr) 24px; gap: 8px 16px; padding: 24px 0; }
   .bb-home-use__t { grid-column: 1; font-size: 16px; line-height: 24px; }
@@ -116,12 +188,17 @@
   .bb-home-chart { width: 920px; }
   .bb-home-chart__head { max-width: 340px; }
   .bb-home-door__say { font-size: 14px; line-height: 20px; }
-  .bb-sws { grid-template-columns: 1fr 1fr; gap: 0; overflow: hidden; border: 1px solid var(--bb-hair-2); border-radius: 12px; }
+  .bb-sws { grid-template-columns: 1fr 1fr; gap: 1px; overflow: hidden; background: var(--bb-hair-2); border: 1px solid var(--bb-hair-2); border-radius: 12px; }
   .bb-sws__slab { grid-template-columns: minmax(0, 1fr); border: 0; border-radius: 0; }
   .bb-sw { min-height: 100px; gap: 0; }
-  .bb-sw--graphite { grid-column: auto; min-height: 148px; }
+  .bb-sw--graphite { min-height: 148px; }
   .bb-home-never { grid-template-columns: minmax(0, 1fr); padding-block: 104px; }
   .bb-home-foot { grid-template-columns: minmax(0, 1fr); }
+}
+.bb-home-more { display: inline-block; margin: -11px 0; padding: 11px 0; }
+@media (prefers-reduced-motion: reduce) {
+  .bb-doc .bb-main *, .bb-doc .bb-main .bb-btn { transition: none; }
+  .bb-doc .bb-main :is(.bb-home-use__a:hover .bb-i, .bb-btn:active) { transform: none; }
 }
 </style>
 </head>
@@ -140,12 +217,12 @@
 </svg>
 <div class="bb-rail" id="bb-rail">
   <script>
-  /* Runs before the first paint: the saved theme on full pages, and no rail inside a frame or at ?bar=off. */
+  /* Runs before the first paint: the saved theme on the App chapter, the only one with two modes, and no rail inside a frame or at ?bar=off. */
   (function (h, w) {
     var q = new URLSearchParams(w.location.search), t = q.get('bb-theme'), framed = true;
     try { framed = w.self !== w.top; } catch (e) {}
     if (framed || q.get('bar') === 'off') h.classList.add('bb-bare');
-    if (h.getAttribute('data-bb-rail') === 'slim' || h.getAttribute('data-bb-theme') === 'host') return;
+    if (h.getAttribute('data-bb-chapter') !== 'app' || h.getAttribute('data-bb-rail') === 'slim') return;
     try { t = t || w.localStorage.getItem('bb-theme'); } catch (e) {}
     if (t === 'light') h.classList.add('cw-light', 'bb-light');
   })(document.documentElement, window);
@@ -172,7 +249,7 @@
   <div class="bb-bar">
     <a class="bb-bar__logo" data-bb-href="" aria-label="Cazyweb brand bible, home"><svg class="bb-bar__word" viewBox="0 0 1020 204" aria-hidden="true"><use href="#bb-logo"/></svg><svg class="bb-bar__mark" viewBox="0 0 206 191" aria-hidden="true"><use href="#bb-mark"/></svg></a>
     <a class="bb-bar__back" data-bb-href=""><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-left"/></svg><span>Back<span class="bb-bar__backword"> to the bible</span></span></a>
-    <span class="bb-bar__mid"><button class="bb-bar__name" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="bb-sheet"><span class="bb-bar__label">Chapters</span><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-down"/></svg></button><span class="bb-bar__note" hidden>Shown in dark</span></span>
+    <span class="bb-bar__mid"><button class="bb-bar__name" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="bb-sheet"><span class="bb-bar__label">Chapters</span><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-down"/></svg></button></span>
     <a class="bb-bar__open" target="_blank" rel="noopener"><span class="bb-bar__openword">Open full page</span><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-open"/></svg></a>
     <span class="bb-bar__track" aria-hidden="true"><i class="bb-bar__line"></i></span>
   </div>
@@ -186,10 +263,24 @@
 <div class="bb-home-cover__pic">
 <picture><source media="(max-width: 767px)" srcset="img/cover-dark-tall-780.webp 780w, img/cover-dark-tall-1170.webp 1170w" sizes="118vw" width="1170" height="1780"><img class="bb-home-cover__img bb-home-cover__img--dark" src="img/cover-dark-1440.webp" srcset="img/cover-dark-1440.webp 1440w, img/cover-dark-2160.webp 2160w, img/cover-dark-2880.webp 2880w" sizes="212vh" width="2880" height="1620" alt="The Cazyweb face in polished chrome: a sphere, a half dome that winks and a smile with one thin blue line of light" fetchpriority="high"></picture>
 <picture><source media="(max-width: 767px)" srcset="img/cover-light-tall-780.webp 780w, img/cover-light-tall-1170.webp 1170w" sizes="118vw" width="1170" height="1780"><img class="bb-home-cover__img bb-home-cover__img--light" src="img/cover-light-1440.webp" srcset="img/cover-light-1440.webp 1440w, img/cover-light-2160.webp 2160w, img/cover-light-2880.webp 2880w" sizes="212vh" width="2880" height="1620" alt="The same chrome face in a white room" loading="lazy"></picture>
+<div class="bb-home-cover__face"><svg class="bb-home-cover__unlit" viewBox="0 0 1440 810" aria-hidden="true"><mask id="bb-home-run" maskUnits="userSpaceOnUse" x="566" y="266" width="334" height="204"><rect x="566" y="266" width="334" height="204" fill="#fff"/><path class="bb-home-cover__run" pathLength="1" d="M690 458C770 452 872 396 884 290" data-light="M572 384C618 436 680 452 735 446C812 436 868 376 882 292"/></mask><g mask="url(#bb-home-run)"><image x="566" y="266" width="334" height="204" data-dark="img/unlit-line-dark.webp" data-light="img/unlit-line-light.webp"/></g><image class="bb-home-cover__rest" x="540" y="240" width="370" height="510" data-dark="img/unlit-rest-dark.webp" data-light="img/unlit-rest-light.webp"/></svg></div>
+<script>
+// Once per page: when the picture and its unlit patch are both here, the light starts switched off and draws. A patch that comes late is left out.
+(function (pic) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var light = document.documentElement.classList.contains('bb-light'), face = pic.querySelector('.bb-home-cover__face'), wait = 0, seen = 0;
+  if (light) { var p = face.querySelector('.bb-home-cover__run'); p.setAttribute('d', p.dataset.light); }
+  function here() { if (--wait) return; if (performance.now() - seen < 600) face.classList.add('bb-on-run'); }
+  function one(el, done) { wait++; if (el.complete && el.naturalWidth) done(); else el.addEventListener('load', done, { once: true }); }
+  one(pic.querySelector('.bb-home-cover__img--' + (light ? 'light' : 'dark')), function () { seen = performance.now(); setTimeout(here); });
+  face.querySelectorAll('image').forEach(function (i) { var im = new Image(); im.src = i.dataset[light ? 'light' : 'dark']; i.setAttribute('href', im.src); one(im, function () { setTimeout(here); }); });
+  face.addEventListener('animationend', function (e) { if (e.animationName === 'bb-covered') face.classList.remove('bb-on-run'); });
+})(document.currentScript.parentNode);
+</script>
 </div>
 <div class="bb-wrap bb-wide bb-home-cover__text">
-<h1 class="bb-home-cover__idea">The smile <span class="bb-home-cover__turn">is the uplift.</span></h1>
-<p class="bb-home-cover__row"><span class="bb-home-cover__what">Brand bible 2027</span><span class="bb-home-cover__line">How Cazyweb looks, moves and sounds.</span></p>
+<h1 class="bb-home-cover__idea"><span class="bb-home-cover__bit">The smile</span> <span class="bb-home-cover__turn bb-home-cover__bit">is the uplift.</span></h1>
+<p class="bb-home-cover__row"><span class="bb-home-cover__what">Brand bible 2027</span><span class="bb-home-cover__line">How Cazyweb looks, moves and sounds.</span><a class="bb-btn bb-home-open" href="website/homepage/?bar=off" target="_blank" rel="noopener">Open the live homepage<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-open"/></svg></a></p>
 </div>
 </header>
 
@@ -206,7 +297,7 @@
 <div class="bb-home-chart-scroll"><div class="bb-home-chart">
 <div class="bb-home-chart__in">
 <div class="bb-home-chart__head"><h2 class="bb-h2" id="chapters">Six chapters</h2><p class="bb-lead">Every picture below is cut from the chapter itself.</p></div>
-<div class="bb-home-chart__line bb-draw" aria-hidden="true"><svg class="bb-home-chart__svg" viewBox="0 0 1000 600"><path class="bb-home-chart__path" d="M18.4 254.0C74.8 267.7 131.3 281.4 187.7 290.0C244.2 298.6 300.6 302.2 357.1 300.0C413.5 297.8 469.9 289.7 526.4 272.0C582.8 254.3 639.3 226.9 695.7 182.0C752.2 137.1 808.6 74.5 865.0 12.0"/><circle class="bb-home-dot" data-for="brand" cx="18.4" cy="254.0" r="4.5"/><circle class="bb-home-dot" data-for="website" cx="187.7" cy="290.0" r="4.5"/><circle class="bb-home-dot" data-for="app" cx="357.1" cy="300.0" r="4.5"/><circle class="bb-home-dot" data-for="promotion" cx="526.4" cy="272.0" r="4.5"/><circle class="bb-home-dot" data-for="motion" cx="695.7" cy="182.0" r="4.5"/><circle class="bb-home-dot" data-for="developers" cx="865.0" cy="12.0" r="4.5"/></svg></div>
+<div class="bb-home-chart__line" aria-hidden="true"><svg class="bb-home-chart__svg" viewBox="0 0 1000 600"><path class="bb-home-chart__path" d="M18.4 254.0C74.8 267.7 131.3 281.4 187.7 290.0C244.2 298.6 300.6 302.2 357.1 300.0C413.5 297.8 469.9 289.7 526.4 272.0C582.8 254.3 639.3 226.9 695.7 182.0C752.2 137.1 808.6 74.5 865.0 12.0"/><circle class="bb-home-dot" data-for="brand" cx="18.4" cy="254.0" r="4.5"/><circle class="bb-home-dot" data-for="website" cx="187.7" cy="290.0" r="4.5"/><circle class="bb-home-dot" data-for="app" cx="357.1" cy="300.0" r="4.5"/><circle class="bb-home-dot" data-for="promotion" cx="526.4" cy="272.0" r="4.5"/><circle class="bb-home-dot" data-for="motion" cx="695.7" cy="182.0" r="4.5"/><circle class="bb-home-dot" data-for="developers" cx="865.0" cy="12.0" r="4.5"/></svg></div>
 </div>
 <ul class="bb-list bb-home-doors__list">
 <li class="bb-home-door"><a class="bb-home-door__a" href="brand/" data-door="brand"><span class="bb-home-door__pic" style="height:31.2cqw"><img class="bb-home-door__img" src="img/door-brand.webp" width="480" height="977" alt="The color page of the brand book" loading="lazy" decoding="async"></span><span class="bb-home-door__name">Brand</span><span class="bb-home-door__say">The logo, the colors, the type and the voice</span></a></li>
@@ -224,34 +315,36 @@
 <div class="bb-rule"><div class="bb-rule__text"><h3 class="bb-h3">Color</h3><p class="bb-p">Mostly graphite or white. Blue is one thin line. Green only marks a test that won.</p><p class="bb-p">Each color copies its token name. The small code under it copies the plain value, for a tool that has no tokens.</p></div>
 <div class="bb-rule__proof bb-sws"><ul class="bb-list bb-sws__slab" aria-label="Dark">
 <li class="bb-sw bb-sw--graphite" data-token="--cw-graphite" data-theme-cell="dark" style="background:#0D0F12;color:#FFFFFF"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-graphite)"><span class="bb-sw__name">Graphite</span><span class="bb-sw__token">--cw-graphite</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#0D0F12">#0D0F12</button></li>
-<li class="bb-sw bb-sw--panel" data-token="--cw-panel" data-theme-cell="dark" style="background:#15181D;color:#FFFFFF"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-panel)"><span class="bb-sw__name">Panel</span><span class="bb-sw__token">--cw-panel</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#15181D">#15181D</button></li>
-<li class="bb-sw bb-sw--line" data-token="--cw-line" data-theme-cell="dark" style="background:#252A31;color:#FFFFFF"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-line)"><span class="bb-sw__name">Line</span><span class="bb-sw__token">--cw-line</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#252A31">#252A31</button></li>
-<li class="bb-sw bb-sw--silver" data-token="--cw-silver" data-theme-cell="dark" style="background:#C9CED6;color:#0D0F12"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-silver)"><span class="bb-sw__name">Silver</span><span class="bb-sw__token">--cw-silver</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#C9CED6">#C9CED6</button></li>
+<li class="bb-sw bb-sw--stage" data-token="--cw-plate" data-theme-cell="dark" style="background:#FFFFFF;color:#0D0F12"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-plate)"><span class="bb-sw__name">Plate</span><span class="bb-sw__token">--cw-plate</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#FFFFFF">#FFFFFF</button></li>
+<li class="bb-sw bb-sw--panel-2" data-token="--cw-panel-2" data-theme-cell="dark" style="background:#22272E;color:#FFFFFF"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-panel-2)"><span class="bb-sw__name">Raised</span><span class="bb-sw__token">--cw-panel-2</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#22272E">#22272E</button></li>
+<li class="bb-sw bb-sw--line" data-token="--cw-line" data-theme-cell="dark" style="background:#2B3139;color:#FFFFFF"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-line)"><span class="bb-sw__name">Line</span><span class="bb-sw__token">--cw-line</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#2B3139">#2B3139</button></li>
+<li class="bb-sw bb-sw--silver" data-token="--cw-silver" data-theme-cell="dark" style="background:#D3D8DF;color:#0D0F12"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-silver)"><span class="bb-sw__name">Silver</span><span class="bb-sw__token">--cw-silver</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#D3D8DF">#D3D8DF</button></li>
 <li class="bb-sw bb-sw--white" data-token="--cw-white" data-theme-cell="dark" style="background:#FFFFFF;color:#0D0F12"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-white)"><span class="bb-sw__name">White</span><span class="bb-sw__token">--cw-white</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#FFFFFF">#FFFFFF</button></li>
 <li class="bb-sw bb-sw--blue" data-token="--cw-blue" data-theme-cell="dark" style="background:#2E6BFF;color:#FFFFFF"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-blue)"><span class="bb-sw__name">Signal blue</span><span class="bb-sw__token">--cw-blue</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#2E6BFF">#2E6BFF</button></li>
 <li class="bb-sw bb-sw--win" data-token="--cw-win" data-theme-cell="dark" style="background:#3DDC97;color:#0D0F12"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-win)"><span class="bb-sw__name">Win green</span><span class="bb-sw__token">--cw-win</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#3DDC97">#3DDC97</button></li>
 </ul><ul class="bb-list bb-sws__slab" aria-label="Light">
-<li class="bb-sw bb-sw--graphite" data-token="--cw-graphite" data-theme-cell="light" style="background:#F4F5F7;color:#0D0F12"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-graphite)"><span class="bb-sw__name">Ground</span><span class="bb-sw__token">--cw-graphite</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#F4F5F7">#F4F5F7</button></li>
-<li class="bb-sw bb-sw--panel" data-token="--cw-panel" data-theme-cell="light" style="background:#FFFFFF;color:#0D0F12"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-panel)"><span class="bb-sw__name">Panel</span><span class="bb-sw__token">--cw-panel</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#FFFFFF">#FFFFFF</button></li>
-<li class="bb-sw bb-sw--line" data-token="--cw-line" data-theme-cell="light" style="background:#DFE3E8;color:#0D0F12"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-line)"><span class="bb-sw__name">Line</span><span class="bb-sw__token">--cw-line</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#DFE3E8">#DFE3E8</button></li>
-<li class="bb-sw bb-sw--silver" data-token="--cw-silver" data-theme-cell="light" style="background:#4A515C;color:#FFFFFF"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-silver)"><span class="bb-sw__name">Silver</span><span class="bb-sw__token">--cw-silver</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#4A515C">#4A515C</button></li>
+<li class="bb-sw bb-sw--graphite" data-token="--cw-graphite" data-theme-cell="light" style="background:#FFFFFF;color:#0D0F12"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-graphite)"><span class="bb-sw__name">Ground</span><span class="bb-sw__token">--cw-graphite</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#FFFFFF">#FFFFFF</button></li>
+<li class="bb-sw bb-sw--stage" data-token="--cw-plate" data-theme-cell="light" style="background:#0D0F12;color:#FFFFFF"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-plate)"><span class="bb-sw__name">Plate</span><span class="bb-sw__token">--cw-plate</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#0D0F12">#0D0F12</button></li>
+<li class="bb-sw bb-sw--panel-2" data-token="--cw-panel-2" data-theme-cell="light" style="background:#ECEEF1;color:#0D0F12"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-panel-2)"><span class="bb-sw__name">Raised</span><span class="bb-sw__token">--cw-panel-2</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#ECEEF1">#ECEEF1</button></li>
+<li class="bb-sw bb-sw--line" data-token="--cw-line" data-theme-cell="light" style="background:#D3D8DF;color:#0D0F12"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-line)"><span class="bb-sw__name">Line</span><span class="bb-sw__token">--cw-line</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#D3D8DF">#D3D8DF</button></li>
+<li class="bb-sw bb-sw--silver" data-token="--cw-silver" data-theme-cell="light" style="background:#363C45;color:#FFFFFF"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-silver)"><span class="bb-sw__name">Silver</span><span class="bb-sw__token">--cw-silver</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#363C45">#363C45</button></li>
 <li class="bb-sw bb-sw--white" data-token="--cw-white" data-theme-cell="light" style="background:#0D0F12;color:#FFFFFF"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-white)"><span class="bb-sw__name">Ink</span><span class="bb-sw__token">--cw-white</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#0D0F12">#0D0F12</button></li>
 <li class="bb-sw bb-sw--blue" data-token="--cw-blue" data-theme-cell="light" style="background:#1F57E6;color:#FFFFFF"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-blue)"><span class="bb-sw__name">Blue</span><span class="bb-sw__token">--cw-blue</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#1F57E6">#1F57E6</button></li>
-<li class="bb-sw bb-sw--win" data-token="--cw-win" data-theme-cell="light" style="background:#0B8A55;color:#000000"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-win)"><span class="bb-sw__name">Win green</span><span class="bb-sw__token">--cw-win</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#0B8A55">#0B8A55</button></li>
+<li class="bb-sw bb-sw--win" data-token="--cw-win" data-theme-cell="light" style="background:#3DDC97;color:#0D0F12"><button class="bb-copy bb-sw__main" type="button" data-bb-copy="var(--cw-win)"><span class="bb-sw__name">Win green</span><span class="bb-sw__token">--cw-win</span></button><button class="bb-copy bb-sw__hex" type="button" data-bb-copy="#3DDC97">#3DDC97</button></li>
 </ul></div></div>
 <div class="bb-rule"><div class="bb-rule__text"><h3 class="bb-h3">Type</h3><p class="bb-p">One family in two weights. Mono is for values only.</p></div>
 <div class="bb-rule__proof"><p class="bb-home-face">PP Neue Montreal</p><div class="bb-home-spec"><button class="bb-copy" type="button" data-bb-copy="var(--cw-display)">var(--cw-display)<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><button class="bb-copy" type="button" data-bb-copy="var(--cw-h2)">var(--cw-h2)<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><button class="bb-copy" type="button" data-bb-copy="var(--cw-body)">var(--cw-body)<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></div></div></div>
-<div class="bb-rule"><div class="bb-rule__text"><h3 class="bb-h3">The line</h3><p class="bb-p">It rises like the smile and ends in a point. It draws once, then it stays.</p></div>
-<div class="bb-rule__proof"><div class="bb-draw"><svg class="bb-home-smile" viewBox="0 0 800 190" role="img" aria-label="The blue line, falling a little and then rising to a point"><path class="bb-home-chart__path" d="M6 96C130 176 250 190 380 176C560 156 690 96 790 14"/><circle class="bb-home-dot" cx="790" cy="14" r="5"/></svg></div><div class="bb-home-spec" style="margin-top:20px"><button class="bb-copy" type="button" data-bb-copy="2px solid var(--cw-blue)">2px solid var(--cw-blue)<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><button class="bb-copy" type="button" data-bb-copy="var(--cw-dur-draw) var(--cw-ease-draw)">var(--cw-dur-draw) var(--cw-ease-draw)<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></div></div></div>
-<div class="bb-rule"><div class="bb-rule__text"><h3 class="bb-h3">Motion</h3><p class="bb-p">Six durations, drawn to scale. Film has one more.</p></div>
-<div class="bb-rule__proof"><ul class="bb-list">
+<div class="bb-rule"><div class="bb-rule__text"><h3 class="bb-h3">The line</h3><p class="bb-p">It rises like the smile and ends in a point. On the homepage it follows the scroll, down and back up. In a film it draws itself.</p></div>
+<div class="bb-rule__proof"><div class="bb-home-ink"><svg class="bb-home-smile" viewBox="0 0 800 190" role="img" aria-label="The blue line, falling a little and then rising to a point"><path class="bb-home-chart__path" d="M6 96C130 176 250 190 380 176C560 156 690 96 790 14"/><circle class="bb-home-dot" cx="790" cy="14" r="5"/></svg></div><div class="bb-home-spec" style="margin-top:20px"><button class="bb-copy" type="button" data-bb-copy="2px solid var(--cw-blue)">2px solid var(--cw-blue)<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><button class="bb-copy" type="button" data-bb-copy="var(--cw-dur-draw) var(--cw-ease-draw)">var(--cw-dur-draw) var(--cw-ease-draw)<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></div></div></div>
+<div class="bb-rule"><div class="bb-rule__text"><h3 class="bb-h3">Motion</h3><p class="bb-p">Six durations, drawn to scale. Film has one more. The lines on the homepage have none: the scroll draws them.</p><p class="bb-p bb-home-feel" hidden>Press a row to feel it.</p><p class="bb-p"><a class="bb-link bb-home-more" href="motion-live/">Scroll through every website move</a></p></div>
+<div class="bb-rule__proof"><ul class="bb-list bb-times">
 
 <li class="bb-time" data-token="--cw-dur-fast"><button class="bb-copy" type="button" data-bb-copy="var(--cw-dur-fast)">120 ms<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-time__use">A press, a hover, a tint</span><i class="bb-time__bar" style="width:8.57%"></i></li>
 <li class="bb-time" data-token="--cw-dur-base"><button class="bb-copy" type="button" data-bb-copy="var(--cw-dur-base)">200 ms<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-time__use">A tab, a menu closing, a header</span><i class="bb-time__bar" style="width:14.29%"></i></li>
 <li class="bb-time" data-token="--cw-dur-panel"><button class="bb-copy" type="button" data-bb-copy="var(--cw-dur-panel)">320 ms<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-time__use">A sheet or menu opening, the wink</span><i class="bb-time__bar" style="width:22.86%"></i></li>
 <li class="bb-time" data-token="--cw-dur-slow"><button class="bb-copy" type="button" data-bb-copy="var(--cw-dur-slow)">480 ms<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-time__use">A picture or a chart changing</span><i class="bb-time__bar" style="width:34.29%"></i></li>
 <li class="bb-time" data-token="--cw-dur-enter"><button class="bb-copy" type="button" data-bb-copy="var(--cw-dur-enter)">720 ms<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-time__use">A heading settling in, once</span><i class="bb-time__bar" style="width:51.43%"></i></li>
-<li class="bb-time" data-token="--cw-dur-draw"><button class="bb-copy" type="button" data-bb-copy="var(--cw-dur-draw)">1400 ms<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-time__use">The blue line, once per section</span><i class="bb-time__bar" style="width:100.00%"></i></li>
+<li class="bb-time" data-token="--cw-dur-draw"><button class="bb-copy" type="button" data-bb-copy="var(--cw-dur-draw)">1400 ms<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-time__use">The rim light in the hero, once</span><i class="bb-time__bar" style="width:100.00%"></i></li>
 
 </ul></div></div>
 </div></section>
@@ -272,8 +365,17 @@
 
 <footer><div class="bb-wrap"><div class="bb-home-foot">
 <svg class="bb-home-foot__logo" viewBox="0 0 1020 204" role="img" aria-label="Cazyweb"><use href="#bb-logo"/></svg>
-<p class="bb-p bb-p--small"><span class="bb-home-foot__b">Version 1.0</span><time datetime="2026-12-25">December 25, 2026</time></p>
-<p class="bb-p bb-p--small"><span class="bb-home-foot__b">What changed last</span>First edition, with all six chapters.</p>
+<p class="bb-p bb-p--small"><span class="bb-home-foot__b">Second edition</span><time datetime="2026-12-25">December 25, 2026</time></p>
+<details class="bb-home-news"><summary class="bb-home-news__b">What changed<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-down"/></svg></summary>
+<ul class="bb-list bb-home-news__l">
+<li>The homepage has a new hero and new copy: Grow your store. Pay when a test wins.</li>
+<li>As the hero opens, a blue rim light comes on along the smile.</li>
+<li>The homepage moves with the scroll. Its lines draw on the way down and go back on the way up.</li>
+<li>The look is black and white, and we call it White stage. A dark screen has one white plate at most. In light mode the plate is black.</li>
+<li>In light mode, win green is now the same bright green as in dark, under a dark word. Green text is darker.</li>
+<li>Dark and light modes are in the app only.</li>
+<li>There is a new chrome app icon, with a favicon to match.</li>
+</ul></details>
 </div></div></footer>
 
 </main>

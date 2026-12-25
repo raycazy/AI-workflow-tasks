@@ -2,13 +2,17 @@
 <html lang="en" data-bb-rail="slim" data-bb-chapter="app" data-bb-root="../../">
 <head>
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../img/favicon/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../img/favicon/favicon-16.png">
+<link rel="apple-touch-icon" href="../../img/favicon/apple-touch-icon-180.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tests | Cazyweb</title>
-<link rel="stylesheet" href="../../assets/tokens.css?v=493c226f">
+<link rel="stylesheet" href="../../assets/tokens.css?v=e219b57a">
 <style>
-:root { --cw-bad-tint: #2C171A; --cw-warn-tint: #2A2113; --cw-on-win: #0D0F12; }
-.cw-light { --cw-bad-tint: #FDECEC; --cw-warn-tint: #FBF1DD; --cw-on-win: #FFFFFF; }
+:root { --cw-bad-tint: #2C171A; --cw-warn-tint: #2A2113; }
+.cw-light { --cw-bad-tint: #FDECEC; --cw-warn-tint: #FBF1DD; }
 *, *::before, *::after { box-sizing: border-box; }
 html { color-scheme: dark; background: var(--cw-graphite); -webkit-text-size-adjust: 100%; }
 html.cw-light { color-scheme: light; }
@@ -51,8 +55,8 @@ button { background: none; border: 0; padding: 0; cursor: pointer; text-align: i
 .top .btn-top { margin-left: 12px; padding-left: 12px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: var(--cw-r-control); font-size: 16px; font-weight: 500; white-space: nowrap; transition: background-color var(--cw-dur-fast) var(--cw-ease-out), box-shadow var(--cw-dur-fast) var(--cw-ease-out), transform var(--cw-dur-fast) var(--cw-ease-out); }
 .btn:active { transform: scale(.98); }
-.btn-main { background: var(--cw-blue); color: var(--cw-on-blue); }
-.btn-main:hover { background: var(--cw-blue-hover); }
+.btn-main { background: var(--cw-plate); color: var(--cw-plate-ink); }
+.btn-main:hover { background: var(--cw-silver); }
 .btn-line { box-shadow: inset 0 0 0 1px var(--cw-line-2); }
 .btn-line:hover { background: var(--cw-panel-2); box-shadow: inset 0 0 0 1px var(--cw-mist); }
 .btn-quiet { color: var(--cw-silver); font-weight: 400; }
@@ -102,7 +106,8 @@ input::placeholder, textarea::placeholder { color: var(--cw-mist); opacity: 1; }
 .menu.form .only-m { display: none; }
 .menu.form footer { display: flex; justify-content: space-between; margin-top: 16px; }
 select, .field { width: 100%; height: 40px; padding: 0 12px; border: 0; border-radius: var(--cw-r-control); background: var(--cw-panel); box-shadow: inset 0 0 0 1px var(--cw-line-2); font-size: 16px; }
-select { appearance: none; padding-right: 32px; background: var(--cw-panel) var(--chev) no-repeat right 10px center / 16px; --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E96A3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+select { appearance: none; padding-right: 32px; background: var(--cw-panel) var(--chev) no-repeat right 10px center / 16px; --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A0A8B4' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+.cw-light select { --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23535B66' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
 select:focus-visible, .field:focus-visible { box-shadow: 0 0 0 2px var(--cw-blue); }
 .panel { background: var(--cw-panel); border: 1px solid var(--cw-line); border-radius: var(--cw-r-container); }
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--cw-line); overflow: hidden; }
@@ -200,7 +205,7 @@ select:focus-visible, .field:focus-visible { box-shadow: 0 0 0 2px var(--cw-blue
 .k-early, .k-none, .k-unrecorded, .k-hand { --ink: var(--cw-mist); }
 .k-lead { --ink: var(--cw-win-ink); --tint: var(--cw-win-tint); }
 .k-behind, .k-loser { --ink: var(--cw-bad); --tint: var(--cw-bad-tint); }
-.k-winner { --ink: var(--cw-win-ink); --tint: var(--cw-win-ink); }
+.k-winner { --ink: var(--cw-win-ink); --tint: var(--cw-win); }
 .k-winner .chip { color: var(--cw-on-win); }
 .k-lead .chip, .k-behind .chip, .k-loser .chip, .k-winner .chip { box-shadow: none; }
 .k-early .chip, .k-none .chip, .k-unrecorded .chip, .k-hand .chip { color: var(--cw-silver); }
@@ -574,9 +579,86 @@ textarea.field { height: 76px; padding: 10px 12px; line-height: 24px; resize: ve
   #more-sheet .nav { padding: 0 8px 20px; } #more-sheet .nav a { height: 48px; }
   #more-sheet h2 { padding: 20px 20px 8px; font-size: 18px; }
 }
+:root:not(:has(dialog[open])) :is(.has-plate > .cols, .has-plate > .cols + .rows > .row:nth-child(-n+2), #main:has(.has-plate):not(:has(:is(#chips, #notice) > *)) .tab[data-tab="call"][aria-selected="true"]),
+:root:not(:has(.sheet[open])) .detail .card > .body {
+  --cw-white: #0D0F12; --cw-silver: #363C45; --cw-mist: #535B66; --cw-graphite: #FFFFFF; --cw-workspace: #FFFFFF; --cw-panel: #FFFFFF; --cw-panel-2: #ECEEF1;
+  --cw-line: #D3D8DF; --cw-line-2: #7A828E; --cw-control-line: #5C6470; --cw-blue: #1F57E6; --cw-blue-ink: #1846BF; --cw-blue-tint: #ECEEF1;
+  --cw-win-ink: #08704A; --cw-win-tint: #E3F4EC; --cw-warn: #9A6400; --cw-warn-tint: #FBF1DD; --cw-bad: #B3232A; --cw-bad-tint: #FDECEC;
+  --cw-focus: 0 0 0 2px #FFFFFF, 0 0 0 4px #1F57E6; --cw-overlay: 0 0 0 1px #D3D8DF, 0 16px 40px -12px rgb(13 15 18 / .18);
+  background: var(--cw-plate); color: var(--cw-white);
+}
+:root.cw-light:not(:has(dialog[open])) :is(.has-plate > .cols, .has-plate > .cols + .rows > .row:nth-child(-n+2), #main:has(.has-plate):not(:has(:is(#chips, #notice) > *)) .tab[data-tab="call"][aria-selected="true"]),
+:root.cw-light:not(:has(.sheet[open])) .detail .card > .body {
+  --cw-white: #FFFFFF; --cw-silver: #D3D8DF; --cw-mist: #A0A8B4; --cw-graphite: #0D0F12; --cw-workspace: #0D0F12; --cw-panel: #0D0F12; --cw-panel-2: #22272E;
+  --cw-line: #2B3139; --cw-line-2: #59616D; --cw-control-line: #747E8C; --cw-blue: #2E6BFF; --cw-blue-ink: #8FB0FF; --cw-blue-tint: #22272E;
+  --cw-win-ink: #3DDC97; --cw-win-tint: #10261D; --cw-warn: #F0B24A; --cw-warn-tint: #2A2113; --cw-bad: #FF7B7B; --cw-bad-tint: #2C171A;
+  --cw-focus: 0 0 0 2px #0D0F12, 0 0 0 4px #2E6BFF; --cw-overlay: 0 0 0 1px #2B3139, 0 16px 40px -12px rgb(0 0 0 / .6);
+}
+:root:has(dialog[open]) :is(.has-plate > .cols, .has-plate > .cols + .rows > .row:nth-child(-n+2), #main:has(.has-plate):not(:has(:is(#chips, #notice) > *)) .tab[data-tab="call"][aria-selected="true"]), :root:has(.sheet[open]) .detail .card > .body { --cw-panel: var(--cw-panel-2); background: var(--cw-panel-2); }
+:root .card > .body { --ink: var(--cw-silver); }
+:root :is(.k-early, .k-none, .k-unrecorded, .k-hand) > .body { --ink: var(--cw-mist); }
+:root :is(.k-lead, .k-winner) > .body { --ink: var(--cw-win-ink); }
+:root :is(.k-behind, .k-loser) > .body { --ink: var(--cw-bad); }
+:root :is(.list, .stats, .card:has(> .body)) { border: 0; background: none; }
+:root .stats { gap: 0; margin-bottom: 12px; }
+:root .stat { background: none; padding: 8px 24px 8px 0; }
+:root .stat dd { font-size: 40px; line-height: 48px; }
+:root .tools { align-items: flex-end; margin-bottom: 0; }
+:root .tools > :not(.tabs) { margin-bottom: 12px; }
+:root :is(#chips, #notice):has(> *) { padding-top: 12px; }
+:root .tab { height: 48px; padding: 0 16px; }
+:root #main:has(.has-plate):not(:has(:is(#chips, #notice) > *)) .tab[data-tab="call"][aria-selected="true"] { border-radius: var(--cw-r-container) var(--cw-r-container) 0 0; padding: 0 24px; }
+:root .list { padding: 0; }
+:root .has-plate > .cols { border-radius: 0 var(--cw-r-container) 0 0; }
+:root #main:has(:is(#chips, #notice) > *) .has-plate > .cols { border-radius: var(--cw-r-container) var(--cw-r-container) 0 0; }
+:root :is(.has-plate > .cols + .rows > .row:nth-child(2), .has-plate > .cols + .rows > .row:only-child) { border-radius: 0 0 var(--cw-r-container) var(--cw-r-container); }
+:root .has-plate > .cols + .rows > .row:nth-child(2) + .row { margin-top: 12px; }
+:root:not(:has(dialog[open])) .has-plate > .cols + .rows > .row:nth-child(-n+2) .c-next .btn { background: var(--cw-plate-ink); color: var(--cw-plate); box-shadow: none; }
+:root:not(:has(dialog[open])) .has-plate > .cols + .rows > .row:nth-child(-n+2) .c-next .btn:hover { background: var(--cw-silver); }
+:root:not(:has(dialog[open])) .has-plate > .cols + .rows > .row:nth-child(-n+2) .c-next .btn:focus-visible { box-shadow: var(--cw-focus); }
+:root .list .fig { font-size: 20px; }
+:root .row:hover small.old { color: var(--cw-white); }
+:root .grp { width: 100%; margin: 20px 0 0; padding-inline: 24px; background: none; }
+:root .list .foot { margin-top: 12px; }
+@media (min-width: 1241px) {
+  :root .has-plate > .cols + .rows > .row, :root .has-plate > .cols + .rows > .row .c-lane { height: 64px; }
+  :root .has-plate > .cols + .rows > .row:nth-child(-n+2), :root .has-plate > .cols + .rows > .row:nth-child(-n+2) .c-lane { height: 72px; }
+}
+:root:not(.cw-light) dialog::backdrop { background: rgb(0 0 0 / .74); }
+:root .detail { box-shadow: 0 0 0 1px var(--cw-line-2); }
+:root :is(.menu, .sheet, .vw-sheet) { box-shadow: 0 0 0 1px var(--cw-line-2), 0 16px 40px -12px rgb(0 0 0 / .6); }
+:root.cw-light :is(.menu, .sheet, .vw-sheet) { box-shadow: 0 0 0 1px var(--cw-line-2), 0 16px 40px -12px rgb(13 15 18 / .18); }
+:root .detail .card > .body { border-radius: var(--cw-r-container); padding: 24px 28px; }
+:root .detail .read { color: var(--cw-silver); }
+:root .detail .card > table { margin-top: 8px; }
+:root .detail .card > table thead tr { border: 0; }
+:root .detail .gain { opacity: .1; }
+@media (max-width: 1240px) and (min-width: 768px) {
+  :root .tab { padding: 0 10px; } :root #main:has(.has-plate):not(:has(:is(#chips, #notice) > *)) .tab[data-tab="call"][aria-selected="true"] { padding: 0 20px; }
+  :root .has-plate > .cols + .rows > .row:nth-child(-n+2) { min-height: 72px; }
+}
+@media (max-width: 1023px) and (min-width: 768px) {
+  :root .tabs { order: 9; } :root #main:has(.has-plate):not(:has(:is(#chips, #notice) > *)) .tab[data-tab="call"][aria-selected="true"] { padding: 0 16px; } :root .grp { padding-inline: 16px; }
+}
+@media (max-width: 767px) {
+  :root .tools { align-items: center; padding-top: 4px; }
+  :root .tools > :not(.tabs) { margin-bottom: 8px; }
+  :root .tabs { order: 9; padding: 0 8px; }
+  :root .tab { padding: 0 9px; } :root #main:has(.has-plate):not(:has(:is(#chips, #notice) > *)) .tab[data-tab="call"][aria-selected="true"] { padding: 0 12px; }
+  :root .detail .card > .body { padding: 20px 16px; }
+  :root .list { margin: 0 -8px; }
+  :root .has-plate > .cols + .rows > .row:first-child { border-radius: 0 var(--cw-r-container) 0 0; }
+  :root .has-plate > .cols + .rows > .row:only-child { border-radius: 0 var(--cw-r-container) var(--cw-r-container) var(--cw-r-container); }
+  :root #main:has(:is(#chips, #notice) > *) .has-plate > .cols + .rows > .row:first-child { border-radius: var(--cw-r-container) var(--cw-r-container) 0 0; }
+  :root #main:has(:is(#chips, #notice) > *) .has-plate > .cols + .rows > .row:only-child { border-radius: var(--cw-r-container); }
+  :root .row, :root .axis { padding-inline: 12px; } :root :is(.more-line, .card-line) { padding-inline: 12px; } :root .list .foot { margin-inline: 12px; }
+  :root .grp { margin-top: 12px; padding-inline: 8px; }
+  :root .bar { background: var(--cw-panel-2); box-shadow: 0 0 0 1px var(--cw-line-2); }
+  :root .bar [aria-current] { background: #3A414B; } :root.cw-light .bar [aria-current] { background: var(--cw-line); }
+}
 </style>
-<link rel="stylesheet" href="../../bible.css?v=03ca6524">
-<script defer src="../../bible.js?v=aa6db6cd"></script>
+<link rel="stylesheet" href="../../bible.css?v=91c84ab2">
+<script defer src="../../bible.js?v=d3c9f719"></script>
 </head>
 <body class="bb-host">
 <svg class="bb-sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -593,12 +675,12 @@ textarea.field { height: 76px; padding: 10px 12px; line-height: 24px; resize: ve
 </svg>
 <div class="bb-rail" id="bb-rail">
   <script>
-  /* Runs before the first paint: the saved theme on full pages, and no rail inside a frame or at ?bar=off. */
+  /* Runs before the first paint: the saved theme on the App chapter, the only one with two modes, and no rail inside a frame or at ?bar=off. */
   (function (h, w) {
     var q = new URLSearchParams(w.location.search), t = q.get('bb-theme'), framed = true;
     try { framed = w.self !== w.top; } catch (e) {}
     if (framed || q.get('bar') === 'off') h.classList.add('bb-bare');
-    if (h.getAttribute('data-bb-rail') === 'slim' || h.getAttribute('data-bb-theme') === 'host') return;
+    if (h.getAttribute('data-bb-chapter') !== 'app' || h.getAttribute('data-bb-rail') === 'slim') return;
     try { t = t || w.localStorage.getItem('bb-theme'); } catch (e) {}
     if (t === 'light') h.classList.add('cw-light', 'bb-light');
   })(document.documentElement, window);
@@ -625,7 +707,7 @@ textarea.field { height: 76px; padding: 10px 12px; line-height: 24px; resize: ve
   <div class="bb-bar">
     <a class="bb-bar__logo" data-bb-href="" aria-label="Cazyweb brand bible, home"><svg class="bb-bar__word" viewBox="0 0 1020 204" aria-hidden="true"><use href="#bb-logo"/></svg><svg class="bb-bar__mark" viewBox="0 0 206 191" aria-hidden="true"><use href="#bb-mark"/></svg></a>
     <a class="bb-bar__back" data-bb-href=""><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-left"/></svg><span>Back<span class="bb-bar__backword"> to the bible</span></span></a>
-    <span class="bb-bar__mid"><button class="bb-bar__name" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="bb-sheet"><span class="bb-bar__label">Chapters</span><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-down"/></svg></button><span class="bb-bar__note" hidden>Shown in dark</span></span>
+    <span class="bb-bar__mid"><button class="bb-bar__name" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="bb-sheet"><span class="bb-bar__label">Chapters</span><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-down"/></svg></button></span>
     <a class="bb-bar__open" target="_blank" rel="noopener"><span class="bb-bar__openword">Open full page</span><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-open"/></svg></a>
     <span class="bb-bar__track" aria-hidden="true"><i class="bb-bar__line"></i></span>
   </div>
@@ -698,7 +780,7 @@ textarea.field { height: 76px; padding: 10px 12px; line-height: 24px; resize: ve
     <button class="ws" id="ws" type="button"></button>
   </aside>
   <div class="rule"></div>
-  <main class="work"><div class="in">
+  <main id="bb-main" class="work"><div class="in">
     <div class="m-top">
       <svg class="logo" role="img" aria-label="Cazyweb"><use href="#logo"/></svg>
       <button class="ib" type="button" aria-label="Search"><svg class="i" aria-hidden="true"><use href="#search"/></svg></button>
@@ -742,9 +824,9 @@ const HUB = (() => {
   const [CE, HE, WU] = CORE;
 
   /* Live, Cookware */
-  add(CE, { id: 'volume-discount', name: 'Volume discount on product page', page: 'Product page', stage: 'live', start: at([12, 11]), what: ['Volume discount'], v: [[14780, 371, 74.2], [14782, 421, 76.1]], spot: 'buy',
+  add(CE, { id: 'delivery-date', name: 'Delivery date on product page', page: 'Product page', stage: 'live', start: at([12, 11]), what: ['Delivery date'], v: [[14780, 371, 74.2], [14782, 424, 76.1]], spot: 'under',
     path: [[2.49, 2.52, 2.50, 2.47, 2.49, 2.51, 2.50, 2.48, 2.49, 2.51, 2.50, 2.52, 2.50, 2.51], [2.47, 2.43, 2.41, 2.40, 2.41, 2.43, 2.46, 2.50, 2.55, 2.605, 2.665, 2.725, 2.785, 2.85]],
-    hyp: 'If the product page shows a lower price for two and three pans, more visitors buy, because the saving is clear before the cart.',
+    hyp: 'If the product page shows the delivery date, more visitors buy, because the wait is clear before the cart.',
     notes: [['JR', 'Dec 18', 'Design matches the approved file on phone and desktop.'], ['MK', 'Dec 24', 'Crossed the Control on day 8 and has stayed ahead since.']] });
   add(CE, { name: 'Lids offered above checkout', page: 'Cart', stage: 'live', start: at([12, 16]), asked: at([12, 23]), who: ['JR'], what: ['Lids offer'], v: [[4210, 165, 71.5], [4188, 127, 73.9]], spot: 'top',
     hyp: 'If the cart offers a matching lid above the checkout button, orders grow in value, because the lid is an easy add.', notes: [['JR', 'Dec 23', 'The offer pushes the checkout button below the first screen on small phones.']] });
@@ -1084,13 +1166,14 @@ const HUB = (() => {
       return `<div class="panel list" role="table" aria-label="Coming up">${head(kind)}${body}</div>`;
     }
     const other = tab === 'call' ? 'run' : 'call', rest = kind === 'live' && S.client !== 'all' ? mine(other) : [];
-    const block = (r) => S.client === 'all' && S.group ? byClient(r) : `<div class="rows">${r.map(row).join('')}</div>`;
+    const flat = (r) => `<div class="rows">${r.map(row).join('')}</div>`, block = (r) => S.client !== 'all' || !S.group ? flat(r) : tab === 'call' ? flat(r.slice(0, 2)) + byClient(r.slice(2)) : byClient(r);
     if (tab === 'call' && !rows.length) body = nothingDue(list) + (rest.length ? group('run', 'Running', rest) : '');
     else if (!rows.length) body = empty('flask', tab === 'done' ? 'No finished tests yet' : 'No test is running', tab === 'done' ? 'A test moves here once it is called.' : 'Mark a ready test as live and it starts here.', '', 'short') + (rest.length ? group(other, TABS[other], rest) : '');
     else if (rest.length) body = `<div class="rows">${rows.map(row).join('')}</div>` + group(other, tab === 'call' ? 'Also running' : 'Also needs a call', rest);
     else body = block(rows);
     if (kind === 'live' && S.client === 'all' && n[other]) body += `<div class="more-line"><button class="tlink" type="button" data-tab="${other}">${other === 'run' ? `${n.run} more ${n.run === 1 ? 'test is' : 'tests are'} running` : `${n.call} ${n.call === 1 ? 'test needs' : 'tests need'} a call`}${ico('arrow-right', 's')}</button></div>`;
-    return `<div class="panel list" role="table" aria-label="${TABS[tab]}">${head(kind)}${body}<div class="foot"><span>${kind === 'live' ? 'Orders are those of the smallest version. ' : ''}Uplift is the best version against the Control.${[...rows, ...rest].some((t) => Math.abs(H.judge(t).up || 0) > 25) ? ' The line ends at 25%, and a break mark means more.' : ''}</span>${foot}</div></div>`;
+    /* White stage: the plate exists only while a test needs a call. */
+    return `<div class="panel list${tab === 'call' && rows.length ? ' has-plate' : ''}" role="table" aria-label="${TABS[tab]}">${head(kind)}${body}<div class="foot"><span>${kind === 'live' ? 'Orders are those of the smallest version. ' : ''}Uplift is the best version against the Control.${[...rows, ...rest].some((t) => Math.abs(H.judge(t).up || 0) > 25) ? ' The line ends at 25%, and a break mark means more.' : ''}</span>${foot}</div></div>`;
   }
   const stamp = () => { const c = S.client !== 'all' && clientOf(S.client); return S.cond === 'fail' ? '<span class="warn">Numbers from Dec 24, 07:10</span>' : S.cond === 'key' ? '<span class="warn">Numbers from Dec 22, 07:10</span>' : c && !c.on ? '<span>Numbers typed by hand</span>' : /first|loading|empty/.test(S.cond) ? '' : '<span>Numbers from today, 07:10</span>'; };
   function notice() {
@@ -1427,6 +1510,7 @@ const HUB = (() => {
 
 <style>
     .vw { margin-top: auto; } .side .vw:not([hidden]) + .ws { margin-top: 4px; }
+    .vw-ex { padding: 0 12px; line-height: 20px; color: var(--cw-mist); } .stamp .vw-ex { padding: 0; }
     .vw-btn { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: var(--cw-r-control); color: var(--cw-mist); transition: background-color var(--cw-dur-fast) var(--cw-ease-out), color var(--cw-dur-fast) var(--cw-ease-out); }
     .vw-btn .i { width: 16px; height: 16px; }
     .vw-btn:hover, .vw-btn[aria-expanded="true"] { background: var(--cw-panel-2); color: var(--cw-white); }
@@ -1461,6 +1545,7 @@ const HUB = (() => {
     }
 </style>
 <div class="vw" id="proof">
+  <p class="vw-ex">Running with example data</p>
   <button class="vw-btn" type="button" id="p-views" popovertarget="p-sheet" aria-haspopup="dialog" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#eye"/></svg>Views</button>
   <div class="vw-sheet" id="p-sheet" popover role="dialog" aria-label="Views">
     <header><h2>Views</h2><button class="ib" type="button" popovertarget="p-sheet" popovertargetaction="hide" aria-label="Close"><svg class="i" aria-hidden="true"><use href="#x"/></svg></button></header>
@@ -1487,6 +1572,8 @@ const HUB = (() => {
       const P = document.getElementById('proof'), btn = document.getElementById('p-views'), sheet = document.getElementById('p-sheet'), q = new URLSearchParams(location.search), small = matchMedia('(max-width: 767px)');
       const place = () => (small.matches ? document.querySelector('.m-top .ib') : document.getElementById('ws')).before(P);
       place(); small.addEventListener('change', place); P.hidden = q.has('noproof');
+      const ex = P.querySelector('.vw-ex'), say = () => { const at = small.matches ? document.querySelector('.stamp') : P; at && !P.hidden ? at.prepend(ex) : ex.remove(); };
+      say(); small.addEventListener('change', say); document.addEventListener('cw:change', say);
       const isOpen = () => sheet.matches(':popover-open');
       sheet.addEventListener('beforetoggle', (e) => { if (e.newState === 'open') sheet.style.setProperty('--vw-foot', innerHeight - btn.getBoundingClientRect().top + 8 + 'px'); });
       sheet.addEventListener('toggle', () => { btn.setAttribute('aria-expanded', String(isOpen())); if (isOpen()) (sheet.querySelector('[aria-pressed="true"]') || sheet).focus({ preventScroll: true }); });
@@ -1505,7 +1592,7 @@ const HUB = (() => {
 
       /* ?proof adds the page's own check: every figure in the example data, and the rows on screen against the counts on the tabs. */
       if (q.has('proof')) { const line = sheet.appendChild(document.createElement('p')), c = HUB.check(); line.className = 'vw-check';
-        const check = () => { let bad = c.bad.length, n = c.n; const first = document.querySelector('#rows .list .rows'), tab = document.querySelector('.tab[aria-selected="true"] span'); if (first && tab && !(first.previousElementSibling && first.previousElementSibling.matches('.grp'))) { n++; if (first.children.length !== +tab.textContent) bad++; } document.querySelectorAll('#rows .grp').forEach((g) => { const r = g.nextElementSibling; if (r && r.classList.contains('rows')) { n++; if (r.children.length !== +g.querySelector('span').textContent) bad++; } }); line.textContent = `Proof only. Checks: ${bad} failed of ${n}.`; };
+        const check = () => { let bad = c.bad.length, n = c.n; const first = document.querySelector('#rows .list .rows'), tab = document.querySelector('.tab[aria-selected="true"] span'); if (first && tab && !(first.previousElementSibling && first.previousElementSibling.matches('.grp')) && !first.parentElement.querySelector('.grp[data-group^="c-"]')) { n++; if (first.children.length !== +tab.textContent) bad++; } document.querySelectorAll('#rows .grp').forEach((g) => { const r = g.nextElementSibling; if (r && r.classList.contains('rows')) { n++; if (r.children.length !== +g.querySelector('span').textContent) bad++; } }); line.textContent = `Proof only. Checks: ${bad} failed of ${n}.`; };
         document.addEventListener('cw:change', check); addEventListener('DOMContentLoaded', () => setTimeout(check)); }
       /* ?press=selector|selector clicks those parts after loading, to open a sheet from an address. */
       setTimeout(() => (q.get('press') || '').split('|').filter(Boolean).forEach((s) => { const e = document.querySelector(s); if (e) e.click(); }), 50);

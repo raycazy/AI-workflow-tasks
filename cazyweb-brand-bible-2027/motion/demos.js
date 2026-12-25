@@ -11,7 +11,7 @@
   /* The usual length of a film shot: three beats at 75 beats a minute. */
   const SHOT = 2.4;
   /* Where a part starts inside a sequence, in seconds. These are positions, not durations; the specs list them. */
-  const AT = { word: .88, light: .44, line: .4, points: [0, .54, .86, 1.2], plateText: .24, wink: .88, digit: .05 };
+  const AT = { word: .88, light: .44, line: .4, plateText: .24, wink: .88, digit: .05 };
   /* The wrong halves in section 1 break the rules on purpose. These values appear nowhere else. */
   const WRONG = { slow: .72, shake: .08, hop: .24, step: .1, pulse: .8 };
 
@@ -45,7 +45,8 @@
   }
   /* The middle of the smile, from the cut end round to the top. Both ends run past the shape so the cuts stay exact. */
   const SMILE = 'M21.95 131.05A89.3 89.3 0 0 0 185.28 81.11V70', SMILE_W = 54;
-  const HERO = 'M930 536 C957 553 973 563 988 570 C1003 577 1015 584 1032 588 C1049 592 1068 596 1088 596 C1108 596 1130 593 1150 589 C1170 585 1192 577 1209 569 C1226 561 1240 550 1253 539 C1266 528 1278 514 1288 501 C1298 488 1306 474 1312 460 C1318 446 1322 430 1324 419 C1326 408 1327 401 1328 360';
+  /* The homepage's rim light: the inner edge of the smile, #rim-wide in homepage.html. */
+  const HERO = 'M979.6 471.9 C989.9 482.7 999.3 494.8 1010.6 504.3 C1021.9 513.8 1034.2 522.5 1047.3 529.1 C1060.4 535.7 1074.8 540.8 1089.2 543.8 C1103.5 546.8 1118.9 548.2 1133.4 547.2 C1148.0 546.1 1162.8 542.7 1176.7 537.6 C1190.6 532.6 1204.2 524.8 1216.7 516.8 C1229.2 508.8 1241.6 500.2 1251.8 489.6 C1262.0 479.0 1271.3 466.2 1277.8 453.0 C1284.4 439.7 1288.3 424.5 1290.9 409.9 C1293.6 395.2 1292.7 379.9 1293.6 364.9';
   const CURVE = 'M-20 658 C60 696 150 732 240 753 C320 772 400 780 480 778 C560 776 640 766 720 746 C800 724 880 690 960 644 C1000 620 1040 588 1080 555 C1120 518 1160 474 1200 422 C1230 380 1260 326 1290 250';
 
   const lines = (T, els, at, t, name) => T.fromTo(els, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: t.enter, stagger: t.stagger, data: name }, at);
@@ -94,14 +95,14 @@
     return at + AT.word;
   }
   /* A frame that crops the picture on the left: the line starts at the edge of the frame, with its tip inside it, so it shows from the first frame. */
-  function entry(p, el) {
+  function entry(p, el, inside = 60) {
     const svg = el.ownerSVGElement, f = svg.closest('.frame, .stage').getBoundingClientRect(), edge = new DOMPoint(f.left, f.top).matrixTransform(svg.getScreenCTM().inverse()).x;
     if (edge <= 0) return 0;
     const all = p.getTotalLength(); let n = 0;
     while (n < 1 && p.getPointAtLength(all * n).x < edge) n += .005;
-    return n && Math.min(1, n + 60 / all);
+    return n && Math.min(1, n + inside / all);
   }
-  const lights = (d, T, els, path, width, at, dur, name) => els.forEach((e, i) => { const u = uncover(d, e, path, width, 22); draw(T, u, at, dur, i ? undefined : name, 'cwDraw', entry(u.p, e)); });
+  const lights = (d, T, els, path, width, at, dur, name, soft = 22) => els.forEach((e, i) => { const u = uncover(d, e, path, width, soft); draw(T, u, at, dur, i ? undefined : name, 'cwDraw', entry(u.p, e)); });
 
   /* The pretend pointer: travels to a thing, then acts. */
   function pointer(d, T, t) {
@@ -118,15 +119,25 @@
   const act = (T, at, fn, dur, name) => { T.call(fn, null, at); if (name) T.to({}, { duration: dur, data: name }, at); return at + dur; };
 
   /* A framed page: a hand scrolls it, the pattern answers through ScrollTrigger. */
-  function scroll(d, make, tail = 0) {
+  function scroll(d, make, tail = 0, hand = HAND) {
     const v = d.view, end = cwRest(d) * (v.scrollHeight - v.clientHeight);
     v.scrollTop = 0; /* triggers fire on creation when the page already stands past them */
     make((o) => ({ scroller: v, ...o }));
     ScrollTrigger.refresh();
     d.clean.push(() => ScrollTrigger.getAll().filter((s) => s.scroller === v).forEach((s) => s.kill()));
-    return tl().fromTo(v, { scrollTop: 0 }, { scrollTop: end, duration: HAND, ease: 'sine.inOut' }).to({}, { duration: tail + .2 });
+    return tl().fromTo(v, { scrollTop: 0 }, { scrollTop: end, duration: hand, ease: 'sine.inOut' }).to({}, { duration: tail + .2 });
   }
   const once = (view, st) => tl({ scrollTrigger: st });
+  /* The homepage's scroll moves run on its own numbers, from chart(), toLabel(), plans(), curve() and depth() in homepage.js.
+     One pixel of the homepage is one --u of the frame. --u is a 1440th of a wide frame and a 640th of a narrow one. */
+  const small = () => matchMedia('(max-width: 859px)').matches, unit = (v) => v.clientWidth / (small() ? 640 : 1440);
+  const follow = (st) => tl({ defaults: { ease: 'none' }, scrollTrigger: { scrub: true, ...st } });
+  const clip = (right) => ({ clipPath: `inset(-20% ${right}% -20% -2%)` });
+  /* The label a line leads to is fully lit 220 px from the top (24% of a tall window), at the latest 130 px before the page ends. lit: the share of the way at which that is. */
+  const toLabel = (v, label, length, lit) => ({
+    start: () => Math.min(label.getBoundingClientRect().top - v.getBoundingClientRect().top + v.scrollTop - Math.max(220 * unit(v), v.clientHeight * .24), v.scrollHeight - v.clientHeight - 130 * unit(v)) - length * lit * unit(v),
+    end: () => '+=' + length * unit(v)
+  });
 
   const side = (d, s) => $(`[data-side=${s}]`, d.stage);
   const all = (d, s) => $$(s, d.stage);
@@ -303,25 +314,51 @@
     /* 6. website */
     's-hero'(d, t) {
       const T = tl(); lines(T, all(d, '.v-hero .ln'), 0, t, 'Heading');
-      lights(d, T, all(d, '.v-hero .on'), HERO, 170, AT.light, t.draw, 'Light runs'); return T;
+      lights(d, T, all(d, '.v-hero .on'), HERO, 140, AT.light, t.draw, 'Rim light comes on', 8); return T;
     },
     's-reveal'(d, t) {
       const h = $('.v-list .ln', d.stage);
       return scroll(d, (st) => lines(once(d.view, st({ trigger: h, start: 'top 75%', once: true })), h, 0, t), t.base);
     },
-    's-wins'(d, t) {
-      const lane = $('.v-lane', d.stage), row = all(d, '.v-wins li > b').filter((b) => b.offsetWidth), figs = row.length ? row : all(d, '.v-plot > b');
+    's-depth'(d) {
+      const h = $('.v-hero', d.stage), far = matchMedia('(max-width: 767px)').matches ? [30, 60] : [40, 72], k = unit(d.view) / $('.lit', h).getScreenCTM().a; /* page pixels to units of the photo */
       return scroll(d, (st) => {
-        const T = once(d.view, st({ trigger: lane, start: 'top 88%', once: true }));
-        rise(T, $('.rise', lane), 0, t.draw);
-        AT.points.forEach((a, i) => appear(T, $$('.end', lane)[i], a, t.base));
-        figs.forEach((f) => roll(d, once(d.view, st({ trigger: f, start: 'top bottom', once: true })), f, t));
-      }, t.draw);
+        const T = follow(st({ trigger: h, start: 'top top', end: 'bottom top' }));
+        ['.v-far-ball', '.v-far-lid'].forEach((s, i) => T.fromTo($(`.v-depth ${s}`, h), { y: 0 }, { y: -far[i] * k, duration: 1 }, 0));
+      }).to(d.view, { scrollTop: h.offsetHeight * .3, duration: HAND / 2, ease: 'sine.inOut', repeat: 1, yoyo: true }, 0); /* down while the eyes are still in view, and back up */
+    },
+    's-wins'(d, t) {
+      const v = d.view, hold = $('.v-hold', v), plot = $('.v-plot', v), phone = small(), px = unit(v), q = (s) => $$(s, hold);
+      const row = q('li > b').filter((b) => b.offsetWidth), figs = row.length ? row : q('.v-plot > b');
+      hold.classList.add('is-long'); d.clean.push(() => hold.classList.remove('is-long'));
+      return scroll(d, (st) => {
+        const T = follow(st(phone ? { trigger: plot, start: `top 22%+=${400 * px}`, end: `+=${400 * px}` } : { trigger: hold, start: 'top top', end: `+=${720 * px}` }));
+        T.fromTo($('.rise', plot), clip(100), { ...clip(-2), duration: 3 }, 0);
+        [1, 2, 3].forEach((n) => { /* the first result is lit from the start */
+          T.fromTo(q('.v-prod')[n], { opacity: .24, y: phone ? 0 : 16 * px }, { opacity: 1, y: 0, duration: .5 }, n - .5)
+            .fromTo(q('.end')[n], { opacity: 0 }, { opacity: 1, duration: .12 }, n - .06);
+          /* The words never go under 72%. In a wide window they start once their picture has come up to that. */
+          if (phone) T.fromTo(q('.v-plot > b')[n], { opacity: .72 }, { opacity: 1, duration: .5 }, n - .5);
+          else T.fromTo([q('.v-plot > b')[n], q('li')[n]], { opacity: .72 }, { opacity: 1, duration: .184 }, n - .184);
+        });
+        if (!phone) T.to({}, { duration: .3 });
+        figs.forEach((f) => roll(d, once(v, st({ trigger: f, start: 'top bottom', once: true })), f, t));
+      }, 0, HAND * 1.75);
     },
     's-read'(d, t) {
       const T = tl(), k = d.stage.cwPart, h = all(d, '.v-hit'), p = pointer(d, T, t); let at = .1;
       [[1, 'Line up to the second result'], [3, 'Line up to the last result'], [2, 'Line back to the third']].forEach(([i, name]) => { at = act(T, p.to(h[i], at, .84, .5), () => k.read(i + 1), t.slow, name) + WAIT; });
       p.away(at); act(T, at, () => k.read(0), t.slow, 'Line lets go'); return T;
+    },
+    's-plans'(d) {
+      const p = $('.v-pay', d.stage), line = $('.rise', p), dots = $$('.end', p), won = $('.v-won', p), up = $('.v-up', p);
+      return scroll(d, (st) => {
+        follow(st(toLabel(d.view, up, 460, 1))).fromTo(line, clip(100), { ...clip(33), duration: 1 }, 0)
+          .fromTo($$('.v-zero span', p)[1], { opacity: .72 }, { opacity: 1, duration: .3 }, .75)
+          .fromTo([dots[0], won], { opacity: 0 }, { opacity: 1, duration: .1 }, .95)
+          .to(line, { ...clip(-2), duration: .9 }, 1.05)
+          .fromTo([dots[1], up], { opacity: 0 }, { opacity: 1, duration: .1 }, 1.85);
+      });
     },
     's-light'(d) { return scroll(d, () => {}); },
     's-pin'(d, t) {
@@ -336,12 +373,14 @@
           .fromTo($('.two', two), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: t.slow });
       }, t.slow);
     },
-    's-close'(d, t) {
-      const c = $('.v-close', d.stage);
+    's-close'(d) {
+      const c = $('.v-close', d.stage), tag = $('.v-tag', c), phone = small(), u = uncover(d, $('.on', c), CURVE, 190, 10);
       return scroll(d, (st) => {
-        const T = once(d.view, st({ trigger: c, start: 'top 40%', once: true }));
-        lights(d, T, [$('.on', c)], CURVE, 190, 0, t.draw); appear(T, $('.v-tag', c), t.draw, t.base);
-      }, t.draw);
+        follow(st(phone ? toLabel(d.view, tag, 380, 1 / 1.05) : toLabel(d.view, tag, 365, .9 / 1.05)))
+          .fromTo(u.p, { strokeDashoffset: 1000 * (1 - entry(u.p, u.el, 0)) }, { strokeDashoffset: 0, duration: 1 }, 0)
+          .fromTo(tag, { opacity: 0 }, { opacity: 1, duration: phone ? .1 : .15 }, phone ? .9 : .75)
+          .set(u.el, { mask: 'none' }, 1.05);
+      });
     },
 
     /* 7. app: the pointer acts, the live part answers with its own CSS */

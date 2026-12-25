@@ -61,8 +61,8 @@
 
   /* The light under the pointer, with the homepage's own values. It draws only while it still has a way to go. */
   part('s-follow', (s) => {
-    const NEAR = 140, FRAME = 50, LEAN = [18, 12], EDGE = .04, PULSE = 1000; /* ms, ms, px of a 1440 page, share of the light's box, ms */
-    const svg = $('.v-face', s), face = $('.v-move', s), lamp = $('.v-lamp', s), spot = $('.v-spot', s), wink = $('.v-wink', s), lid = $('.v-lid', s), glow = $('.v-glow', s), spark = $('.v-spark', s);
+    const NEAR = 140, FRAME = 50, LEAN = [18, 12], EDGE = .04; /* ms, ms, px of a 1440 page, share of the light's box */
+    const svg = $('.v-face', s), face = $('.v-move', s), lamp = $('.v-lamp', s), spot = $('.v-spot', s), wink = $('.v-wink', s), lid = $('.v-lid', s);
     const BOX = { x: 866, y: 160, w: 550, h: 510 }, REST = { x: 0, y: 0, lx: .5, ly: .3 }, at = { ...REST }, to = { ...REST };
     let frame = 0, then = 0, down;
     const mouse = () => innerWidth >= 768 && matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -82,14 +82,11 @@
       svg.classList.add('is-live'); lamp.classList.add('is-on'); wake();
     };
     const leave = () => { to.x = to.y = 0; lamp.classList.remove('is-on'); wake(); };
-    /* Touch: one pulse of the line and one wink. */
+    /* Touch: one wink. */
     const answer = () => {
-      if (!moves() || glow.getAnimations().length) return;
+      if (!moves() || lid.getAnimations().length) return;
       svg.classList.add('is-live'); wink.classList.add('is-live');
       lid.animate([{ transform: 'none', easing: 'cubic-bezier(0.3, 0, 0.3, 1)' }, { transform: 'scaleY(0.04)', offset: .4 }, { transform: 'scaleY(0.04)', offset: .5, easing: 'cubic-bezier(0.2, 0.6, 0.2, 1)' }, { transform: 'none' }], { duration: ms('panel') }).finished.then(() => wink.classList.remove('is-live'), () => {});
-      spark.animate([{ strokeDashoffset: .14 }, { strokeDashoffset: -.95 }], { duration: ms('enter'), easing: 'cubic-bezier(0.45, 0, 0.3, 1)' });
-      spark.animate([{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .75 }, { opacity: 0 }], { duration: ms('enter') });
-      glow.animate([{ opacity: 0 }, { opacity: 1, offset: .25 }, { opacity: 1, offset: .5 }, { opacity: 0 }], { duration: PULSE });
     };
     s.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !('live' in s.dataset) && mouse() && moves()) aim(e.clientX, e.clientY); });
     s.addEventListener('pointerleave', () => { if (!('live' in s.dataset) && svg.classList.contains('is-live')) leave(); });
@@ -99,9 +96,9 @@
       const p = inside(e.clientX, e.clientY); if (p.x > 840 && p.x < 1450 && p.y > 130 && p.y < 720) answer();
     });
     return {
-      aim, leave, answer, mouse, PULSE: PULSE / 1000,
+      aim, leave, answer, mouse,
       on: (x, y) => { const p = new DOMPoint(x, y).matrixTransform(svg.getScreenCTM()), r = s.getBoundingClientRect(); return { x: p.x - r.left, y: p.y - r.top }; },
-      reset() { cancelAnimationFrame(frame); frame = 0; settle([lid, spark, glow]); wink.classList.remove('is-live'); cut(s, () => { lamp.classList.remove('is-on'); svg.classList.remove('is-live'); }); Object.assign(at, REST); Object.assign(to, REST); paint(); }
+      reset() { cancelAnimationFrame(frame); frame = 0; settle([lid]); wink.classList.remove('is-live'); cut(s, () => { lamp.classList.remove('is-on'); svg.classList.remove('is-live'); }); Object.assign(at, REST); Object.assign(to, REST); paint(); }
     };
   });
 
@@ -112,7 +109,7 @@
     const show = (p) => { s.dataset.at = p; home.inert = p !== 'home'; study.inert = p !== 'case'; };
     const fill = (i) => {
       from = i; const d = wins[i].dataset;
-      big.textContent = d.fig; $('.mx-name', s).textContent = d.name; $('.mx-brand', s).textContent = d.brand; $('.mx-rpv', s).textContent = d.rpv; $('.mx-sig', s).textContent = d.sig;
+      big.textContent = d.fig; $('.mx-name', s).textContent = d.name; $('.mx-brand', s).textContent = d.brand; $('.mx-rate', s).textContent = d.rate; $('.mx-sig', s).textContent = d.sig;
     };
     /* Where the figure sits on the card, seen from its place on the case study. */
     const place = (i) => { const a = $('b', wins[i]).getBoundingClientRect(), b = big.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, scale: a.height / b.height }; };
@@ -231,7 +228,7 @@
     big.addEventListener('click', () => { play(); toggle.focus({ preventScroll: true }); });
     toggle.addEventListener('click', () => (s.dataset.video === 'playing' ? pause() : play()));
     seek.addEventListener('input', () => { const v = +seek.value; stop(); draw(v); state(v >= HOLD.clip ? 'end' : 'paused'); });
-    s.addEventListener('pointermove', (e) => { if (e.isTrusted) wake(); });
+    s.addEventListener('pointermove', (e) => { if (e.isTrusted && !('live' in s.dataset)) wake(); }); /* in a replay the controls keep the replay's time */
     s.addEventListener('focusin', wake);
     return { draw, state, controls, stop, big, bar, reset() { stop(); cut(s, () => { draw(HOLD.clip); state('end'); }); } };
   });
@@ -441,7 +438,7 @@
       if (!k.mouse()) { /* touch: a tap on the face */
         const f = $('.mx-finger', d.stage), hit = at + t.fast;
         T.set(f, k.on(1010, 300), 0).fromTo(f, { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: t.fast }, at).to(f, { opacity: 0, scale: 1.3, duration: t.fast }, hit)
-          .call(k.answer, null, hit).to({}, { duration: k.PULSE + .1 }, hit);
+          .call(k.answer, null, hit).to({}, { duration: t.panel + .1 }, hit);
         return T;
       }
       const c = $('.cur', d.stage), o = { x: box.width * .3, y: box.height * .86 };

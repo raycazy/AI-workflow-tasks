@@ -2,6 +2,10 @@
 <html lang="en" data-bb-rail="slim" data-bb-chapter="brand" data-bb-root="../../">
 <head>
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../img/favicon/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../img/favicon/favicon-16.png">
+<link rel="apple-touch-icon" href="../../img/favicon/apple-touch-icon-180.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cazyweb brand book, 2027</title>
@@ -9,7 +13,7 @@
 <meta name="theme-color" content="#0D0F12">
 <link rel="preload" as="image" media="(min-width: 860px)" href="../../assets/web/book-cover-light-1440.webp" imagesrcset="../../assets/web/book-cover-light-1440.webp 1440w, ../../assets/web/book-cover-light-2880.webp 2880w" imagesizes="180vh">
 <link rel="preload" as="image" media="(max-width: 859px)" href="../../assets/web/book-cover-light-tall-900.webp" imagesrcset="../../assets/web/book-cover-light-tall-900.webp 900w, ../../assets/web/book-cover-light-tall-1400.webp 1400w" imagesizes="112vw">
-<link rel="stylesheet" href="../../assets/tokens.css?v=493c226f">
+<link rel="stylesheet" href="../../assets/tokens.css?v=e219b57a">
 <style>
 :root {
   --f: min(1vw, 1.6svh);
@@ -44,7 +48,7 @@ h1, h2 { text-wrap: balance; }
 .bar { position: fixed; z-index: 20; inset: 0 0 auto 0; height: 76px; padding-inline: var(--gutter); display: flex; align-items: center; justify-content: space-between; color: #FFFFFF; pointer-events: none; transition: color var(--cw-dur-slow) var(--cw-ease-out); }
 .bar[data-tone="light"] { color: #0D0F12; }
 .bar[data-over] { background: #0D0F12; }
-.bar[data-tone="light"][data-over] { background: #F4F5F7; }
+.bar[data-tone="light"][data-over] { background: #FFFFFF; }
 .bar a, .bar button { pointer-events: auto; }
 .home { display: grid; place-items: center start; width: 44px; height: 44px; border-radius: var(--cw-r-control); }
 .home svg { width: 28px; height: 28px; }
@@ -55,7 +59,7 @@ h1, h2 { text-wrap: balance; }
 .count circle { fill: currentColor; }
 .count:active { transform: scale(.97); }
 :focus-visible { outline: none; box-shadow: var(--cw-focus); }
-dialog { border: 0; padding: 0; margin: 0 0 0 auto; width: min(400px, 100vw); height: 100dvh; max-height: none; max-width: none; background: var(--cw-panel); color: var(--cw-white); }
+dialog { border: 0; padding: 0; margin: 0 0 0 auto; width: min(400px, 100vw); height: 100dvh; max-height: none; max-width: none; background: var(--cw-panel); color: var(--cw-white); box-shadow: var(--cw-overlay); }
 dialog::backdrop { background: rgb(6 7 9 / .72); }
 .index { height: 100%; display: flex; flex-direction: column; padding: 0 28px 28px; overflow: auto; scrollbar-width: none; }
 .index header { flex: none; height: 76px; display: flex; align-items: center; justify-content: space-between; font: var(--cw-h3); }
@@ -66,6 +70,7 @@ dialog::backdrop { background: rgb(6 7 9 / .72); }
 .index li a span { font: 400 12px/1 var(--cw-mono); color: var(--cw-mist); }
 .index li a[aria-current] { color: var(--cw-blue-ink); }
 .index footer { flex: none; padding-top: 20px; border-top: 1px solid var(--cw-line); }
+.cover.cw-light { background: #F3F5F7; }
 .cover .face { position: absolute; left: 50%; top: -8svh; height: 106svh; aspect-ratio: 16 / 9; transform: translateX(-50%); }
 .cover .face img { width: 100%; height: 100%; }
 .cover.cw-light .on-dark, .cover:not(.cw-light) .on-light { display: none; }
@@ -107,9 +112,9 @@ dialog::backdrop { background: rgb(6 7 9 / .72); }
 .grounds li:first-child p, .nots li:first-child p { left: var(--gutter); }
 .on-white { background: #FFFFFF; color: #0D0F12; }
 .on-blue { background: var(--cw-blue); color: #FFFFFF; }
-.nots { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--cw-line); background: var(--cw-panel); }
+.nots { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--cw-line-2); background: var(--cw-panel); }
 .nots li { position: relative; height: 38svh; min-height: 220px; display: grid; place-items: center; overflow: hidden; padding-bottom: calc(3 * var(--f)); }
-.nots li + li::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 1px; background: var(--cw-line); z-index: 1; }
+.nots li + li::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 1px; background: var(--cw-line-2); z-index: 1; }
 .nots .wrong { width: calc(14 * var(--f)); position: relative; }
 .nots .wrong svg { width: 100%; height: auto; }
 .nots p { display: flex; align-items: center; gap: 9px; color: var(--cw-white); }
@@ -118,17 +123,23 @@ dialog::backdrop { background: rgb(6 7 9 / .72); }
 .is-tilted { transform: rotate(-16deg); }
 .is-tinted { color: var(--cw-warn); }
 .nots .busy { width: 100%; height: 100%; object-fit: cover; object-position: 86% 78%; position: absolute; inset: 0; }
-.colour { display: grid; grid-template-rows: 47fr 9fr 6fr 7fr 10fr 13fr 6fr 2fr; }
+.colour { display: grid; grid-template-rows: 45fr 9fr 6fr 6fr 5fr 8fr 13fr 6fr 2fr; }
 .colour > div { position: relative; display: grid; grid-template-columns: calc(22 * var(--f)) calc(14 * var(--f)) 1fr; align-items: center; padding-inline: var(--gutter); }
 .colour h3 { font: 500 max(16px, calc(1.5 * var(--f)))/1.1 var(--cw-font); }
 .colour .hex { font: 400 13px/1 var(--cw-mono); }
-.colour > div p { font: var(--book-text); line-height: 1.2; }
+.colour > div p { font: var(--book-text); line-height: 1.2; text-wrap: pretty; }
 .colour .ground { align-content: space-between; padding-top: 104px; padding-bottom: calc(1.6 * var(--f)); }
 .colour .ground h2 { grid-column: 1 / -1; max-width: 12.4em; }
+.colour .plate { padding-block: 0 calc(1.4 * var(--f)); }
+.colour .plate::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(var(--gutter) - 1.6 * var(--f)) calc(1.4 * var(--f)); border-radius: var(--cw-r-container); background: var(--cw-plate); }
+.colour .lights { border-top: 1px solid var(--cw-line); }
 .lights dl { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; }
 .lights dt { font: var(--book-text); line-height: 1.2; }
 .lights dd { margin-top: 10px; display: flex; align-items: center; gap: 10px; }
-.lights i { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1px solid #C9CED6; }
+.lights i { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--cw-line-2); }
+.lights .on-win { padding: 0 9px; border-radius: var(--cw-r-control); background: #3DDC97; color: #0D0F12; line-height: 22px; }
+.lights .rule { grid-column: 4 / -1; width: 0; min-width: 100%; display: flex; justify-content: flex-end; }
+.lights .rule dd { flex: none; min-width: 100%; margin-top: 8px; font: 400 max(13px, calc(.9 * var(--f)))/1.25 var(--cw-font); white-space: nowrap; }
 .colour .win-band h3, .colour .win-band p { font-size: max(13px, calc(.97 * var(--f))); line-height: 1; }
 .shape { position: absolute; z-index: -1; height: auto; }
 .shape.s1 { left: calc(-12 * var(--f)); top: calc(50% - 7.4 * var(--f)); width: calc(48 * var(--f)); }
@@ -140,7 +151,7 @@ dialog::backdrop { background: rgb(6 7 9 / .72); }
 .type .rows > div { display: grid; grid-template-columns: calc(26 * var(--f)) 1fr; align-items: baseline; }
 .nb { white-space: nowrap; } .type .spec b { display: block; font: 500 max(15px, calc(1.12 * var(--f)))/1.5 var(--cw-font); color: var(--cw-white); }
 .t76 { font: 500 76px/1.04 var(--cw-font); letter-spacing: -0.02em; }
-.t48 { font: 500 48px/1.08 var(--cw-font); letter-spacing: -0.015em; }
+.t48 { font: 500 48px/1.08 var(--cw-font); letter-spacing: -0.015em; text-wrap: balance; }
 .t22 { font: 500 22px/1.25 var(--cw-font); }
 .t18 { font: 400 18px/1.55 var(--cw-font); max-width: 38em; color: var(--cw-silver); }
 .t12 { font: 400 12px/1.4 var(--cw-mono); letter-spacing: 0.04em; }
@@ -173,6 +184,7 @@ dialog::backdrop { background: rgb(6 7 9 / .72); }
 .win dl div:first-child dd { font-size: calc(4.6 * var(--f)); line-height: 1; letter-spacing: -0.03em; }
 .win .sig { margin-top: calc(1.1 * var(--f)); padding-top: calc(.9 * var(--f)); border-top: 1px solid var(--cw-line); font: 400 12px/1.3 var(--cw-mono); color: var(--cw-win); }
 .row svg { position: absolute; left: 0; top: calc(29.6 * var(--f)); width: 100%; height: auto; overflow: visible; }
+@media (min-width: 860px) and (max-width: 1023px) { .row { top: calc(50% - 17 * var(--f) - 11px); } .win article { height: calc(22.4 * var(--f) + 22px); } .row svg { top: calc(29.6 * var(--f) + 22px); } }
 .product { background: var(--cw-graphite); }
 .product h2 { position: absolute; left: calc(3.4 * var(--f)); top: calc(50% - 21 * var(--f)); width: calc(28 * var(--f)); font-size: calc(4.6 * var(--f)); line-height: 1.06; }
 .product .spec { position: absolute; left: calc(3.4 * var(--f)); bottom: calc(50% - 25.4 * var(--f)); width: calc(22 * var(--f)); }
@@ -255,16 +267,18 @@ dialog::backdrop { background: rgb(6 7 9 / .72); }
   .grounds li:first-child p, .nots li:nth-child(odd) p { left: 20px !important; }
   .nots { grid-template-columns: 1fr 1fr; }
   .nots li { height: max(150px, 22svh); min-height: 0; padding-bottom: 28px; }
-  .nots li:nth-child(n+3) { border-top: 1px solid var(--cw-line); }
+  .nots li:nth-child(n+3) { border-top: 1px solid var(--cw-line-2); }
   .nots li:nth-child(3)::before { display: none; }
   .nots .wrong { width: 104px; } .nots p { font-size: 14px; gap: 7px; }
-  .colour { grid-template-rows: 1fr 56px 48px 52px 64px auto 60px 26px; }
-  .colour > div { grid-template-columns: 104px 84px 1fr; padding-inline: 20px; }
+  .colour { grid-template-rows: 1fr 80px 36px 36px 36px 60px auto 46px 26px; }
+  .colour > div { grid-template-columns: 88px 68px 1fr; padding-inline: 20px; }
+  .colour .plate { padding-bottom: 12px; } .colour .plate::before { inset: 0 8px 12px; }
   .colour h3 { font-size: 16px; }
   .colour > div p { font-size: 14px; line-height: 1.25; }
-  .colour .lights { grid-template-columns: 1fr; padding-block: 16px 18px; row-gap: 14px; }
-  .lights dl { grid-column: 1; grid-template-columns: 1fr 1fr 1fr; gap: 14px 12px; }
-  .lights dt { font-size: 14px; } .lights dd { margin-top: 6px; gap: 7px; } .lights i { width: 18px; height: 18px; }
+  .colour .lights { grid-template-columns: 1fr; padding-block: 12px; row-gap: 10px; }
+  .lights dl { grid-column: 1; grid-template-columns: 1fr 1fr 1fr; gap: 9px 12px; }
+  .lights dt { font-size: 14px; } .lights dd { margin-top: 6px; gap: 7px; } .lights i { width: 18px; height: 18px; } .lights .on-win { line-height: 20px; margin-block: -1px; }
+  .lights .rule { grid-column: 1 / -1; } .lights .rule dd { margin-top: 0; }
   .colour .win-band h3, .colour .win-band p { font-size: 14px; }
   .colour .ground { padding-top: 92px; padding-bottom: 18px; row-gap: 14px; }
   .material .stage { min-height: max(100svh, 760px); }
@@ -327,8 +341,8 @@ dialog::backdrop { background: rgb(6 7 9 / .72); }
   .sweep { display: none; }
 }
 </style>
-<link rel="stylesheet" href="../../bible.css?v=03ca6524">
-<script defer src="../../bible.js?v=aa6db6cd"></script>
+<link rel="stylesheet" href="../../bible.css?v=91c84ab2">
+<script defer src="../../bible.js?v=d3c9f719"></script>
 </head>
 <body class="bb-host">
 <svg class="bb-sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -345,12 +359,12 @@ dialog::backdrop { background: rgb(6 7 9 / .72); }
 </svg>
 <div class="bb-rail" id="bb-rail">
   <script>
-  /* Runs before the first paint: the saved theme on full pages, and no rail inside a frame or at ?bar=off. */
+  /* Runs before the first paint: the saved theme on the App chapter, the only one with two modes, and no rail inside a frame or at ?bar=off. */
   (function (h, w) {
     var q = new URLSearchParams(w.location.search), t = q.get('bb-theme'), framed = true;
     try { framed = w.self !== w.top; } catch (e) {}
     if (framed || q.get('bar') === 'off') h.classList.add('bb-bare');
-    if (h.getAttribute('data-bb-rail') === 'slim' || h.getAttribute('data-bb-theme') === 'host') return;
+    if (h.getAttribute('data-bb-chapter') !== 'app' || h.getAttribute('data-bb-rail') === 'slim') return;
     try { t = t || w.localStorage.getItem('bb-theme'); } catch (e) {}
     if (t === 'light') h.classList.add('cw-light', 'bb-light');
   })(document.documentElement, window);
@@ -377,7 +391,7 @@ dialog::backdrop { background: rgb(6 7 9 / .72); }
   <div class="bb-bar">
     <a class="bb-bar__logo" data-bb-href="" aria-label="Cazyweb brand bible, home"><svg class="bb-bar__word" viewBox="0 0 1020 204" aria-hidden="true"><use href="#bb-logo"/></svg><svg class="bb-bar__mark" viewBox="0 0 206 191" aria-hidden="true"><use href="#bb-mark"/></svg></a>
     <a class="bb-bar__back" data-bb-href=""><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-left"/></svg><span>Back<span class="bb-bar__backword"> to the bible</span></span></a>
-    <span class="bb-bar__mid"><button class="bb-bar__name" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="bb-sheet"><span class="bb-bar__label">Chapters</span><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-down"/></svg></button><span class="bb-bar__note" hidden>Shown in dark</span></span>
+    <span class="bb-bar__mid"><button class="bb-bar__name" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="bb-sheet"><span class="bb-bar__label">Chapters</span><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-down"/></svg></button></span>
     <a class="bb-bar__open" target="_blank" rel="noopener"><span class="bb-bar__openword">Open full page</span><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-open"/></svg></a>
     <span class="bb-bar__track" aria-hidden="true"><i class="bb-bar__line"></i></span>
   </div>
@@ -441,7 +455,7 @@ dialog::backdrop { background: rgb(6 7 9 / .72); }
   </div>
 </dialog>
 
-<main>
+<main id="bb-main">
 
 
 <section class="page cover cw-light" id="page-1" aria-label="Cover">
@@ -462,21 +476,21 @@ dialog::backdrop { background: rgb(6 7 9 / .72); }
   <p class="tab"><b>02</b>Idea</p>
   <div class="stage">
     <h2 class="title" data-in>The smile <br>is the uplift.</h2>
-    <svg class="chart wide" viewBox="0 0 1440 900" role="img" aria-label="The chrome smile runs on into a thin blue line that rises to a point: +17.8% average lift in revenue per session, winning tests only">
+    <svg class="chart wide" viewBox="0 0 1440 900" role="img" aria-label="The chrome smile runs on into a thin blue line that rises to a point: Winning tests average +17.8% revenue per visit">
       <g><path class="rule" d="M640 312H1391"/><path class="rule" d="M49 498H1391"/><path class="rule" d="M49 684H1391"/><path class="rule base" d="M49 870H1391"/></g>
       <path class="drop" d="M1262 208V870"/>
       <path class="halo draw" d="M560 640C800 640 1120 540 1262 208"/>
       <path class="uplift draw" d="M560 640C800 640 1120 540 1262 208"/>
       <image href="../../assets/web/book-smile.webp" x="84.1" y="514.7" width="536.7" height="318.9"/>
-      <g class="end"><circle class="dot" cx="1262" cy="208" r="12"/><text class="big" x="1190" y="208" text-anchor="end">+17.8%</text><text class="cap" x="1190" y="246" text-anchor="end">average lift in revenue per session,</text><text class="cap" x="1190" y="274" text-anchor="end">winning tests only</text></g>
+      <g class="end"><circle class="dot" cx="1262" cy="208" r="12"/><text class="cap" x="1190" y="126" text-anchor="end">Winning tests average</text><text class="big" x="1190" y="208" text-anchor="end">+17.8%</text><text class="cap" x="1190" y="246" text-anchor="end">revenue per visit</text></g>
     </svg>
-    <svg class="chart small" viewBox="0 0 390 540" role="img" aria-label="The chrome smile runs on into a thin blue line that rises to a point: +17.8% average lift in revenue per session, winning tests only">
+    <svg class="chart small" viewBox="0 0 390 540" role="img" aria-label="The chrome smile runs on into a thin blue line that rises to a point: Winning tests average +17.8% revenue per visit">
       <g><path class="rule" d="M0 180H390"/><path class="rule" d="M0 350H390"/><path class="rule base" d="M20 522H370"/></g>
       <path class="drop" d="M346 62V522"/>
       <path class="halo draw" style="stroke-width:10" d="M239 407C290 407 336 330 346 62"/>
       <path class="uplift draw" d="M239 407C290 407 336 330 346 62"/>
       <image href="../../assets/web/book-smile.webp" x="19.3" y="349.5" width="248" height="147.3"/>
-      <g class="end"><circle class="dot" cx="346" cy="62" r="8"/><text class="big" style="font-size:52px" x="322" y="76" text-anchor="end">+17.8%</text><text class="cap" style="font-size:18px" x="322" y="104" text-anchor="end">average lift in revenue per session,</text><text class="cap" style="font-size:18px" x="322" y="127" text-anchor="end">winning tests only</text></g>
+      <g class="end"><circle class="dot" cx="346" cy="62" r="8"/><text class="cap" style="font-size:18px" x="322" y="26" text-anchor="end">Winning tests average</text><text class="big" style="font-size:52px" x="322" y="76" text-anchor="end">+17.8%</text><text class="cap" style="font-size:18px" x="322" y="104" text-anchor="end">revenue per visit</text></g>
     </svg>
     <p class="lead" data-in>The smile in our logo is also a rising growth curve.</p>
   </div>
@@ -522,18 +536,20 @@ dialog::backdrop { background: rgb(6 7 9 / .72); }
 
 <section class="page colour" id="page-5" aria-label="Color">
   <p class="tab"><b>05</b>Color</p>
-  <div class="ground"><h2 class="title" data-in>Mostly graphite, a thread of blue, and green only for a win.</h2><h3>Graphite</h3><span class="hex">#0D0F12</span><p>The ground of every dark page</p></div>
-  <div class="layer" style="background:#15181D"><h3>Panel</h3><span class="hex">#15181D</span><p>Cards and panels</p></div>
-  <div class="layer" style="background:#252A31"><h3>Line</h3><span class="hex">#252A31</span><p>Hairlines and dividers</p></div>
-  <div class="layer" style="background:#C9CED6;color:#0D0F12"><h3>Silver</h3><span class="hex">#C9CED6</span><p>Supporting text</p></div>
-  <div class="layer" style="background:#FFFFFF;color:#0D0F12"><h3>White</h3><span class="hex">#FFFFFF</span><p>Headings, the logo and the main button on the website</p></div>
-  <div class="layer lights" style="background:#F4F5F7;color:#0D0F12"><h3>On light pages</h3><dl>
-    <div><dt>Ground</dt><dd class="hex"><i style="background:#F4F5F7"></i>#F4F5F7</dd></div>
-    <div><dt>Ink</dt><dd class="hex"><i style="background:#0D0F12"></i>#0D0F12</dd></div>
-    <div><dt>Blue</dt><dd class="hex"><i style="background:#1F57E6"></i>#1F57E6</dd></div>
-    <div><dt>Win green</dt><dd class="hex"><i style="background:#0B8A55"></i>#0B8A55</dd></div>
-    <div><dt>Win green, text</dt><dd class="hex"><i style="background:#08704A"></i>#08704A</dd></div></dl></div>
-  <div class="layer" style="background:#2E6BFF"><h3>Signal blue</h3><span class="hex">#2E6BFF</span><p>The line of light, links, focus and the main button in the app</p></div>
+  <div class="ground"><h2 class="title" data-in>Mostly graphite, a thread of blue, and green only for a win.</h2><h3>Graphite</h3><span class="hex">#0D0F12</span><p>The ground of pages and cards</p></div>
+  <div class="layer plate" style="color:var(--cw-plate-ink)"><h3>Plate</h3><span class="hex">#FFFFFF</span><p>One white plate per screen for the one thing that matters now, black on light pages</p></div>
+  <div class="layer" style="background:var(--cw-panel-2)"><h3>Raised</h3><span class="hex">#22272E</span><p>Hover and the selected row</p></div>
+  <div class="layer" style="background:var(--cw-line)"><h3>Line</h3><span class="hex">#2B3139</span><p>Dividers and card edges</p></div>
+  <div class="layer" style="background:var(--cw-silver);color:var(--cw-ink)"><h3>Silver</h3><span class="hex">#D3D8DF</span><p>Supporting text</p></div>
+  <div class="layer" style="background:var(--cw-white);color:var(--cw-ink)"><h3>White</h3><span class="hex">#FFFFFF</span><p>Headings, the logo and the main button, which is black on light pages</p></div>
+  <div class="layer lights cw-light" style="background:var(--cw-graphite);color:var(--cw-white)"><h3>On light pages</h3><dl>
+    <div><dt>Ground</dt><dd class="hex"><i style="background:var(--cw-graphite)"></i>#FFFFFF</dd></div>
+    <div><dt>Ink and plate</dt><dd class="hex"><i style="background:var(--cw-plate)"></i>#0D0F12</dd></div>
+    <div><dt>Blue</dt><dd class="hex"><i style="background:var(--cw-blue)"></i>#1F57E6</dd></div>
+    <div><dt>Win green</dt><dd class="hex"><span class="on-win">#3DDC97</span></dd></div>
+    <div><dt>Win green, text</dt><dd class="hex"><i style="background:var(--cw-win-ink)"></i>#08704A</dd></div>
+    <div class="rule"><dt class="sr">How the greens are used</dt><dd>A fill under a dark word. Green text on light is #08704A.</dd></div></dl></div>
+  <div class="layer" style="background:var(--cw-blue)"><h3>Signal blue</h3><span class="hex">#2E6BFF</span><p>Links, focus and the test line, never a button</p></div>
   <div class="layer win-band" style="background:#3DDC97;color:#0D0F12"><h3>Win green</h3><span class="hex">#3DDC97</span><p>Results only</p></div>
 </section>
 
@@ -552,11 +568,11 @@ dialog::backdrop { background: rgb(6 7 9 / .72); }
   <p class="tab"><b>07</b>Type</p>
   <div class="stage">
     <div class="rows">
-      <div data-in><p class="spec"><b>Page heading</b> Medium <span class="wide">76</span><span class="small">40</span>, line height 1.04, <span class="nb">tracking -0.02em</span></p><p class="t76">We grow your store.</p></div>
-      <div data-in><p class="spec"><b>Section heading</b> Medium <span class="wide">48</span><span class="small">30</span>, line height 1.08, <span class="nb">tracking -0.015em</span></p><p class="t48">Real tests. Real significance.</p></div>
-      <div data-in><p class="spec"><b>Card heading</b> Medium 22, line height 1.25, <span class="nb">tracking 0</span></p><p class="t22">No uplift, no fee</p></div>
-      <div data-in><p class="spec"><b>Body text</b> Book 18, line height 1.55, <span class="nb">tracking 0</span></p><p class="t18">Research-led CRO, email, ads and design for ecommerce brands. Qualified brands pay nothing upfront: we earn a commission on uplift we prove with A/B tests.</p></div>
-      <div data-in><p class="spec"><b>Labels and data</b> Mono 12, line height 1.4, <span class="nb">tracking 0.04em</span></p><p class="t12">Sticky add-to-cart +25.3% conversion rate, 91% significance</p></div>
+      <div data-in><p class="spec"><b>Page heading</b> Medium <span class="wide">76</span><span class="small">40</span>, line height 1.04, <span class="nb">tracking -0.02em</span></p><p class="t76">Grow your store.</p></div>
+      <div data-in><p class="spec"><b>Section heading</b> Medium <span class="wide">48</span><span class="small">30</span>, line height 1.08, <span class="nb">tracking -0.015em</span></p><p class="t48">How the performance plan works</p></div>
+      <div data-in><p class="spec"><b>Card heading</b> Medium 22, line height 1.25, <span class="nb">tracking 0</span></p><p class="t22">$0 until a test wins</p></div>
+      <div data-in><p class="spec"><b>Body text</b> Book 18, line height 1.55, <span class="nb">tracking 0</span></p><p class="t18">On our performance plan, we research your store, build the changes and A/B test each one. Our commission comes only from uplift we prove.</p></div>
+      <div data-in><p class="spec"><b>Labels and data</b> Mono 12, line height 1.4, <span class="nb">tracking 0.04em</span></p><p class="t12">Add-to-cart button that stays in view +25.3% conversion rate, 91% significance</p></div>
     </div>
     <h2 class="name" data-in>PP Neue Montreal</h2>
   </div>
@@ -583,17 +599,17 @@ dialog::backdrop { background: rgb(6 7 9 / .72); }
     <p class="lead" data-in>Client names withheld. The numbers are from live A/B tests.</p>
     <div class="row">
       <ol>
-        <li class="win"><img src="../../assets/web/book-pedestal-lamp.webp" width="1200" height="1200" loading="lazy" alt="A wooden table lamp held by a chrome smile">
-          <article><p>Nordic home brand</p><h3>Product trust tags on the product page</h3><dl><div><dt>Conversion rate</dt><dd>+13.2%</dd></div><div><dt>Revenue per visitor</dt><dd>+10.8%</dd></div></dl><p class="sig">Winning</p></article></li>
         <li class="win"><img src="../../assets/web/book-pedestal-plant.webp" width="1200" height="1200" loading="lazy" alt="A potted plant held by a chrome smile">
-          <article><p>Home &amp; garden brand</p><h3>Volume discount display on the product page</h3><dl><div><dt>Conversion rate</dt><dd>+13.5%</dd></div><div><dt>Revenue per visitor</dt><dd>+20.7%</dd></div></dl><p class="sig">96% significance</p></article></li>
+          <article><p>Home products brand, EU</p><h3>Volume discounts shown on the product page</h3><dl><div><dt>Conversion rate</dt><dd>+13.5%</dd></div><div><dt>Revenue per visitor</dt><dd>+20.7%</dd></div></dl><p class="sig">96% significance</p></article></li>
+        <li class="win"><img src="../../assets/web/book-pedestal-lamp.webp" width="1200" height="1200" loading="lazy" alt="A wooden table lamp held by a chrome smile">
+          <article><p>Home products brand, EU</p><h3>Image gallery tabs on the product page</h3><dl><div><dt>Conversion rate</dt><dd>+23.5%</dd></div><div><dt>Revenue per visitor</dt><dd>+16.2%</dd></div></dl><p class="sig">98% significance</p></article></li>
         <li class="win"><img src="../../assets/web/book-pedestal-pan.webp" width="1200" height="1200" loading="lazy" alt="A ceramic pan held by a chrome smile">
-          <article><p>DTC cookware brand</p><h3>Sticky add-to-cart on product pages</h3><dl><div><dt>Conversion rate</dt><dd>+25.3%</dd></div><div><dt>Revenue per visitor</dt><dd>+21.1%</dd></div></dl><p class="sig">91% significance</p></article></li>
+          <article><p>DTC cookware brand</p><h3>Add-to-cart button that stays in view</h3><dl><div><dt>Conversion rate</dt><dd>+25.3%</dd></div><div><dt>Revenue per visitor</dt><dd>+21.1%</dd></div></dl><p class="sig">91% significance</p></article></li>
       </ol>
       <svg class="wide" viewBox="0 0 932 50" aria-hidden="true">
-        <path class="halo draw" style="stroke-width:9" d="M22 45C130 45 230 45 338 44C460 43 560 38 654 15"/>
-        <path class="uplift draw" style="stroke-width:2.6" d="M22 45C130 45 230 45 338 44C460 43 560 38 654 15"/>
-        <g class="chart"><circle class="dot" cx="22" cy="45" r="5.5"/><circle class="dot" cx="338" cy="44" r="5.5"/><circle class="dot" cx="654" cy="15" r="5.5"/></g>
+        <path class="halo draw" style="stroke-width:9" d="M22 44C140 44 220 22 338 19.4C446 17 550 16.4 654 15"/>
+        <path class="uplift draw" style="stroke-width:2.6" d="M22 44C140 44 220 22 338 19.4C446 17 550 16.4 654 15"/>
+        <g class="chart"><circle class="dot" cx="22" cy="44" r="5.5"/><circle class="dot" cx="338" cy="19.4" r="5.5"/><circle class="dot" cx="654" cy="15" r="5.5"/></g>
       </svg>
     </div>
   </div>
@@ -604,7 +620,7 @@ dialog::backdrop { background: rgb(6 7 9 / .72); }
   <div class="stage">
     <h2 class="title" data-in>In the app, the blue line is the variant.</h2>
     <article class="card">
-      <header><div><h3>Volume discount display on the product page</h3><p>Home &amp; garden brand</p></div><span class="state"><svg viewBox="0 0 14 14" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5l3.2 3.2L12 3.6"/></svg>Winning</span></header>
+      <header><div><h3>Volume discounts shown on the product page</h3><p>Home products brand, EU</p></div><span class="state"><svg viewBox="0 0 14 14" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5l3.2 3.2L12 3.6"/></svg>Winning</span></header>
       <dl class="figs"><div><dt>Conversion rate</dt><dd>+13.5%</dd></div><div><dt>Revenue per visitor</dt><dd>+20.7%</dd></div><div><dt>Significance</dt><dd>96%</dd></div></dl>
       <div class="plot">
         <svg viewBox="0 0 800 320" preserveAspectRatio="none" role="img" aria-label="The variant line in blue rises above the gray control line">
@@ -625,8 +641,8 @@ dialog::backdrop { background: rgb(6 7 9 / .72); }
     <h2 class="sr">How we sound</h2>
     <div class="lines">
       <p data-in>Excellence is not optional.</p>
-      <p data-in>We grow your store.</p>
-      <p data-in>We get paid on the uplift.</p>
+      <p data-in>Grow your store.</p>
+      <p data-in>Pay when a test wins.</p>
       <p data-in>More than an agency. An innovation lab.</p>
     </div>
     <div class="under">
@@ -644,7 +660,7 @@ dialog::backdrop { background: rgb(6 7 9 / .72); }
     <ul class="pieces">
       <li class="end" data-in><img src="../../assets/web/book-use-end.webp" width="1280" height="720" loading="lazy" alt="Wide end card: the logo, the line Up and to the right, with a wink, and cazyweb.com beside the chrome face"></li>
       <li data-in><img src="../../assets/web/book-use-result.webp" width="800" height="800" loading="lazy" alt="Result post: a ceramic pan held by a chrome smile, +25.3% conversion rate, 91% significance, DTC cookware brand"></li>
-      <li data-in><img src="../../assets/web/book-use-statement-light.webp" width="800" height="800" loading="lazy" alt="Light statement: the line Your store earns more. Then we get paid. above the chrome face in a white room"></li>
+      <li data-in><img src="../../assets/web/book-use-statement-light.webp" width="800" height="800" loading="lazy" alt="Light statement: the line $0 until a test wins above the chrome face in a white room"></li>
       <li class="story" data-in><img src="../../assets/web/book-use-story.webp" width="800" height="1422" loading="lazy" alt="Story: Most of our A/B tests don’t win. You only pay when one does."></li>
     </ul>
   </div>

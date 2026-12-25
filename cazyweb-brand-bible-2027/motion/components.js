@@ -168,7 +168,7 @@
 
   /* Reading a result: the mouse or the focus marks one, as on the homepage. CSS does the rest. */
   part('s-read', (s) => {
-    const hits = $$('.v-hit', s), sets = ['.v-plot > b', '.end', 'li'].map((q) => $$(q, $('.v-wins', s))); let over = 0;
+    const hits = $$('.v-hit', s), sets = ['.v-plot > b', '.end', 'li', '.v-prod'].map((q) => $$(q, $('.v-wins', s))); let over = 0;
     const read = (n, by = 'mouse') => { Object.assign($('.v-wins', s).dataset, { at: n, by }); sets.forEach((l) => l.forEach((e, i) => e.classList.toggle('is-read', i === n - 1))); };
     const show = () => (over ? read(over) : read(hits.indexOf(document.activeElement) + 1, 'keys'));
     hits.forEach((h, i) => {

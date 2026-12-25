@@ -2,23 +2,30 @@
 <html lang="en" data-bb-rail="full" data-bb-chapter="developers" data-bb-root="../">
 <head>
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../img/favicon/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../img/favicon/favicon-16.png">
+<link rel="apple-touch-icon" href="../img/favicon/apple-touch-icon-180.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For developers, Cazyweb brand bible 2027</title>
 <meta name="description" content="Color, type, spacing and motion tokens for the Cazyweb website and app, with blocks to paste and files to download.">
-<link rel="icon" href="../img/logo/icon.svg" type="image/svg+xml">
+
+
+
+
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/ppneuemontreal-medium.woff2" crossorigin>
-<link rel="stylesheet" href="../assets/tokens.css?v=493c226f">
-<link rel="stylesheet" href="../bible.css?v=03ca6524">
-<script defer src="../bible.js?v=aa6db6cd"></script>
+<link rel="stylesheet" href="../assets/tokens.css?v=e219b57a">
+<link rel="stylesheet" href="../bible.css?v=91c84ab2">
+<script defer src="../bible.js?v=d3c9f719"></script>
 <style>
 .bb-dev-two { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; }
 .bb-dev-live { display: grid; place-items: center; padding: 32px 24px; border: 1px solid var(--cw-line); border-radius: 12px; background: var(--cw-graphite); }
 .bb-dev-card { width: 100%; max-width: 280px; padding: 20px; border: 1px solid var(--cw-line); border-radius: var(--cw-r-container); background: var(--cw-panel); color: var(--cw-white); }
 .bb-dev-card__t { margin: 0; font: 500 18px/24px var(--cw-font); }
 .bb-dev-card__s { margin: 4px 0 0; color: var(--cw-silver); font: 400 16px/24px var(--cw-font); }
-.bb-dev-card--hard { border-color: #252A31; background: #15181D; color: #FFFFFF; }
-.bb-dev-card--hard .bb-dev-card__s { color: #C9CED6; }
+.bb-dev-card--hard { border-color: #2B3139; background: #0D0F12; color: #FFFFFF; }
+.bb-dev-card--hard .bb-dev-card__s { color: #D3D8DF; }
 .bb-dev-stage { background: var(--cw-graphite); border-color: var(--cw-line); }
 .bb-dev-gap + .bb-dev-gap { margin-top: 72px; }
 .bb-type { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 4fr); gap: 16px 56px; align-items: end; padding-block: 36px; border-top: 1px solid var(--bb-hair); }
@@ -68,17 +75,21 @@
 .bb-dev-pic { display: block; width: 192px; height: 108px; object-fit: cover; border-radius: 8px; }
 .bb-dev-plate { display: grid; place-items: center; width: 192px; height: 84px; border: 1px solid var(--bb-hair); border-radius: 8px; }
 .bb-dev-plate--dark { background: #0D0F12; }
-.bb-dev-plate--light { background: #F4F5F7; }
+.bb-dev-plate--light { background: #FFFFFF; }
 .bb-dev-logo { display: block; width: 116px; height: auto; fill: currentColor; }
 .bb-dev-logo--icon { width: 40px; }
 .bb-dev-file { position: relative; display: flex; align-items: center; gap: 8px; width: fit-content; min-height: 28px; border-radius: 4px; color: var(--bb-ink); font: 400 14px/20px var(--bb-mono); text-decoration: none; }
 .bb-dev-file .bb-i { width: 16px; height: 16px; color: var(--bb-ink-3); transition: color var(--bb-fast) var(--bb-out); }
 .bb-dev-file:focus-visible { outline: none; box-shadow: var(--bb-focus); }
+.bb-dev-icon { max-width: 42em; margin: 0 0 32px; } .bb-dev-icon:last-child { margin: 24px 0 0; }
+.bb-dev-icons { display: block; width: 100%; height: auto; margin-bottom: 24px; border: 1px solid var(--bb-hair); border-radius: 12px; }
+.bb-dev-icons--sizes { margin-bottom: 40px; padding: 16px 24px; }
+#icon .bb-dev-line { margin-top: 0; }
 .bb-dev-name { display: block; margin-bottom: 4px; font-weight: 500; }
 .bb-dev-line { display: block; min-height: 28px; line-height: 28px; white-space: nowrap; }
 .bb-dev-line:first-child { margin-top: 28px; }
 .bb-dev-win { margin: 0; padding: 6px 12px; border-radius: 8px; background: var(--cw-win-tint); color: var(--cw-win-ink); font: 500 18px/24px var(--cw-font); }
-.bb-dev-green { padding: 12px 20px; border-radius: 8px; background: var(--cw-win); color: #000000; font: 500 16px/20px var(--cw-font); }
+.bb-dev-green { padding: 12px 20px; border-radius: 8px; background: var(--cw-win); color: var(--cw-on-win); font: 500 16px/20px var(--cw-font); }
 .bb-dev-mark { display: block; width: 200px; height: 40px; fill: currentColor; }
 .bb-dev-mark--bad { width: 116px; height: 72px; }
 .bb-dev-never { padding: 18px 0; border-top: 1px solid var(--bb-hair); font-size: 20px; line-height: 28px; }
@@ -92,6 +103,7 @@
   .bb-move__play { grid-column: 1 / -1; }
   .bb-move__val { grid-column: 2; grid-row: 2; } .bb-move__name { grid-column: 1; grid-row: 2; }
   .bb-ease { grid-template-columns: 80px minmax(0, 1fr); gap: 20px; } .bb-ease__plot { width: 80px; height: 80px; }
+  .bb-dev-icons { height: 60px; object-fit: cover; object-position: 34% 0; } .bb-dev-icons--sizes { width: 760px; height: auto; }
   .bb-dev-thumb { width: auto; } .bb-dev-file { min-height: 44px; }
   .bb-dev-pic, .bb-dev-plate { width: 100%; height: auto; aspect-ratio: 16 / 9; margin-bottom: 12px; } .bb-dev-plate { aspect-ratio: 3 / 1; }
   .bb-dev-line, .bb-dev-line:first-child { margin: 0; min-height: 0; line-height: 22px; }
@@ -115,12 +127,12 @@
 </svg>
 <div class="bb-rail" id="bb-rail">
   <script>
-  /* Runs before the first paint: the saved theme on full pages, and no rail inside a frame or at ?bar=off. */
+  /* Runs before the first paint: the saved theme on the App chapter, the only one with two modes, and no rail inside a frame or at ?bar=off. */
   (function (h, w) {
     var q = new URLSearchParams(w.location.search), t = q.get('bb-theme'), framed = true;
     try { framed = w.self !== w.top; } catch (e) {}
     if (framed || q.get('bar') === 'off') h.classList.add('bb-bare');
-    if (h.getAttribute('data-bb-rail') === 'slim' || h.getAttribute('data-bb-theme') === 'host') return;
+    if (h.getAttribute('data-bb-chapter') !== 'app' || h.getAttribute('data-bb-rail') === 'slim') return;
     try { t = t || w.localStorage.getItem('bb-theme'); } catch (e) {}
     if (t === 'light') h.classList.add('cw-light', 'bb-light');
   })(document.documentElement, window);
@@ -147,7 +159,7 @@
   <div class="bb-bar">
     <a class="bb-bar__logo" data-bb-href="" aria-label="Cazyweb brand bible, home"><svg class="bb-bar__word" viewBox="0 0 1020 204" aria-hidden="true"><use href="#bb-logo"/></svg><svg class="bb-bar__mark" viewBox="0 0 206 191" aria-hidden="true"><use href="#bb-mark"/></svg></a>
     <a class="bb-bar__back" data-bb-href=""><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-left"/></svg><span>Back<span class="bb-bar__backword"> to the bible</span></span></a>
-    <span class="bb-bar__mid"><button class="bb-bar__name" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="bb-sheet"><span class="bb-bar__label">Chapters</span><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-down"/></svg></button><span class="bb-bar__note" hidden>Shown in dark</span></span>
+    <span class="bb-bar__mid"><button class="bb-bar__name" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="bb-sheet"><span class="bb-bar__label">Chapters</span><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-down"/></svg></button></span>
     <a class="bb-bar__open" target="_blank" rel="noopener"><span class="bb-bar__openword">Open full page</span><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-open"/></svg></a>
     <span class="bb-bar__track" aria-hidden="true"><i class="bb-bar__line"></i></span>
   </div>
@@ -175,12 +187,12 @@
   border: 1px solid var(--cw-line);
   border-radius: var(--cw-r-container);
   color: var(--cw-white);
-}</pre></div><div class="bb-dev-live"><div class="bb-dev-card"><p class="bb-dev-card__t">Sticky add-to-cart</p><p class="bb-dev-card__s">Live for 9 days</p></div></div></div></div></div>
+}</pre></div><div class="bb-dev-live"><div class="bb-dev-card"><p class="bb-dev-card__t">Add-to-cart button that stays in view</p><p class="bb-dev-card__s">DTC cookware brand</p></div></div></div></div></div>
 <div class="bb-rule">
 <div class="bb-rule__text"><h3 class="bb-h3">3. Turn a part light with one class</h3><p class="bb-p">Dark is the default. Everything inside <span class="bb-mono">cw-light</span> takes the light values. This is the same card again.</p></div>
 <div class="bb-rule__proof"><div class="bb-dev-two"><div class="bb-codebox"><div class="bb-codebox__bar"><span>page.html</span><button class="bb-codebox__btn" type="button" data-bb-copy-block><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg>Copy</button></div><pre class="bb-code">&lt;section class=&quot;cw-light&quot;&gt;
   &lt;div class=&quot;card&quot;&gt;...&lt;/div&gt;
-&lt;/section&gt;</pre></div><div class="bb-dev-live cw-light"><div class="bb-dev-card"><p class="bb-dev-card__t">Sticky add-to-cart</p><p class="bb-dev-card__s">Live for 9 days</p></div></div></div></div></div>
+&lt;/section&gt;</pre></div><div class="bb-dev-live cw-light"><div class="bb-dev-card"><p class="bb-dev-card__t">Add-to-cart button that stays in view</p><p class="bb-dev-card__s">DTC cookware brand</p></div></div></div></div></div>
 </div></section>
 
 <section class="bb-sec" id="color" data-bb-section="Color"><div class="bb-wrap">
@@ -188,44 +200,47 @@
 
 <table class="bb-tok">
 <caption class="bb-tok__cap">Grounds and lines</caption>
-<thead class="bb-tok__top"><tr class="bb-tok__head"><th class="bb-tok__h" scope="col">Token and where it goes</th><th class="bb-tok__h" scope="col" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43">Dark</th><th class="bb-tok__h" scope="col" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4">Light</th></tr></thead>
+<thead class="bb-tok__top"><tr class="bb-tok__head"><th class="bb-tok__h" scope="col">Token and where it goes</th><th class="bb-tok__h" scope="col" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D">Dark</th><th class="bb-tok__h" scope="col" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E">Light</th></tr></thead>
 <tbody class="bb-tok__body">
-<tr class="bb-tok__r" data-token="--cw-graphite"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-graphite)">--cw-graphite<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">The page itself</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#0D0F12"></i><button class="bb-copy" type="button" data-bb-copy="#0D0F12">#0D0F12<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-graphite">19.1</b> with main text</span></td><td class="bb-tok__cell" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#F4F5F7"></i><button class="bb-copy" type="button" data-bb-copy="#F4F5F7">#F4F5F7<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-graphite">17.5</b> with main text</span></td></tr>
-<tr class="bb-tok__r" data-token="--cw-panel"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-panel)">--cw-panel<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Cards and panels</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#15181D"></i><button class="bb-copy" type="button" data-bb-copy="#15181D">#15181D<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-panel">17.7</b> with main text</span></td><td class="bb-tok__cell" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#FFFFFF"></i><button class="bb-copy" type="button" data-bb-copy="#FFFFFF">#FFFFFF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-panel">19.1</b> with main text</span></td></tr>
-<tr class="bb-tok__r" data-token="--cw-panel-2"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-panel-2)">--cw-panel-2<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">A hovered or selected row</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#1B1F25"></i><button class="bb-copy" type="button" data-bb-copy="#1B1F25">#1B1F25<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-panel-2">16.5</b> with main text</span></td><td class="bb-tok__cell" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#ECEEF1"></i><button class="bb-copy" type="button" data-bb-copy="#ECEEF1">#ECEEF1<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-panel-2">16.5</b> with main text</span></td></tr>
-<tr class="bb-tok__r" data-token="--cw-workspace"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-workspace)">--cw-workspace<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">The app work area, behind the cards</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#0D0F12"></i><button class="bb-copy" type="button" data-bb-copy="#0D0F12">#0D0F12<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-workspace">19.1</b> with main text</span></td><td class="bb-tok__cell" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#FFFFFF"></i><button class="bb-copy" type="button" data-bb-copy="#FFFFFF">#FFFFFF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-workspace">19.1</b> with main text</span></td></tr>
-<tr class="bb-tok__r" data-token="--cw-line"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-line)">--cw-line<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Hairlines between things</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#252A31"></i><button class="bb-copy" type="button" data-bb-copy="#252A31">#252A31<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-line" data-bg="--cw-graphite">1.3</b> on the page, never text</span></td><td class="bb-tok__cell" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#DFE3E8"></i><button class="bb-copy" type="button" data-bb-copy="#DFE3E8">#DFE3E8<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-line" data-bg="--cw-graphite">1.1</b> on the page, never text</span></td></tr>
-<tr class="bb-tok__r" data-token="--cw-line-2"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-line-2)">--cw-line-2<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Hairlines around quiet controls</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#343A43"></i><button class="bb-copy" type="button" data-bb-copy="#343A43">#343A43<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-line-2" data-bg="--cw-graphite">1.6</b> on the page, never text</span></td><td class="bb-tok__cell" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#C6CCD4"></i><button class="bb-copy" type="button" data-bb-copy="#C6CCD4">#C6CCD4<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-line-2" data-bg="--cw-graphite">1.4</b> on the page, never text</span></td></tr>
-<tr class="bb-tok__r" data-token="--cw-control-line"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-control-line)">--cw-control-line<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">The outline of a button or a field</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#59616D"></i><button class="bb-copy" type="button" data-bb-copy="#59616D">#59616D<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-control-line" data-bg="--cw-graphite">3.0</b> on the page<br><b data-fg="--cw-control-line" data-bg="--cw-panel">2.8</b> on a panel</span></td><td class="bb-tok__cell" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#7A828E"></i><button class="bb-copy" type="button" data-bb-copy="#7A828E">#7A828E<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-control-line" data-bg="--cw-graphite">3.5</b> on the page<br><b data-fg="--cw-control-line" data-bg="--cw-panel">3.8</b> on a panel</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-graphite"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-graphite)">--cw-graphite<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">The page itself</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#0D0F12"></i><button class="bb-copy" type="button" data-bb-copy="#0D0F12">#0D0F12<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-graphite">19.1</b> with main text</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#FFFFFF"></i><button class="bb-copy" type="button" data-bb-copy="#FFFFFF">#FFFFFF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-graphite">19.1</b> with main text</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-panel"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-panel)">--cw-panel<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Cards and panels</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#0D0F12"></i><button class="bb-copy" type="button" data-bb-copy="#0D0F12">#0D0F12<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-panel">19.1</b> with main text</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#FFFFFF"></i><button class="bb-copy" type="button" data-bb-copy="#FFFFFF">#FFFFFF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-panel">19.1</b> with main text</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-panel-2"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-panel-2)">--cw-panel-2<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">A hovered or selected row</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#22272E"></i><button class="bb-copy" type="button" data-bb-copy="#22272E">#22272E<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-panel-2">15.0</b> with main text</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#ECEEF1"></i><button class="bb-copy" type="button" data-bb-copy="#ECEEF1">#ECEEF1<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-panel-2">16.5</b> with main text</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-workspace"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-workspace)">--cw-workspace<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">The app work area, behind the cards</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#0D0F12"></i><button class="bb-copy" type="button" data-bb-copy="#0D0F12">#0D0F12<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-workspace">19.1</b> with main text</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#FFFFFF"></i><button class="bb-copy" type="button" data-bb-copy="#FFFFFF">#FFFFFF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-workspace">19.1</b> with main text</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-plate"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-plate)">--cw-plate<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">The one white plate on a screen and the main button, black in light</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#FFFFFF"></i><button class="bb-copy" type="button" data-bb-copy="#FFFFFF">#FFFFFF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-plate-ink" data-bg="--cw-plate">19.1</b> with its text<br><b data-fg="--cw-plate" data-bg="--cw-graphite">19.1</b> on the page</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#0D0F12"></i><button class="bb-copy" type="button" data-bb-copy="#0D0F12">#0D0F12<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-plate-ink" data-bg="--cw-plate">19.1</b> with its text<br><b data-fg="--cw-plate" data-bg="--cw-graphite">19.1</b> on the page</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-plate-ink"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-plate-ink)">--cw-plate-ink<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Main text on the plate, and the word on the main button</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#0D0F12"></i><button class="bb-copy" type="button" data-bb-copy="#0D0F12">#0D0F12<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-plate-ink" data-bg="--cw-plate">19.1</b> on the plate<br><b data-fg="--cw-plate-ink" data-bg="--cw-silver">13.3</b> on a hovered button</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#FFFFFF"></i><button class="bb-copy" type="button" data-bb-copy="#FFFFFF">#FFFFFF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-plate-ink" data-bg="--cw-plate">19.1</b> on the plate<br><b data-fg="--cw-plate-ink" data-bg="--cw-silver">11.1</b> on a hovered button</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-line"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-line)">--cw-line<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Hairlines between things</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#2B3139"></i><button class="bb-copy" type="button" data-bb-copy="#2B3139">#2B3139<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-line" data-bg="--cw-graphite">1.4</b> on the page, never text</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#D3D8DF"></i><button class="bb-copy" type="button" data-bb-copy="#D3D8DF">#D3D8DF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-line" data-bg="--cw-graphite">1.4</b> on the page, never text</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-line-2"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-line-2)">--cw-line-2<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Hairlines around quiet controls</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#59616D"></i><button class="bb-copy" type="button" data-bb-copy="#59616D">#59616D<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-line-2" data-bg="--cw-graphite">3.0</b> on the page, never text</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#7A828E"></i><button class="bb-copy" type="button" data-bb-copy="#7A828E">#7A828E<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-line-2" data-bg="--cw-graphite">3.8</b> on the page, never text</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-control-line"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-control-line)">--cw-control-line<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">The outline of a button or a field</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#747E8C"></i><button class="bb-copy" type="button" data-bb-copy="#747E8C">#747E8C<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-control-line" data-bg="--cw-graphite">4.6</b> on the page<br><b data-fg="--cw-control-line" data-bg="--cw-panel">4.6</b> on a panel</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#5C6470"></i><button class="bb-copy" type="button" data-bb-copy="#5C6470">#5C6470<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-control-line" data-bg="--cw-graphite">5.9</b> on the page<br><b data-fg="--cw-control-line" data-bg="--cw-panel">5.9</b> on a panel</span></td></tr>
 </tbody></table>
 <table class="bb-tok">
 <caption class="bb-tok__cap">Text</caption>
-<thead class="bb-tok__top"><tr class="bb-tok__head"><th class="bb-tok__h" scope="col">Token and where it goes</th><th class="bb-tok__h" scope="col" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43">Dark</th><th class="bb-tok__h" scope="col" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4">Light</th></tr></thead>
+<thead class="bb-tok__top"><tr class="bb-tok__head"><th class="bb-tok__h" scope="col">Token and where it goes</th><th class="bb-tok__h" scope="col" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D">Dark</th><th class="bb-tok__h" scope="col" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E">Light</th></tr></thead>
 <tbody class="bb-tok__body">
-<tr class="bb-tok__r" data-token="--cw-white"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-white)">--cw-white<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Headings and main text</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#FFFFFF"></i><button class="bb-copy" type="button" data-bb-copy="#FFFFFF">#FFFFFF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-graphite">19.1</b> on the page<br><b data-fg="--cw-white" data-bg="--cw-panel">17.7</b> on a panel<br><b data-fg="--cw-white" data-bg="--cw-panel-2">16.5</b> on a chosen row</span></td><td class="bb-tok__cell" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#0D0F12"></i><button class="bb-copy" type="button" data-bb-copy="#0D0F12">#0D0F12<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-graphite">17.5</b> on the page<br><b data-fg="--cw-white" data-bg="--cw-panel">19.1</b> on a panel<br><b data-fg="--cw-white" data-bg="--cw-panel-2">16.5</b> on a chosen row</span></td></tr>
-<tr class="bb-tok__r" data-token="--cw-silver"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-silver)">--cw-silver<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Supporting text</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#C9CED6"></i><button class="bb-copy" type="button" data-bb-copy="#C9CED6">#C9CED6<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-silver" data-bg="--cw-graphite">12.1</b> on the page<br><b data-fg="--cw-silver" data-bg="--cw-panel">11.2</b> on a panel<br><b data-fg="--cw-silver" data-bg="--cw-panel-2">10.4</b> on a chosen row</span></td><td class="bb-tok__cell" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#4A515C"></i><button class="bb-copy" type="button" data-bb-copy="#4A515C">#4A515C<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-silver" data-bg="--cw-graphite">7.3</b> on the page<br><b data-fg="--cw-silver" data-bg="--cw-panel">8.0</b> on a panel<br><b data-fg="--cw-silver" data-bg="--cw-panel-2">6.8</b> on a chosen row</span></td></tr>
-<tr class="bb-tok__r" data-token="--cw-mist"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-mist)">--cw-mist<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Small notes and labels</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#8E96A3"></i><button class="bb-copy" type="button" data-bb-copy="#8E96A3">#8E96A3<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-mist" data-bg="--cw-graphite">6.4</b> on the page<br><b data-fg="--cw-mist" data-bg="--cw-panel">5.9</b> on a panel<br><b data-fg="--cw-mist" data-bg="--cw-panel-2">5.5</b> on a chosen row</span></td><td class="bb-tok__cell" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#5C6470"></i><button class="bb-copy" type="button" data-bb-copy="#5C6470">#5C6470<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-mist" data-bg="--cw-graphite">5.4</b> on the page<br><b data-fg="--cw-mist" data-bg="--cw-panel">5.9</b> on a panel<br><b data-fg="--cw-mist" data-bg="--cw-panel-2">5.1</b> on a chosen row</span></td></tr>
-<tr class="bb-tok__r" data-token="--cw-ink"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-ink)">--cw-ink<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Text on a white button, the same in both</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#0D0F12"></i><button class="bb-copy" type="button" data-bb-copy="#0D0F12">#0D0F12<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-ink" data-bg="--cw-white">19.1</b> on the button<br><b data-fg="--cw-ink" data-bg="--cw-silver">12.1</b> hovered</span></td><td class="bb-tok__cell" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#0D0F12"></i><button class="bb-copy" type="button" data-bb-copy="#0D0F12">#0D0F12<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-ink" data-bg="--cw-panel">19.1</b> on the button</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-white"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-white)">--cw-white<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Headings and main text</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#FFFFFF"></i><button class="bb-copy" type="button" data-bb-copy="#FFFFFF">#FFFFFF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-graphite">19.1</b> on the page<br><b data-fg="--cw-white" data-bg="--cw-panel">19.1</b> on a panel<br><b data-fg="--cw-white" data-bg="--cw-panel-2">15.0</b> on a chosen row</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#0D0F12"></i><button class="bb-copy" type="button" data-bb-copy="#0D0F12">#0D0F12<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-graphite">19.1</b> on the page<br><b data-fg="--cw-white" data-bg="--cw-panel">19.1</b> on a panel<br><b data-fg="--cw-white" data-bg="--cw-panel-2">16.5</b> on a chosen row</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-silver"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-silver)">--cw-silver<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Supporting text</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#D3D8DF"></i><button class="bb-copy" type="button" data-bb-copy="#D3D8DF">#D3D8DF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-silver" data-bg="--cw-graphite">13.3</b> on the page<br><b data-fg="--cw-silver" data-bg="--cw-panel">13.3</b> on a panel<br><b data-fg="--cw-silver" data-bg="--cw-panel-2">10.4</b> on a chosen row</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#363C45"></i><button class="bb-copy" type="button" data-bb-copy="#363C45">#363C45<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-silver" data-bg="--cw-graphite">11.1</b> on the page<br><b data-fg="--cw-silver" data-bg="--cw-panel">11.1</b> on a panel<br><b data-fg="--cw-silver" data-bg="--cw-panel-2">9.5</b> on a chosen row</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-mist"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-mist)">--cw-mist<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Small notes and labels</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#A0A8B4"></i><button class="bb-copy" type="button" data-bb-copy="#A0A8B4">#A0A8B4<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-mist" data-bg="--cw-graphite">8.0</b> on the page<br><b data-fg="--cw-mist" data-bg="--cw-panel">8.0</b> on a panel<br><b data-fg="--cw-mist" data-bg="--cw-panel-2">6.2</b> on a chosen row</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#535B66"></i><button class="bb-copy" type="button" data-bb-copy="#535B66">#535B66<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-mist" data-bg="--cw-graphite">6.8</b> on the page<br><b data-fg="--cw-mist" data-bg="--cw-panel">6.8</b> on a panel<br><b data-fg="--cw-mist" data-bg="--cw-panel-2">5.9</b> on a chosen row</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-ink"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-ink)">--cw-ink<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Text on a white button, the same in both</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#0D0F12"></i><button class="bb-copy" type="button" data-bb-copy="#0D0F12">#0D0F12<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-ink" data-bg="--cw-white">19.1</b> on the button<br><b data-fg="--cw-ink" data-bg="--cw-silver">13.3</b> hovered</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#0D0F12"></i><button class="bb-copy" type="button" data-bb-copy="#0D0F12">#0D0F12<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-ink" data-bg="--cw-panel">19.1</b> on the button</span></td></tr>
 </tbody></table>
 <table class="bb-tok">
 <caption class="bb-tok__cap">Blue</caption>
-<thead class="bb-tok__top"><tr class="bb-tok__head"><th class="bb-tok__h" scope="col">Token and where it goes</th><th class="bb-tok__h" scope="col" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43">Dark</th><th class="bb-tok__h" scope="col" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4">Light</th></tr></thead>
+<thead class="bb-tok__top"><tr class="bb-tok__head"><th class="bb-tok__h" scope="col">Token and where it goes</th><th class="bb-tok__h" scope="col" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D">Dark</th><th class="bb-tok__h" scope="col" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E">Light</th></tr></thead>
 <tbody class="bb-tok__body">
-<tr class="bb-tok__r" data-token="--cw-blue"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-blue)">--cw-blue<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">The line, focus, and the main button in the app</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#2E6BFF"></i><button class="bb-copy" type="button" data-bb-copy="#2E6BFF">#2E6BFF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-blue" data-bg="--cw-graphite">4.2</b> on the page<br><b data-fg="--cw-blue" data-bg="--cw-panel">3.9</b> on a panel</span></td><td class="bb-tok__cell" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#1F57E6"></i><button class="bb-copy" type="button" data-bb-copy="#1F57E6">#1F57E6<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-blue" data-bg="--cw-graphite">5.4</b> on the page<br><b data-fg="--cw-blue" data-bg="--cw-panel">5.8</b> on a panel</span></td></tr>
-<tr class="bb-tok__r" data-token="--cw-blue-hover"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-blue-hover)">--cw-blue-hover<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">The main button when hovered</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#245CE6"></i><button class="bb-copy" type="button" data-bb-copy="#245CE6">#245CE6<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-on-blue" data-bg="--cw-blue-hover">5.6</b> with button text</span></td><td class="bb-tok__cell" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#1846BF"></i><button class="bb-copy" type="button" data-bb-copy="#1846BF">#1846BF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-on-blue" data-bg="--cw-blue-hover">7.8</b> with button text</span></td></tr>
-<tr class="bb-tok__r" data-token="--cw-on-blue"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-on-blue)">--cw-on-blue<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Text on a blue button</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#FFFFFF"></i><button class="bb-copy" type="button" data-bb-copy="#FFFFFF">#FFFFFF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-on-blue" data-bg="--cw-blue">4.5</b> on the button<br><b data-fg="--cw-on-blue" data-bg="--cw-blue-hover">5.6</b> hovered</span></td><td class="bb-tok__cell" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#FFFFFF"></i><button class="bb-copy" type="button" data-bb-copy="#FFFFFF">#FFFFFF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-on-blue" data-bg="--cw-blue">5.8</b> on the button<br><b data-fg="--cw-on-blue" data-bg="--cw-blue-hover">7.8</b> hovered</span></td></tr>
-<tr class="bb-tok__r" data-token="--cw-blue-ink"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-blue-ink)">--cw-blue-ink<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Blue as small text: links, chosen labels</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#8FB0FF"></i><button class="bb-copy" type="button" data-bb-copy="#8FB0FF">#8FB0FF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-blue-ink" data-bg="--cw-graphite">8.9</b> on the page<br><b data-fg="--cw-blue-ink" data-bg="--cw-panel">8.3</b> on a panel<br><b data-fg="--cw-blue-ink" data-bg="--cw-panel-2">7.7</b> on a chosen row</span></td><td class="bb-tok__cell" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#1846BF"></i><button class="bb-copy" type="button" data-bb-copy="#1846BF">#1846BF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-blue-ink" data-bg="--cw-graphite">7.2</b> on the page<br><b data-fg="--cw-blue-ink" data-bg="--cw-panel">7.8</b> on a panel<br><b data-fg="--cw-blue-ink" data-bg="--cw-panel-2">6.7</b> on a chosen row</span></td></tr>
-<tr class="bb-tok__r" data-token="--cw-blue-tint"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-blue-tint)">--cw-blue-tint<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Behind the chosen row or tab</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#131C33"></i><button class="bb-copy" type="button" data-bb-copy="#131C33">#131C33<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-blue-tint">16.9</b> with main text</span></td><td class="bb-tok__cell" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#E6EDFF"></i><button class="bb-copy" type="button" data-bb-copy="#E6EDFF">#E6EDFF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-blue-tint">16.3</b> with main text</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-blue"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-blue)">--cw-blue<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">The line, focus and links</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#2E6BFF"></i><button class="bb-copy" type="button" data-bb-copy="#2E6BFF">#2E6BFF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-blue" data-bg="--cw-graphite">4.2</b> on the page<br><b data-fg="--cw-blue" data-bg="--cw-panel">4.2</b> on a panel</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#1F57E6"></i><button class="bb-copy" type="button" data-bb-copy="#1F57E6">#1F57E6<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-blue" data-bg="--cw-graphite">5.8</b> on the page<br><b data-fg="--cw-blue" data-bg="--cw-panel">5.8</b> on a panel</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-blue-hover"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-blue-hover)">--cw-blue-hover<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">A blue fill when hovered</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#245CE6"></i><button class="bb-copy" type="button" data-bb-copy="#245CE6">#245CE6<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-on-blue" data-bg="--cw-blue-hover">5.6</b> with its text</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#1846BF"></i><button class="bb-copy" type="button" data-bb-copy="#1846BF">#1846BF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-on-blue" data-bg="--cw-blue-hover">7.8</b> with its text</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-on-blue"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-on-blue)">--cw-on-blue<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Text on a blue fill</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#FFFFFF"></i><button class="bb-copy" type="button" data-bb-copy="#FFFFFF">#FFFFFF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-on-blue" data-bg="--cw-blue">4.5</b> on the blue<br><b data-fg="--cw-on-blue" data-bg="--cw-blue-hover">5.6</b> hovered</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#FFFFFF"></i><button class="bb-copy" type="button" data-bb-copy="#FFFFFF">#FFFFFF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-on-blue" data-bg="--cw-blue">5.8</b> on the blue<br><b data-fg="--cw-on-blue" data-bg="--cw-blue-hover">7.8</b> hovered</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-blue-ink"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-blue-ink)">--cw-blue-ink<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Blue as small text: links, chosen labels</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#8FB0FF"></i><button class="bb-copy" type="button" data-bb-copy="#8FB0FF">#8FB0FF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-blue-ink" data-bg="--cw-graphite">8.9</b> on the page<br><b data-fg="--cw-blue-ink" data-bg="--cw-panel">8.9</b> on a panel<br><b data-fg="--cw-blue-ink" data-bg="--cw-panel-2">7.0</b> on a chosen row</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#1846BF"></i><button class="bb-copy" type="button" data-bb-copy="#1846BF">#1846BF<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-blue-ink" data-bg="--cw-graphite">7.8</b> on the page<br><b data-fg="--cw-blue-ink" data-bg="--cw-panel">7.8</b> on a panel<br><b data-fg="--cw-blue-ink" data-bg="--cw-panel-2">6.7</b> on a chosen row</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-blue-tint"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-blue-tint)">--cw-blue-tint<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Behind the chosen row or tab</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#22272E"></i><button class="bb-copy" type="button" data-bb-copy="#22272E">#22272E<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-blue-tint">15.0</b> with main text</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#ECEEF1"></i><button class="bb-copy" type="button" data-bb-copy="#ECEEF1">#ECEEF1<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-white" data-bg="--cw-blue-tint">16.5</b> with main text</span></td></tr>
 </tbody></table>
 <table class="bb-tok">
 <caption class="bb-tok__cap">Results and states</caption>
-<thead class="bb-tok__top"><tr class="bb-tok__head"><th class="bb-tok__h" scope="col">Token and where it goes</th><th class="bb-tok__h" scope="col" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43">Dark</th><th class="bb-tok__h" scope="col" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4">Light</th></tr></thead>
+<thead class="bb-tok__top"><tr class="bb-tok__head"><th class="bb-tok__h" scope="col">Token and where it goes</th><th class="bb-tok__h" scope="col" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D">Dark</th><th class="bb-tok__h" scope="col" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E">Light</th></tr></thead>
 <tbody class="bb-tok__body">
-<tr class="bb-tok__r" data-token="--cw-win"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-win)">--cw-win<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">A test result as a shape: a bar, a dot</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#3DDC97"></i><button class="bb-copy" type="button" data-bb-copy="#3DDC97">#3DDC97<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-win" data-bg="--cw-graphite">10.8</b> on the page<br><b data-fg="--cw-win" data-bg="--cw-panel">10.0</b> on a panel</span></td><td class="bb-tok__cell" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#0B8A55"></i><button class="bb-copy" type="button" data-bb-copy="#0B8A55">#0B8A55<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-win" data-bg="--cw-graphite">4.0</b> on the page<br><b data-fg="--cw-win" data-bg="--cw-panel">4.3</b> on a panel</span></td></tr>
-<tr class="bb-tok__r" data-token="--cw-win-ink"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-win-ink)">--cw-win-ink<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">A test result as text</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#3DDC97"></i><button class="bb-copy" type="button" data-bb-copy="#3DDC97">#3DDC97<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-win-ink" data-bg="--cw-panel">10.0</b> on a panel<br><b data-fg="--cw-win-ink" data-bg="--cw-win-tint">9.0</b> on its tint</span></td><td class="bb-tok__cell" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#08704A"></i><button class="bb-copy" type="button" data-bb-copy="#08704A">#08704A<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-win-ink" data-bg="--cw-panel">6.1</b> on a panel<br><b data-fg="--cw-win-ink" data-bg="--cw-win-tint">5.3</b> on its tint</span></td></tr>
-<tr class="bb-tok__r" data-token="--cw-win-tint"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-win-tint)">--cw-win-tint<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Behind a result label</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#10261D"></i><button class="bb-copy" type="button" data-bb-copy="#10261D">#10261D<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-win-ink" data-bg="--cw-win-tint">9.0</b> with result text</span></td><td class="bb-tok__cell" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#E3F4EC"></i><button class="bb-copy" type="button" data-bb-copy="#E3F4EC">#E3F4EC<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-win-ink" data-bg="--cw-win-tint">5.3</b> with result text</span></td></tr>
-<tr class="bb-tok__r" data-token="--cw-warn"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-warn)">--cw-warn<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Something needs a look</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#F0B24A"></i><button class="bb-copy" type="button" data-bb-copy="#F0B24A">#F0B24A<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-warn" data-bg="--cw-graphite">10.2</b> on the page<br><b data-fg="--cw-warn" data-bg="--cw-panel">9.4</b> on a panel<br><b data-fg="--cw-warn" data-bg="--cw-panel-2">8.8</b> on a chosen row</span></td><td class="bb-tok__cell" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#9A6400"></i><button class="bb-copy" type="button" data-bb-copy="#9A6400">#9A6400<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-warn" data-bg="--cw-graphite">4.5</b> on the page<br><b data-fg="--cw-warn" data-bg="--cw-panel">5.0</b> on a panel<br><b data-fg="--cw-warn" data-bg="--cw-panel-2">4.3</b> on a chosen row, too low for text</span></td></tr>
-<tr class="bb-tok__r" data-token="--cw-bad"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-bad)">--cw-bad<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">An error, or a test that lost</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#C9CED6;--bb-g-line:#252A31;--bb-g-edge:#343A43" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#FF6B6B"></i><button class="bb-copy" type="button" data-bb-copy="#FF6B6B">#FF6B6B<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-bad" data-bg="--cw-graphite">6.9</b> on the page<br><b data-fg="--cw-bad" data-bg="--cw-panel">6.4</b> on a panel<br><b data-fg="--cw-bad" data-bg="--cw-panel-2">5.9</b> on a chosen row</span></td><td class="bb-tok__cell" style="--bb-g:#F4F5F7;--bb-g-ink:#0D0F12;--bb-g-ink-2:#4A515C;--bb-g-line:#DFE3E8;--bb-g-edge:#C6CCD4" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#C7343A"></i><button class="bb-copy" type="button" data-bb-copy="#C7343A">#C7343A<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-bad" data-bg="--cw-graphite">4.8</b> on the page<br><b data-fg="--cw-bad" data-bg="--cw-panel">5.2</b> on a panel<br><b data-fg="--cw-bad" data-bg="--cw-panel-2">4.5</b> on a chosen row</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-win"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-win)">--cw-win<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">A fill under a dark word: the Winner label</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#3DDC97"></i><button class="bb-copy" type="button" data-bb-copy="#3DDC97">#3DDC97<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-on-win" data-bg="--cw-win">10.8</b> with its dark word<br><b data-fg="--cw-win" data-bg="--cw-panel">10.8</b> alone on a panel</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#3DDC97"></i><button class="bb-copy" type="button" data-bb-copy="#3DDC97">#3DDC97<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-on-win" data-bg="--cw-win">10.8</b> with its dark word<br><b data-fg="--cw-win" data-bg="--cw-panel">1.7</b> alone on a panel, too pale for a thin shape</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-on-win"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-on-win)">--cw-on-win<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">The word on a green fill, the same in both</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#0D0F12"></i><button class="bb-copy" type="button" data-bb-copy="#0D0F12">#0D0F12<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-on-win" data-bg="--cw-win">10.8</b> on the green</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#0D0F12"></i><button class="bb-copy" type="button" data-bb-copy="#0D0F12">#0D0F12<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-on-win" data-bg="--cw-win">10.8</b> on the green</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-win-ink"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-win-ink)">--cw-win-ink<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Green text, and thin shapes: a line, a dot, a bar</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#3DDC97"></i><button class="bb-copy" type="button" data-bb-copy="#3DDC97">#3DDC97<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-win-ink" data-bg="--cw-graphite">10.8</b> on the page<br><b data-fg="--cw-win-ink" data-bg="--cw-panel">10.8</b> on a panel<br><b data-fg="--cw-win-ink" data-bg="--cw-win-tint">9.0</b> on its tint</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#08704A"></i><button class="bb-copy" type="button" data-bb-copy="#08704A">#08704A<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-win-ink" data-bg="--cw-graphite">6.1</b> on the page<br><b data-fg="--cw-win-ink" data-bg="--cw-panel">6.1</b> on a panel<br><b data-fg="--cw-win-ink" data-bg="--cw-win-tint">5.3</b> on its tint</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-win-tint"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-win-tint)">--cw-win-tint<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Behind a result label</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#10261D"></i><button class="bb-copy" type="button" data-bb-copy="#10261D">#10261D<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-win-ink" data-bg="--cw-win-tint">9.0</b> with result text</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#E3F4EC"></i><button class="bb-copy" type="button" data-bb-copy="#E3F4EC">#E3F4EC<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-win-ink" data-bg="--cw-win-tint">5.3</b> with result text</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-warn"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-warn)">--cw-warn<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">Something needs a look</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#F0B24A"></i><button class="bb-copy" type="button" data-bb-copy="#F0B24A">#F0B24A<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-warn" data-bg="--cw-graphite">10.2</b> on the page<br><b data-fg="--cw-warn" data-bg="--cw-panel">10.2</b> on a panel<br><b data-fg="--cw-warn" data-bg="--cw-panel-2">7.9</b> on a chosen row</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#9A6400"></i><button class="bb-copy" type="button" data-bb-copy="#9A6400">#9A6400<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-warn" data-bg="--cw-graphite">5.0</b> on the page<br><b data-fg="--cw-warn" data-bg="--cw-panel">5.0</b> on a panel<br><b data-fg="--cw-warn" data-bg="--cw-panel-2">4.3</b> on a chosen row, too low for text</span></td></tr>
+<tr class="bb-tok__r" data-token="--cw-bad"><th class="bb-tok__name" scope="row"><button class="bb-copy" type="button" data-bb-copy="var(--cw-bad)">--cw-bad<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-tok__use">An error, or a test that lost</span></th><td class="bb-tok__cell" style="--bb-g:#0D0F12;--bb-g-ink:#FFFFFF;--bb-g-ink-2:#D3D8DF;--bb-g-line:#2B3139;--bb-g-edge:#59616D" data-theme-cell="dark"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#FF7B7B"></i><button class="bb-copy" type="button" data-bb-copy="#FF7B7B">#FF7B7B<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-bad" data-bg="--cw-graphite">7.6</b> on the page<br><b data-fg="--cw-bad" data-bg="--cw-panel">7.6</b> on a panel<br><b data-fg="--cw-bad" data-bg="--cw-panel-2">5.9</b> on a chosen row</span></td><td class="bb-tok__cell" style="--bb-g:#FFFFFF;--bb-g-ink:#0D0F12;--bb-g-ink-2:#363C45;--bb-g-line:#D3D8DF;--bb-g-edge:#7A828E" data-theme-cell="light"><span class="bb-tok__chip"><i class="bb-tok__sw" style="background:#B3232A"></i><button class="bb-copy" type="button" data-bb-copy="#B3232A">#B3232A<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span><span class="bb-tok__say"><b data-fg="--cw-bad" data-bg="--cw-graphite">6.5</b> on the page<br><b data-fg="--cw-bad" data-bg="--cw-panel">6.5</b> on a panel<br><b data-fg="--cw-bad" data-bg="--cw-panel-2">5.6</b> on a chosen row</span></td></tr>
 </tbody></table>
 
 </div></section>
@@ -233,12 +248,12 @@
 <section class="bb-sec" id="type" data-bb-section="Type"><div class="bb-wrap">
 <div class="bb-sec__head"><h2 class="bb-h2">One typeface, six styles</h2><p class="bb-lead">PP Neue Montreal in Book and Medium. Mono is for values and labels only. The samples below are set with the tokens, so they resize with your window.</p></div>
 
-<div class="bb-type" data-token="--cw-display"><p class="bb-type__live" style="font:var(--cw-display);letter-spacing:-0.02em">We grow your store.</p><div class="bb-type__spec"><p class="bb-type__name">Page heading</p><p class="bb-p bb-p--small">Medium 40 to 76 px, line height 1.04, tracking -0.02em</p><button class="bb-copy" type="button" data-bb-copy="var(--cw-display)">--cw-display<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-hidden" data-value>500 clamp(40px, 5.2vw, 76px)/1.04 var(--cw-font)</span></div></div>
-<div class="bb-type" data-token="--cw-h2"><p class="bb-type__live" style="font:var(--cw-h2);letter-spacing:-0.015em">Real results from live A/B tests</p><div class="bb-type__spec"><p class="bb-type__name">Section heading</p><p class="bb-p bb-p--small">Medium 30 to 48 px, line height 1.08, tracking -0.015em</p><button class="bb-copy" type="button" data-bb-copy="var(--cw-h2)">--cw-h2<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-hidden" data-value>500 clamp(30px, 3.4vw, 48px)/1.08 var(--cw-font)</span></div></div>
-<div class="bb-type" data-token="--cw-h3"><p class="bb-type__live" style="font:var(--cw-h3);letter-spacing:0">Sticky add-to-cart on product pages</p><div class="bb-type__spec"><p class="bb-type__name">Card heading</p><p class="bb-p bb-p--small">Medium 22 px, line height 1.25, tracking 0</p><button class="bb-copy" type="button" data-bb-copy="var(--cw-h3)">--cw-h3<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-hidden" data-value>500 22px/1.25 var(--cw-font)</span></div></div>
-<div class="bb-type" data-token="--cw-body"><p class="bb-type__live" style="font:var(--cw-body);letter-spacing:0">Every change runs as a controlled A/B test on your store. You see every test and its result.</p><div class="bb-type__spec"><p class="bb-type__name">Reading text</p><p class="bb-p bb-p--small">Book 18 px, line height 1.55, tracking 0</p><button class="bb-copy" type="button" data-bb-copy="var(--cw-body)">--cw-body<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-hidden" data-value>400 18px/1.55 var(--cw-font)</span></div></div>
-<div class="bb-type" data-token="--cw-small"><p class="bb-type__live" style="font:var(--cw-small);letter-spacing:0">Client name withheld. The figure is from a live A/B test.</p><div class="bb-type__spec"><p class="bb-type__name">Small text</p><p class="bb-p bb-p--small">Book 14 px, line height 1.5, tracking 0</p><button class="bb-copy" type="button" data-bb-copy="var(--cw-small)">--cw-small<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-hidden" data-value>400 14px/1.5 var(--cw-font)</span></div></div>
-<div class="bb-type" data-token="--cw-spec"><p class="bb-type__live" style="font:var(--cw-spec);letter-spacing:0.04em">91% significance, 14 days</p><div class="bb-type__spec"><p class="bb-type__name">Values and labels</p><p class="bb-p bb-p--small">Mono 12 px, line height 1.4, tracking 0.04em</p><button class="bb-copy" type="button" data-bb-copy="var(--cw-spec)">--cw-spec<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-hidden" data-value>400 12px/1.4 var(--cw-mono)</span></div></div>
+<div class="bb-type" data-token="--cw-display"><p class="bb-type__live" style="font:var(--cw-display);letter-spacing:-0.02em">Grow your store.</p><div class="bb-type__spec"><p class="bb-type__name">Page heading</p><p class="bb-p bb-p--small">Medium 40 to 76 px, line height 1.04, tracking -0.02em</p><button class="bb-copy" type="button" data-bb-copy="var(--cw-display)">--cw-display<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-hidden" data-value>500 clamp(40px, 5.2vw, 76px)/1.04 var(--cw-font)</span></div></div>
+<div class="bb-type" data-token="--cw-h2"><p class="bb-type__live" style="font:var(--cw-h2);letter-spacing:-0.015em">Four A/B test wins, with the numbers</p><div class="bb-type__spec"><p class="bb-type__name">Section heading</p><p class="bb-p bb-p--small">Medium 30 to 48 px, line height 1.08, tracking -0.015em</p><button class="bb-copy" type="button" data-bb-copy="var(--cw-h2)">--cw-h2<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-hidden" data-value>500 clamp(30px, 3.4vw, 48px)/1.08 var(--cw-font)</span></div></div>
+<div class="bb-type" data-token="--cw-h3"><p class="bb-type__live" style="font:var(--cw-h3);letter-spacing:0">Add-to-cart button that stays in view</p><div class="bb-type__spec"><p class="bb-type__name">Card heading</p><p class="bb-p bb-p--small">Medium 22 px, line height 1.25, tracking 0</p><button class="bb-copy" type="button" data-bb-copy="var(--cw-h3)">--cw-h3<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-hidden" data-value>500 22px/1.25 var(--cw-font)</span></div></div>
+<div class="bb-type" data-token="--cw-body"><p class="bb-type__live" style="font:var(--cw-body);letter-spacing:0">Every change runs as a controlled A/B test on your store. You see every test, including the ones that lose.</p><div class="bb-type__spec"><p class="bb-type__name">Reading text</p><p class="bb-p bb-p--small">Book 18 px, line height 1.55, tracking 0</p><button class="bb-copy" type="button" data-bb-copy="var(--cw-body)">--cw-body<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-hidden" data-value>400 18px/1.55 var(--cw-font)</span></div></div>
+<div class="bb-type" data-token="--cw-small"><p class="bb-type__live" style="font:var(--cw-small);letter-spacing:0">Each point is one test against the original page, measured with Intelligems.</p><div class="bb-type__spec"><p class="bb-type__name">Small text</p><p class="bb-p bb-p--small">Book 14 px, line height 1.5, tracking 0</p><button class="bb-copy" type="button" data-bb-copy="var(--cw-small)">--cw-small<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-hidden" data-value>400 14px/1.5 var(--cw-font)</span></div></div>
+<div class="bb-type" data-token="--cw-spec"><p class="bb-type__live" style="font:var(--cw-spec);letter-spacing:0.04em">91% significance</p><div class="bb-type__spec"><p class="bb-type__name">Values and labels</p><p class="bb-p bb-p--small">Mono 12 px, line height 1.4, tracking 0.04em</p><button class="bb-copy" type="button" data-bb-copy="var(--cw-spec)">--cw-spec<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-hidden" data-value>400 12px/1.4 var(--cw-mono)</span></div></div>
 <div class="bb-dev-gap" style="margin-top:0"><div class="bb-rule"><div class="bb-rule__text"><h3 class="bb-h3">Two families</h3><p class="bb-p">The token file names the brand font and looks for its files in the <span class="bb-mono">fonts</span> folder beside it. Mono is whatever the reader’s computer has.</p></div><div class="bb-rule__proof"><ul class="bb-list bb-dev-families">
 <li class="bb-family" data-token="--cw-font"><button class="bb-copy" type="button" data-bb-copy="var(--cw-font)">--cw-font<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><p class="bb-family__val" style="font-family:var(--cw-font)" data-value>'PP Neue Montreal', 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif</p><p class="bb-p bb-p--small">Everything a person reads</p></li>
 <li class="bb-family" data-token="--cw-mono"><button class="bb-copy" type="button" data-bb-copy="var(--cw-mono)">--cw-mono<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><p class="bb-family__val" style="font-family:var(--cw-mono)" data-value>ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace</p><p class="bb-p bb-p--small">Values, code and labels</p></li>
@@ -263,7 +278,7 @@
 </ul></div></div><div class="bb-rule"><div class="bb-rule__text"><h3 class="bb-h3">Lines</h3><p class="bb-p">A line is one pixel. The blue line is two, and there is one per section at most.</p></div><div class="bb-rule__proof"><div class="bb-dev-lines">
 <div class="bb-dev-rule"><i class="bb-dev-rule__l" style="background:var(--cw-line)"></i><span class="bb-dev-rule__t"><span class="bb-mono">1px var(--cw-line)</span><span class="bb-p bb-p--small">Between things</span></span></div>
 <div class="bb-dev-rule"><i class="bb-dev-rule__l" style="background:var(--cw-line-2)"></i><span class="bb-dev-rule__t"><span class="bb-mono">1px var(--cw-line-2)</span><span class="bb-p bb-p--small">Around quiet controls</span></span></div>
-<div class="bb-dev-rule"><i class="bb-dev-rule__l bb-draw" style="height:2px;background:var(--cw-blue)"></i><span class="bb-dev-rule__t"><span class="bb-mono">2px var(--cw-blue)</span><span class="bb-p bb-p--small">The line that draws once</span></span></div></div></div></div><div class="bb-rule"><div class="bb-rule__text"><h3 class="bb-h3">The one shadow</h3><p class="bb-p">Menus and sheets only.</p></div><div class="bb-rule__proof"><div class="bb-dev-float"><div class="bb-dev-menu" aria-label="Sample menu" role="img"><div class="bb-dev-menu__i bb-dev-menu__i--on">Running</div><div class="bb-dev-menu__i">Finished</div><div class="bb-dev-menu__i">Drafts</div></div></div>
+<div class="bb-dev-rule"><i class="bb-dev-rule__l bb-draw" style="height:2px;background:var(--cw-blue)"></i><span class="bb-dev-rule__t"><span class="bb-mono">2px var(--cw-blue)</span><span class="bb-p bb-p--small">The blue line. On the homepage the scroll draws it</span></span></div></div></div></div><div class="bb-rule"><div class="bb-rule__text"><h3 class="bb-h3">The one shadow</h3><p class="bb-p">Menus and sheets only.</p></div><div class="bb-rule__proof"><div class="bb-dev-float"><div class="bb-dev-menu" aria-label="Sample menu" role="img"><div class="bb-dev-menu__i bb-dev-menu__i--on">Running</div><div class="bb-dev-menu__i">Finished</div><div class="bb-dev-menu__i">Drafts</div></div></div>
 <ul class="bb-specs"><li>
 <span data-token="--cw-overlay"><button class="bb-copy" type="button" data-bb-copy="var(--cw-overlay)">--cw-overlay<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button></span>
 </li><li>
@@ -279,7 +294,7 @@
 <li class="bb-move" data-token="--cw-dur-panel"><button class="bb-move__play" type="button" data-bb-play aria-label="Play 320ms"><span class="bb-move__track"><i class="bb-move__run" style="transition-duration:var(--cw-dur-panel);transition-timing-function:var(--cw-ease-out)"></i></span></button><span class="bb-move__val" data-value>320ms</span><span class="bb-move__name"><button class="bb-copy" type="button" data-bb-copy="var(--cw-dur-panel)">--cw-dur-panel<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-p bb-p--small">A sheet or menu opening, the wink</span></span></li>
 <li class="bb-move" data-token="--cw-dur-slow"><button class="bb-move__play" type="button" data-bb-play aria-label="Play 480ms"><span class="bb-move__track"><i class="bb-move__run" style="transition-duration:var(--cw-dur-slow);transition-timing-function:var(--cw-ease-out)"></i></span></button><span class="bb-move__val" data-value>480ms</span><span class="bb-move__name"><button class="bb-copy" type="button" data-bb-copy="var(--cw-dur-slow)">--cw-dur-slow<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-p bb-p--small">A picture or a chart changing</span></span></li>
 <li class="bb-move" data-token="--cw-dur-enter"><button class="bb-move__play" type="button" data-bb-play aria-label="Play 720ms"><span class="bb-move__track"><i class="bb-move__run" style="transition-duration:var(--cw-dur-enter);transition-timing-function:var(--cw-ease-out)"></i></span></button><span class="bb-move__val" data-value>720ms</span><span class="bb-move__name"><button class="bb-copy" type="button" data-bb-copy="var(--cw-dur-enter)">--cw-dur-enter<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-p bb-p--small">A heading settling in, once</span></span></li>
-<li class="bb-move" data-token="--cw-dur-draw"><button class="bb-move__play" type="button" data-bb-play aria-label="Play 1400ms"><span class="bb-move__track"><i class="bb-move__run" style="transition-duration:var(--cw-dur-draw);transition-timing-function:var(--cw-ease-draw)"></i></span></button><span class="bb-move__val" data-value>1400ms</span><span class="bb-move__name"><button class="bb-copy" type="button" data-bb-copy="var(--cw-dur-draw)">--cw-dur-draw<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-p bb-p--small">The blue line, once per section</span></span></li>
+<li class="bb-move" data-token="--cw-dur-draw"><button class="bb-move__play" type="button" data-bb-play aria-label="Play 1400ms"><span class="bb-move__track"><i class="bb-move__run" style="transition-duration:var(--cw-dur-draw);transition-timing-function:var(--cw-ease-draw)"></i></span></button><span class="bb-move__val" data-value>1400ms</span><span class="bb-move__name"><button class="bb-copy" type="button" data-bb-copy="var(--cw-dur-draw)">--cw-dur-draw<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-p bb-p--small">The rim light in the hero, once</span></span></li>
 <li class="bb-move" data-token="--cw-dur-sweep"><button class="bb-move__play" type="button" data-bb-play aria-label="Play 3200ms"><span class="bb-move__track"><i class="bb-move__run" style="transition-duration:var(--cw-dur-sweep);transition-timing-function:var(--cw-ease-draw)"></i></span></button><span class="bb-move__val" data-value>3200ms</span><span class="bb-move__name"><button class="bb-copy" type="button" data-bb-copy="var(--cw-dur-sweep)">--cw-dur-sweep<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><span class="bb-p bb-p--small">One pass of light, film and cover only</span></span></li>
 </ul><div class="bb-dev-gap" style="margin-top:56px"><div class="bb-rule"><div class="bb-rule__text"><h3 class="bb-h3">Two curves</h3><p class="bb-p">The first starts fast and lands softly. The second is even at both ends.</p></div><div class="bb-rule__proof"><ul class="bb-list bb-dev-eases">
 <li class="bb-ease" data-token="--cw-ease-out"><svg class="bb-ease__plot" viewBox="-2 -2 104 104" role="img" aria-label="The curve of ease-out"><path class="bb-ease__axis" d="M0 0V100H100"/><path class="bb-ease__curve" d="M0 100C20 20 20 0 100 0"/></svg><div><button class="bb-copy" type="button" data-bb-copy="var(--cw-ease-out)">--cw-ease-out<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-copy"/></svg></button><p class="bb-mono" data-value>cubic-bezier(0.2, 0.8, 0.2, 1)</p><p class="bb-p bb-p--small">Everything that enters, opens or answers</p></div></li>
@@ -302,37 +317,42 @@
 
 /* Light */
 :root, .glass-scope, .cw-light-surface {
-  --ui-bg: 244 245 247;  /* #F4F5F7 --cw-graphite */
+  --ui-bg: 255 255 255;  /* #FFFFFF --cw-graphite */
   --ui-surface: 255 255 255;  /* #FFFFFF --cw-panel */
   --ui-surface-2: 236 238 241;  /* #ECEEF1 --cw-panel-2 */
-  --ui-border: 223 227 232;  /* #DFE3E8 --cw-line */
+  --ui-border: 211 216 223;  /* #D3D8DF --cw-line */
   --ui-text: 13 15 18;  /* #0D0F12 --cw-white */
-  --ui-secondary: 74 81 92;  /* #4A515C --cw-silver */
-  --ui-tertiary: 92 100 112;  /* #5C6470 --cw-mist */
+  --ui-secondary: 54 60 69;  /* #363C45 --cw-silver */
+  --ui-tertiary: 83 91 102;  /* #535B66 --cw-mist */
   --ui-accent-fg: 255 255 255;  /* #FFFFFF --cw-on-blue */
   --ui-accent: 31 87 230;  /* #1F57E6 --cw-blue */
-  --ui-accent-soft: 230 237 255;  /* #E6EDFF --cw-blue-tint */
+  --ui-accent-soft: 236 238 241;  /* #ECEEF1 --cw-blue-tint */
   --ui-accent-strong: 24 70 191;  /* #1846BF --cw-blue-ink */
-  --ui-primary-bg: 31 87 230;  /* #1F57E6 --cw-blue */
-  --ui-primary-text: 255 255 255;  /* #FFFFFF --cw-on-blue */
-  --ui-active-bg: 230 237 255;  /* #E6EDFF --cw-blue-tint */
+  --ui-primary-bg: 13 15 18;  /* #0D0F12 --cw-plate */
+  --ui-primary-text: 255 255 255;  /* #FFFFFF --cw-plate-ink */
+  --ui-active-bg: 236 238 241;  /* #ECEEF1 --cw-blue-tint */
   --ui-active-text: 13 15 18;  /* #0D0F12 --cw-white */
-  --ui-success: 11 138 85;  /* #0B8A55 --cw-win */
+  --ui-success: 61 220 151;  /* #3DDC97 --cw-win */
   --ui-warn: 154 100 0;  /* #9A6400 --cw-warn */
-  --ui-danger: 199 52 58;  /* #C7343A --cw-bad */
-  --ui-ai-bg: 230 237 255;  /* #E6EDFF --cw-blue-tint */
+  --ui-danger: 179 35 42;  /* #B3232A --cw-bad */
+  --ui-ai-bg: 236 238 241;  /* #ECEEF1 --cw-blue-tint */
   --ui-ai-text: 13 15 18;  /* #0D0F12 --cw-white */
   --glass-bg: 255 255 255;  /* #FFFFFF --cw-panel */
-  --glass-border: 223 227 232;  /* #DFE3E8 --cw-line */
+  --glass-border: 211 216 223;  /* #D3D8DF --cw-line */
 
   /* New names, not in the app today */
   --ui-success-ink: 8 112 74;  /* #08704A --cw-win-ink */
   --ui-warn-ink: 154 100 0;  /* #9A6400 --cw-warn */
-  --ui-danger-ink: 199 52 58;  /* #C7343A --cw-bad */
+  --ui-danger-ink: 179 35 42;  /* #B3232A --cw-bad */
   --ui-success-tint: 227 244 236;  /* #E3F4EC --cw-win-tint */
-  --ui-border-strong: 198 204 212;  /* #C6CCD4 --cw-line-2 */
-  --ui-primary-hover: 24 70 191;  /* #1846BF --cw-blue-hover */
+  --ui-border-strong: 122 130 142;  /* #7A828E --cw-line-2 */
+  --ui-primary-hover: 54 60 69;  /* #363C45 --cw-silver */
+  --ui-accent-hover: 24 70 191;  /* #1846BF --cw-blue-hover */
   --ui-workspace: 255 255 255;  /* #FFFFFF --cw-workspace */
+
+  /* The plate: white on a dark screen, black on a light one */
+  --ui-plate: 13 15 18;  /* #0D0F12 --cw-plate */
+  --ui-plate-text: 255 255 255;  /* #FFFFFF --cw-plate-ink */
   --ui-focus: 0 0 0 2px #FFFFFF, 0 0 0 4px #1F57E6;
 
   /* Shape: cards are flat with a hairline, only menus and sheets float */
@@ -340,7 +360,7 @@
   --ui-r-card: 12px;
   --ui-r-pill: 999px;
   --ui-shadow: 0 0 #0000;
-  --ui-shadow-drop: 0 0 0 1px #DFE3E8, 0 16px 40px -12px rgb(13 15 18 / 0.18);
+  --ui-shadow-drop: 0 0 0 1px #7A828E, 0 16px 40px -12px rgb(13 15 18 / 0.18);
   --glass-shadow: 0 0 #0000;
 
   /* Glass off: the glass classes become solid panels */
@@ -357,36 +377,41 @@
 /* Dark */
 html.dark, html.dark .glass-scope {
   --ui-bg: 13 15 18;  /* #0D0F12 --cw-graphite */
-  --ui-surface: 21 24 29;  /* #15181D --cw-panel */
-  --ui-surface-2: 27 31 37;  /* #1B1F25 --cw-panel-2 */
-  --ui-border: 37 42 49;  /* #252A31 --cw-line */
+  --ui-surface: 13 15 18;  /* #0D0F12 --cw-panel */
+  --ui-surface-2: 34 39 46;  /* #22272E --cw-panel-2 */
+  --ui-border: 43 49 57;  /* #2B3139 --cw-line */
   --ui-text: 255 255 255;  /* #FFFFFF --cw-white */
-  --ui-secondary: 201 206 214;  /* #C9CED6 --cw-silver */
-  --ui-tertiary: 142 150 163;  /* #8E96A3 --cw-mist */
+  --ui-secondary: 211 216 223;  /* #D3D8DF --cw-silver */
+  --ui-tertiary: 160 168 180;  /* #A0A8B4 --cw-mist */
   --ui-accent-fg: 255 255 255;  /* #FFFFFF --cw-on-blue */
   --ui-accent: 46 107 255;  /* #2E6BFF --cw-blue */
-  --ui-accent-soft: 19 28 51;  /* #131C33 --cw-blue-tint */
+  --ui-accent-soft: 34 39 46;  /* #22272E --cw-blue-tint */
   --ui-accent-strong: 143 176 255;  /* #8FB0FF --cw-blue-ink */
-  --ui-primary-bg: 46 107 255;  /* #2E6BFF --cw-blue */
-  --ui-primary-text: 255 255 255;  /* #FFFFFF --cw-on-blue */
-  --ui-active-bg: 19 28 51;  /* #131C33 --cw-blue-tint */
+  --ui-primary-bg: 255 255 255;  /* #FFFFFF --cw-plate */
+  --ui-primary-text: 13 15 18;  /* #0D0F12 --cw-plate-ink */
+  --ui-active-bg: 34 39 46;  /* #22272E --cw-blue-tint */
   --ui-active-text: 255 255 255;  /* #FFFFFF --cw-white */
   --ui-success: 61 220 151;  /* #3DDC97 --cw-win */
   --ui-warn: 240 178 74;  /* #F0B24A --cw-warn */
-  --ui-danger: 255 107 107;  /* #FF6B6B --cw-bad */
-  --ui-ai-bg: 19 28 51;  /* #131C33 --cw-blue-tint */
+  --ui-danger: 255 123 123;  /* #FF7B7B --cw-bad */
+  --ui-ai-bg: 34 39 46;  /* #22272E --cw-blue-tint */
   --ui-ai-text: 255 255 255;  /* #FFFFFF --cw-white */
-  --glass-bg: 21 24 29;  /* #15181D --cw-panel */
-  --glass-border: 37 42 49;  /* #252A31 --cw-line */
+  --glass-bg: 13 15 18;  /* #0D0F12 --cw-panel */
+  --glass-border: 43 49 57;  /* #2B3139 --cw-line */
 
   /* New names, not in the app today */
   --ui-success-ink: 61 220 151;  /* #3DDC97 --cw-win-ink */
   --ui-warn-ink: 240 178 74;  /* #F0B24A --cw-warn */
-  --ui-danger-ink: 255 107 107;  /* #FF6B6B --cw-bad */
+  --ui-danger-ink: 255 123 123;  /* #FF7B7B --cw-bad */
   --ui-success-tint: 16 38 29;  /* #10261D --cw-win-tint */
-  --ui-border-strong: 52 58 67;  /* #343A43 --cw-line-2 */
-  --ui-primary-hover: 36 92 230;  /* #245CE6 --cw-blue-hover */
+  --ui-border-strong: 89 97 109;  /* #59616D --cw-line-2 */
+  --ui-primary-hover: 211 216 223;  /* #D3D8DF --cw-silver */
+  --ui-accent-hover: 36 92 230;  /* #245CE6 --cw-blue-hover */
   --ui-workspace: 13 15 18;  /* #0D0F12 --cw-workspace */
+
+  /* The plate: white on a dark screen, black on a light one */
+  --ui-plate: 255 255 255;  /* #FFFFFF --cw-plate */
+  --ui-plate-text: 13 15 18;  /* #0D0F12 --cw-plate-ink */
   --ui-focus: 0 0 0 2px #0D0F12, 0 0 0 4px #2E6BFF;
 
   /* Shape: cards are flat with a hairline, only menus and sheets float */
@@ -394,7 +419,7 @@ html.dark, html.dark .glass-scope {
   --ui-r-card: 12px;
   --ui-r-pill: 999px;
   --ui-shadow: 0 0 #0000;
-  --ui-shadow-drop: 0 0 0 1px #252A31, 0 16px 40px -12px rgb(0 0 0 / 0.6);
+  --ui-shadow-drop: 0 0 0 1px #59616D, 0 16px 40px -12px rgb(0 0 0 / 0.6);
   --glass-shadow: 0 0 #0000;
 
   /* Glass off: the glass classes become solid panels */
@@ -407,6 +432,88 @@ html.dark, html.dark .glass-scope {
   --glass-saturate: 1;
   --glass-sheen-a: 0;
 }
+
+/* The white plate (class ui-plate)
+   One per screen, for the one thing that matters now. None when nothing waits. At most two items on it.
+   Inside it every variable takes the other mode's value, so labels, lines, links and the main button turn by themselves.
+   While a dialog or a detail is open over it, add the class is-quiet: the plate goes back to a gray ground.
+   Put no element with the class glass-scope inside a plate. */
+.ui-plate { background: rgb(var(--ui-plate)); color: rgb(var(--ui-plate-text)); border-radius: 12px; }
+.ui-plate.is-quiet { background: rgb(var(--ui-surface-2)); color: rgb(var(--ui-text)); }
+
+/* On a light screen the plate is black and takes the dark values */
+.ui-plate:not(.is-quiet), html.dark .cw-light-surface .ui-plate:not(.is-quiet) {
+  --ui-bg: 13 15 18;  /* #0D0F12 --cw-graphite */
+  --ui-surface: 13 15 18;  /* #0D0F12 --cw-panel */
+  --ui-surface-2: 34 39 46;  /* #22272E --cw-panel-2 */
+  --ui-border: 43 49 57;  /* #2B3139 --cw-line */
+  --ui-text: 255 255 255;  /* #FFFFFF --cw-white */
+  --ui-secondary: 211 216 223;  /* #D3D8DF --cw-silver */
+  --ui-tertiary: 160 168 180;  /* #A0A8B4 --cw-mist */
+  --ui-accent-fg: 255 255 255;  /* #FFFFFF --cw-on-blue */
+  --ui-accent: 46 107 255;  /* #2E6BFF --cw-blue */
+  --ui-accent-soft: 34 39 46;  /* #22272E --cw-blue-tint */
+  --ui-accent-strong: 143 176 255;  /* #8FB0FF --cw-blue-ink */
+  --ui-primary-bg: 255 255 255;  /* #FFFFFF --cw-plate */
+  --ui-primary-text: 13 15 18;  /* #0D0F12 --cw-plate-ink */
+  --ui-active-bg: 34 39 46;  /* #22272E --cw-blue-tint */
+  --ui-active-text: 255 255 255;  /* #FFFFFF --cw-white */
+  --ui-success: 61 220 151;  /* #3DDC97 --cw-win */
+  --ui-warn: 240 178 74;  /* #F0B24A --cw-warn */
+  --ui-danger: 255 123 123;  /* #FF7B7B --cw-bad */
+  --ui-ai-bg: 34 39 46;  /* #22272E --cw-blue-tint */
+  --ui-ai-text: 255 255 255;  /* #FFFFFF --cw-white */
+  --glass-bg: 13 15 18;  /* #0D0F12 --cw-panel */
+  --glass-border: 43 49 57;  /* #2B3139 --cw-line */
+  --ui-success-ink: 61 220 151;  /* #3DDC97 --cw-win-ink */
+  --ui-warn-ink: 240 178 74;  /* #F0B24A --cw-warn */
+  --ui-danger-ink: 255 123 123;  /* #FF7B7B --cw-bad */
+  --ui-success-tint: 16 38 29;  /* #10261D --cw-win-tint */
+  --ui-border-strong: 89 97 109;  /* #59616D --cw-line-2 */
+  --ui-primary-hover: 211 216 223;  /* #D3D8DF --cw-silver */
+  --ui-accent-hover: 36 92 230;  /* #245CE6 --cw-blue-hover */
+  --ui-workspace: 13 15 18;  /* #0D0F12 --cw-workspace */
+  --ui-focus: 0 0 0 2px #0D0F12, 0 0 0 4px #2E6BFF;
+}
+
+/* On a dark screen the plate is white and takes the light values */
+html.dark .ui-plate:not(.is-quiet) {
+  --ui-bg: 255 255 255;  /* #FFFFFF --cw-graphite */
+  --ui-surface: 255 255 255;  /* #FFFFFF --cw-panel */
+  --ui-surface-2: 236 238 241;  /* #ECEEF1 --cw-panel-2 */
+  --ui-border: 211 216 223;  /* #D3D8DF --cw-line */
+  --ui-text: 13 15 18;  /* #0D0F12 --cw-white */
+  --ui-secondary: 54 60 69;  /* #363C45 --cw-silver */
+  --ui-tertiary: 83 91 102;  /* #535B66 --cw-mist */
+  --ui-accent-fg: 255 255 255;  /* #FFFFFF --cw-on-blue */
+  --ui-accent: 31 87 230;  /* #1F57E6 --cw-blue */
+  --ui-accent-soft: 236 238 241;  /* #ECEEF1 --cw-blue-tint */
+  --ui-accent-strong: 24 70 191;  /* #1846BF --cw-blue-ink */
+  --ui-primary-bg: 13 15 18;  /* #0D0F12 --cw-plate */
+  --ui-primary-text: 255 255 255;  /* #FFFFFF --cw-plate-ink */
+  --ui-active-bg: 236 238 241;  /* #ECEEF1 --cw-blue-tint */
+  --ui-active-text: 13 15 18;  /* #0D0F12 --cw-white */
+  --ui-success: 61 220 151;  /* #3DDC97 --cw-win */
+  --ui-warn: 154 100 0;  /* #9A6400 --cw-warn */
+  --ui-danger: 179 35 42;  /* #B3232A --cw-bad */
+  --ui-ai-bg: 236 238 241;  /* #ECEEF1 --cw-blue-tint */
+  --ui-ai-text: 13 15 18;  /* #0D0F12 --cw-white */
+  --glass-bg: 255 255 255;  /* #FFFFFF --cw-panel */
+  --glass-border: 211 216 223;  /* #D3D8DF --cw-line */
+  --ui-success-ink: 8 112 74;  /* #08704A --cw-win-ink */
+  --ui-warn-ink: 154 100 0;  /* #9A6400 --cw-warn */
+  --ui-danger-ink: 179 35 42;  /* #B3232A --cw-bad */
+  --ui-success-tint: 227 244 236;  /* #E3F4EC --cw-win-tint */
+  --ui-border-strong: 122 130 142;  /* #7A828E --cw-line-2 */
+  --ui-primary-hover: 54 60 69;  /* #363C45 --cw-silver */
+  --ui-accent-hover: 24 70 191;  /* #1846BF --cw-blue-hover */
+  --ui-workspace: 255 255 255;  /* #FFFFFF --cw-workspace */
+  --ui-focus: 0 0 0 2px #FFFFFF, 0 0 0 4px #1F57E6;
+}
+
+/* The main button: white with a dark word on a dark screen, black with a white word on a light screen and on a white plate. Blue is no longer the main button. */
+.glass-scope .ui-btn-primary { background: rgb(var(--ui-primary-bg)); color: rgb(var(--ui-primary-text)); }
+.glass-scope .ui-btn-primary:hover { background: rgb(var(--ui-primary-hover)); }
 
 /* Type and corners inside the app */
 .glass-scope { font-family: 'PP Neue Montreal', 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
@@ -421,7 +528,9 @@ html.dark, html.dark .glass-scope {
    3. Warning text in light needs the page, workspace or panel ground. On --ui-surface-2 it falls below AA.
    4. A report slide that is always light needs the class cw-light-surface on its own wrapper.
    5. Pale client brand colors lose contrast in dark mode. Test one client with a pale color.
-   6. Never reached by these variables: emails, the invoice button made on the server, the embed script, the installed app's theme color, chart colors. */
+   6. A main button that sets white text by hand (text-white) shows white on white in dark mode. Give it text-ui-primaryText. The replace list names the places.
+   7. Partner branding (lib/brandTheme.ts) sets --ui-primary-bg to a brand color. It has to set --ui-primary-text to 255 255 255 in the same place, or the word on that button turns dark.
+   8. Never reached by these variables: emails, the invoice button made on the server, the embed script, the installed app's theme color, chart colors. */
 </pre></div></div></div>
 <div class="bb-rule">
 <div class="bb-rule__text"><h3 class="bb-h3" id="paste-app-tailwind-theme">App Tailwind theme</h3><p class="bb-p">Merge it into <span class="bb-mono">theme.extend</span> in the app’s Tailwind config, in the same commit as the variables.</p></div>
@@ -444,23 +553,27 @@ export default {
           accent: 'rgb(var(--ui-accent) / &lt;alpha-value&gt;)',
           accentSoft: 'rgb(var(--ui-accent-soft) / &lt;alpha-value&gt;)',
           accentStrong: 'rgb(var(--ui-accent-strong) / &lt;alpha-value&gt;)',
+          accentHover: 'rgb(var(--ui-accent-hover) / &lt;alpha-value&gt;)',
           accentFg: 'rgb(var(--ui-accent-fg) / &lt;alpha-value&gt;)',
           primary: 'rgb(var(--ui-primary-bg) / &lt;alpha-value&gt;)',
           primaryHover: 'rgb(var(--ui-primary-hover) / &lt;alpha-value&gt;)',
           primaryText: 'rgb(var(--ui-primary-text) / &lt;alpha-value&gt;)',
           active: 'rgb(var(--ui-active-bg) / &lt;alpha-value&gt;)',
           activeText: 'rgb(var(--ui-active-text) / &lt;alpha-value&gt;)',
+          plate: 'rgb(var(--ui-plate) / &lt;alpha-value&gt;)',
+          plateText: 'rgb(var(--ui-plate-text) / &lt;alpha-value&gt;)',
           success: 'rgb(var(--ui-success) / &lt;alpha-value&gt;)',
           successTint: 'rgb(var(--ui-success-tint) / &lt;alpha-value&gt;)',
           warn: 'rgb(var(--ui-warn) / &lt;alpha-value&gt;)',
           danger: 'rgb(var(--ui-danger) / &lt;alpha-value&gt;)',
         },
+        // pm.accent stays blue on purpose: its buttons carry white text by hand. Main buttons move to ui.primary one by one, see replace-list.md.
         pm: {
           surface: 'rgb(var(--ui-surface) / &lt;alpha-value&gt;)',
           borderLight: 'rgb(var(--ui-border) / &lt;alpha-value&gt;)',
           textMuted: 'rgb(var(--ui-secondary) / &lt;alpha-value&gt;)',
-          accent: 'rgb(var(--ui-primary-bg) / &lt;alpha-value&gt;)',
-          accentHover: 'rgb(var(--ui-primary-hover) / &lt;alpha-value&gt;)',
+          accent: 'rgb(var(--ui-accent) / &lt;alpha-value&gt;)',
+          accentHover: 'rgb(var(--ui-accent-hover) / &lt;alpha-value&gt;)',
           accentSoft: 'rgb(var(--ui-accent-soft) / &lt;alpha-value&gt;)',
           warm: 'rgb(var(--ui-warn) / &lt;alpha-value&gt;)',
           rust: 'rgb(var(--ui-danger) / &lt;alpha-value&gt;)',
@@ -512,31 +625,36 @@ export default {
 :root {
   /* Ground and surfaces */
   --cw-graphite: #0D0F12;   /* page ground */
-  --cw-panel:    #15181D;   /* cards, panels */
-  --cw-panel-2:  #1B1F25;   /* hover, selected row */
-  --cw-line:     #252A31;   /* hairlines */
-  --cw-line-2:   #343A43;   /* control borders */
-  --cw-control-line: #59616D; /* outline of a secondary button or control, 3:1 on graphite */
+  --cw-panel:    #0D0F12;   /* cards, panels: as dark as the page, so space or a line sets them apart */
+  --cw-panel-2:  #22272E;   /* the one raised tone: hover, selected row, the phone bar */
+  --cw-line:     #2B3139;   /* hairlines */
+  --cw-line-2:   #59616D;   /* control borders */
+  --cw-control-line: #747E8C; /* outline of a secondary button or control, 4.6:1 on graphite */
+
+  /* The plate: the one surface that carries what matters now */
+  --cw-plate:     #FFFFFF;  /* one plate per screen, none when nothing waits; everything on it takes the values of the other register. */
+  --cw-plate-ink: #0D0F12;  /* main text on the plate; also the word on the main button, which is filled with the plate color. */
 
   /* Text */
   --cw-ink:      #0D0F12;   /* text on a white button; does not flip in the light register */
   --cw-white:    #FFFFFF;   /* primary text on dark */
-  --cw-silver:   #C9CED6;   /* secondary text on dark */
-  --cw-mist:     #8E96A3;   /* tertiary text and specs on dark */
+  --cw-silver:   #D3D8DF;   /* secondary text on dark */
+  --cw-mist:     #A0A8B4;   /* tertiary text and specs on dark */
 
   /* Accent and result */
-  --cw-blue:      #2E6BFF;  /* the line of light, links, focus, app main button */
+  --cw-blue:      #2E6BFF;  /* the line of light, the test line in a chart, links, focus; not the main button */
   --cw-blue-ink:  #8FB0FF;  /* blue as small text on dark */
-  --cw-blue-tint: #131C33;  /* selected ground on dark */
+  --cw-blue-tint: #22272E;  /* selected ground on dark: gray, the name stays */
   --cw-on-blue:    #FFFFFF; /* text on a blue fill, both registers */
-  --cw-blue-hover: #245CE6; /* main button hover */
+  --cw-blue-hover: #245CE6; /* hover of a blue fill */
   --cw-win:       #3DDC97;  /* results only */
   --cw-win-ink:   #3DDC97;  /* result as text */
+  --cw-on-win:    #0D0F12;  /* the word on a green fill, both registers (10.86 to 1) */
   --cw-win-tint:  #10261D;
   --cw-workspace: #0D0F12;  /* app work area behind cards */
-  --cw-overlay:   0 0 0 1px #252A31, 0 16px 40px -12px rgb(0 0 0 / 0.6); /* menus and sheets only */
+  --cw-overlay:   0 0 0 1px #59616D, 0 16px 40px -12px rgb(0 0 0 / 0.6); /* menus and sheets only; the ring is the strong line (--cw-line-2), as on the hub's detail in White stage, because a menu sits on a page as dark as itself */
   --cw-warn:      #F0B24A;
-  --cw-bad:       #FF6B6B;
+  --cw-bad:       #FF7B7B;
 
   /* Type */
   --cw-font: 'PP Neue Montreal', 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
@@ -560,7 +678,7 @@ export default {
   /* Website and film scale */
   --cw-dur-panel: 320ms;   /* menus, sheets, the wink */
   --cw-dur-enter: 720ms;   /* a section or headline settling in */
-  --cw-dur-draw:  1400ms;  /* the blue line drawing */
+  --cw-dur-draw:  1400ms;  /* the blue rim light coming on along the smile */
   --cw-dur-sweep: 3200ms;  /* one slow light sweep, film and cover only */
   --cw-stagger:   80ms;    /* between lines or cards in one reveal */
   --cw-hold-undo: 6000ms;  /* how long an undo stays offered; a wait, not a motion, so reduced motion leaves it alone */
@@ -572,27 +690,29 @@ export default {
 
 /* Light register: the white room */
 .cw-light {
-  --cw-graphite: #F4F5F7;
+  --cw-graphite: #FFFFFF;
   --cw-panel:    #FFFFFF;
   --cw-panel-2:  #ECEEF1;
-  --cw-line:     #DFE3E8;
-  --cw-line-2:   #C6CCD4;
-  --cw-control-line: #7A828E; /* 3:1 on the light ground */
+  --cw-line:     #D3D8DF;
+  --cw-line-2:   #7A828E;
+  --cw-control-line: #5C6470; /* 5.9:1 on the light ground */
+  --cw-plate:     #0D0F12;  /* the plate turns black on light. */
+  --cw-plate-ink: #FFFFFF;  /* main text on the black plate, and the word on the black main button. */
   --cw-white:    #0D0F12;   /* primary text on light */
-  --cw-silver:   #4A515C;   /* secondary text on light */
-  --cw-mist:     #5C6470;   /* tertiary text on light */
+  --cw-silver:   #363C45;   /* secondary text on light */
+  --cw-mist:     #535B66;   /* tertiary text on light */
   --cw-blue:      #1F57E6;
   --cw-blue-ink:  #1846BF;
-  --cw-blue-tint: #E6EDFF;
+  --cw-blue-tint: #ECEEF1;
   --cw-on-blue:    #FFFFFF;
   --cw-blue-hover: #1846BF;
-  --cw-win:       #0B8A55;
-  --cw-win-ink:   #08704A;  /* #0B8A55 fails as text on light (4.39) */
+  --cw-win:       #3DDC97;  /* the same bright green as on dark, and only as a fill under a dark word (--cw-on-win): the color tile, the Winner label. Owner's pick "D", 2026-12-25; the earlier mid green was muted and no label passed on it */
+  --cw-win-ink:   #08704A;  /* green as text and as every thin shape on light: the dot, the line, the bar (the bright green is too pale on white by itself) */
   --cw-win-tint:  #E3F4EC;
   --cw-workspace: #FFFFFF;
-  --cw-overlay:   0 0 0 1px #DFE3E8, 0 16px 40px -12px rgb(13 15 18 / 0.18);
+  --cw-overlay:   0 0 0 1px #7A828E, 0 16px 40px -12px rgb(13 15 18 / 0.18);
   --cw-warn:      #9A6400;
-  --cw-bad:       #C7343A;
+  --cw-bad:       #B3232A;
   --cw-focus: 0 0 0 2px #FFFFFF, 0 0 0 4px #1F57E6;
 }
 
@@ -610,7 +730,7 @@ export default {
   --cw-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --cw-dur-panel: 320ms;  /* menus, sheets, the wink */
   --cw-dur-enter: 720ms;  /* a section or headline settling in */
-  --cw-dur-draw: 1400ms;  /* the blue line drawing */
+  --cw-dur-draw: 1400ms;  /* the blue rim light coming on along the smile */
   --cw-dur-sweep: 3200ms;  /* one slow light sweep, film and cover only */
   --cw-stagger: 80ms;  /* between lines or cards in one reveal */
   --cw-hold-undo: 6000ms;  /* how long an undo stays offered; a wait, not a motion, so reduced motion leaves it alone */
@@ -637,13 +757,15 @@ export default {
 
 These places set a value by hand, so they keep today's look after the new variables are pasted. Counted on 2026-12-24. Test files are left out. Replace them component by component.
 
+The main button is no longer blue. It is white with a dark word in dark mode, and black with a white word in light mode. Blue stays for links, the focus ring and the test line in a chart.
+
 ## By kind
 
 | Kind | Places | Replace with |
 | --- | --- | --- |
 | Hex colors | 669 | By job: text to `text-ui-text` or `text-ui-secondary`, grounds to `bg-ui-bg` or `bg-ui-surface`, blue to `ui-accent`. In SVG and inline styles: `rgb(var(--ui-accent))` |
 | rgb and rgba values | 195 | `rgb(var(--ui-text) / 0.10)` and so on. Shadows to `shadow-ui-card` or `shadow-ui-dropdown` |
-| White and black classes | 2087 | `bg-white` to `bg-ui-surface`, `text-black` to `text-ui-text`. Scrims and text over a photo stay |
+| White and black classes | 2087 | `bg-white` to `bg-ui-surface`, `text-black` to `text-ui-text`, `text-white` on a main button to `text-ui-primaryText`. Never leave `bg-white` for emphasis: the one white area is `ui-plate`. Scrims and text over a photo stay |
 | Tailwind palette classes | 42 | Green and teal to `ui-success`, red to `ui-danger`, gray text to `ui-secondary`, gray border to `ui-border`, indigo to `ui-accent` |
 | Corner sizes | 654 | Controls to `rounded-btn` (8px), cards to `rounded-card` (12px), 999px to `rounded-pill` |
 | Font sizes | 2228 | 8 to 12.5px to `text-xs`, 13 to 15px to `text-sm`, 16 to 18px to `text-base` or `text-lg`, larger to the nearest heading step |
@@ -653,25 +775,32 @@ These places set a value by hand, so they keep today's look after the new variab
 
 | Today | Where | Replace with | New value, dark | New value, light |
 | --- | --- | --- | --- | --- |
-| `#4569E8` | Links, buttons, charts | `ui-accent` as a fill, `text-ui-accent` as text | `#2E6BFF`, text `#8FB0FF` | `#1F57E6`, text `#1846BF` |
+| `#4569E8` | Links and charts. For a main button see the main button row below | `ui-accent` as a fill, `text-ui-accent` as text | `#2E6BFF`, text `#8FB0FF` | `#1F57E6`, text `#1846BF` |
 | `#255BEC` | Glow and pulse of the assistant button, priority icon, notifications, default brand color | `rgb(var(--ui-accent))` | `#2E6BFF` | `#1F57E6` |
 | `#1F2533`, `#0a0a0a`, `#111111`, `#333` | Text set by hand | `text-ui-text` | `#FFFFFF` | `#0D0F12` |
-| `#6B7280` | Menu links on the website | `text-ui-secondary` | `#C9CED6` | `#4A515C` |
-| `#9ca3af` | Small gray text | `text-ui-tertiary` | `#8E96A3` | `#5C6470` |
-| `#2B3242` | Main button, dark bands | `bg-ui-primary` on a button, `bg-ui-bg` on a band | `#2E6BFF`, band `#0D0F12` | `#1F57E6`, band `#F4F5F7` |
-| `#C2D3F7`, `#324274` | Selected row and tab | `bg-ui-active` with `text-ui-activeText` | `#131C33` | `#E6EDFF` |
-| `#3FB27F` | Winning marks in notifications, reports and shared views | `ui-success` | `#3DDC97` | `#0B8A55` |
+| `#6B7280` | Menu links on the website | `text-ui-secondary` | `#D3D8DF` | `#363C45` |
+| `#9ca3af` | Small gray text | `text-ui-tertiary` | `#A0A8B4` | `#535B66` |
+| `#2B3242`, and `#4569E8` on a button | Main button, not blue anymore | `bg-ui-primary` with `text-ui-primaryText`, hover `bg-ui-primaryHover` | `#FFFFFF` with `#0D0F12`, hover `#D3D8DF` | `#0D0F12` with `#FFFFFF`, hover `#363C45` |
+| `#2B3242` on a band | Dark bands | `bg-ui-bg` | `#0D0F12` | `#FFFFFF` |
+| No value today | The one thing that waits, for example the tests that need a call | The class `ui-plate`, one per screen. `is-quiet` while a dialog is open over it | `#FFFFFF` with `#0D0F12` | `#0D0F12` with `#FFFFFF` |
+| `#C2D3F7`, `#324274` | Selected row and tab | `bg-ui-active` with `text-ui-activeText` | `#22272E` | `#ECEEF1` |
+| `#3FB27F` | Winning marks in notifications, reports and shared views | `ui-success` | `#3DDC97` | `#3DDC97` |
 | `#F6C74D`, `#EA8E21`, `#FF8B1A` | Warning | `ui-warn` | `#F0B24A` | `#9A6400` |
-| `#EA6E38`, `#E5484D`, `#FF6568`, `#FB2C36` | Error and danger | `ui-danger` | `#FF6B6B` | `#C7343A` |
+| `#EA6E38`, `#E5484D`, `#FF6568`, `#FB2C36` | Error and danger | `ui-danger` | `#FF7B7B` | `#B3232A` |
 | `rgba(31,37,51,.10)` and other card shadows | Cards and panels | `shadow-ui-card` | flat, with a hairline | flat, with a hairline |
 | `rounded-[20px]` to `rounded-[48px]` | Cards | `rounded-card` | 12px | 12px |
 | `rounded-[14px]`, `rounded-[16px]` | Controls | `rounded-btn` | 8px | 8px |
-| White at 40 or 50 percent | Labels and notes on dark bands | `text-ui-tertiary` | `#8E96A3` | `#5C6470` |
+| White at 40 or 50 percent | Labels and notes on dark bands | `text-ui-tertiary` | `#A0A8B4` | `#535B66` |
 
 ## By hand
 
 | Part | What to do |
 | --- | --- |
+| Main buttons with white text set by hand | Change `text-white` to `text-ui-primaryText` in the same commit as the variables, or the word is white on white in dark mode. Search for `bg-ui-primary` beside `text-white`. |
+| `bg-pm-accent`: `.pm-btn-primary` in `index.css`, the indicator in `components/SlidingTabs.tsx` | `pm-accent` stays blue, so nothing breaks on the day of the paste. Then move the button to `bg-ui-primary text-ui-primaryText`. The chosen tab is not a button: give it `bg-ui-active text-ui-activeText`. |
+| Partner branding, `lib/brandTheme.ts` | It sets `--ui-primary-bg` to a brand color. Add `--ui-primary-text:255 255 255!important` beside it, or the word on that button turns dark in dark mode. A brand color never fills the plate. |
+| Cards and panels | A panel now has the same color as the page. Keep its hairline (`border-ui-border`) or set it apart with space. Never bring back a lighter gray for it. |
+| Two white areas on one screen | Not allowed. Keep the plate on the one thing that waits and give the rest the plain ground. |
 | `.cw-aurora-dark`, 40 uses | It paints an old navy veil with blue glows and reads no variable. Give it a flat `rgb(var(--ui-bg))` ground. |
 | See through status pills | Warning and error text on a wash of its own color can fall below 4.5 to 1. Use a solid ground: `bg-ui-successTint` for a win, `bg-ui-surface` with a `border-ui-borderStrong` line for the other two. In light, keep warning text off `bg-ui-surface2`. |
 | Labels on see through fills | Measure them on the page. A tool that reads the variables alone measures them against the wrong ground. |
@@ -691,7 +820,7 @@ These places set a value by hand, so they keep today's look after the new variab
 <tr class="bb-table__r"><td class="bb-table__d bb-dev-thumb"><span class="bb-dev-plate bb-dev-plate--dark"><img class="bb-dev-logo" src="../img/logo/cazyweb-logo-white.svg" width="1020" height="204" alt="The Cazyweb logo" loading="lazy"></span></td><td class="bb-table__d bb-table__d--main"><a class="bb-dev-file" href="../img/logo/cazyweb-logo-white.svg" download>cazyweb-logo-white.svg<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-save"/></svg></a></td><td class="bb-table__d">On dark grounds</td><td class="bb-table__d bb-mono">SVG, any size</td></tr>
 <tr class="bb-table__r"><td class="bb-table__d bb-dev-thumb"><span class="bb-dev-plate bb-dev-plate--light"><img class="bb-dev-logo" src="../img/logo/cazyweb-logo-black.svg" width="1020" height="204" alt="The Cazyweb logo" loading="lazy"></span></td><td class="bb-table__d bb-table__d--main"><a class="bb-dev-file" href="../img/logo/cazyweb-logo-black.svg" download>cazyweb-logo-black.svg<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-save"/></svg></a></td><td class="bb-table__d">On light grounds</td><td class="bb-table__d bb-mono">SVG, any size</td></tr>
 <tr class="bb-table__r"><td class="bb-table__d bb-dev-thumb"><span class="bb-dev-plate bb-dev-plate--own"><svg class="bb-dev-logo" viewBox="0 0 1020 204" role="img" aria-label="The Cazyweb logo"><use href="#bb-logo"/></svg></span></td><td class="bb-table__d bb-table__d--main"><a class="bb-dev-file" href="../img/logo/cazyweb-logo.svg" download>cazyweb-logo.svg<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-save"/></svg></a></td><td class="bb-table__d">Inline in a page. It takes the text color around it</td><td class="bb-table__d bb-mono">SVG, any size</td></tr>
-<tr class="bb-table__r"><td class="bb-table__d bb-dev-thumb"><span class="bb-dev-plate bb-dev-plate--icon"><svg class="bb-dev-logo bb-dev-logo--icon" viewBox="0 0 206 191" role="img" aria-label="The Cazyweb mark"><use href="#bb-mark"/></svg></span></td><td class="bb-table__d bb-table__d--main"><a class="bb-dev-file" href="../img/logo/icon.svg" download>icon.svg<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-save"/></svg></a></td><td class="bb-table__d">Browser tab and app icon. It switches with the visitor’s theme</td><td class="bb-table__d bb-mono">SVG, any size</td></tr>
+<tr class="bb-table__r"><td class="bb-table__d bb-dev-thumb"><span class="bb-dev-plate bb-dev-plate--icon"><svg class="bb-dev-logo bb-dev-logo--icon" viewBox="0 0 206 191" role="img" aria-label="The Cazyweb mark"><use href="#bb-mark"/></svg></span></td><td class="bb-table__d bb-table__d--main"><a class="bb-dev-file" href="../img/logo/icon.svg" download>icon.svg<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-save"/></svg></a></td><td class="bb-table__d">The mark alone, where the whole logo does not fit. It switches with the visitor’s theme</td><td class="bb-table__d bb-mono">SVG, any size</td></tr>
 </tbody></table></div><div class="bb-dev-gap"><table class="bb-table bb-table--stack">
 <caption class="bb-table__cap">Chrome pictures</caption>
 <thead class="bb-table__head"><tr><th class="bb-table__h" scope="col">Picture</th><th class="bb-table__h" scope="col">File</th><th class="bb-table__h" scope="col">When to use it</th><th class="bb-table__h" scope="col">Size</th></tr></thead>
@@ -702,7 +831,20 @@ These places set a value by hand, so they keep today's look after the new variab
 <tr class="bb-table__r"><td class="bb-table__d bb-dev-thumb"><img class="bb-dev-pic" src="../img/smile-720.webp" width="720" height="720" alt="The smile in polished chrome" loading="lazy"></td><td class="bb-table__d bb-table__d--main"><span class="bb-dev-name">The smile</span><a class="bb-dev-file" href="../img/smile-2160.webp" download>smile-2160.webp<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-save"/></svg></a><a class="bb-dev-file" href="../img/smile-720.webp" download>smile-720.webp<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-save"/></svg></a></td><td class="bb-table__d">One shape on its own, for a post or a section</td><td class="bb-table__d bb-mono"><span class="bb-dev-line">2160 x 2160, 66 KB</span><span class="bb-dev-line">720 x 720, 14 KB</span></td></tr>
 <tr class="bb-table__r"><td class="bb-table__d bb-dev-thumb"><img class="bb-dev-pic" src="../img/sphere-720.webp" width="720" height="720" alt="The sphere in polished chrome" loading="lazy"></td><td class="bb-table__d bb-table__d--main"><span class="bb-dev-name">The sphere</span><a class="bb-dev-file" href="../img/sphere-2160.webp" download>sphere-2160.webp<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-save"/></svg></a><a class="bb-dev-file" href="../img/sphere-720.webp" download>sphere-720.webp<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-save"/></svg></a></td><td class="bb-table__d">One shape on its own, small</td><td class="bb-table__d bb-mono"><span class="bb-dev-line">2160 x 2160, 79 KB</span><span class="bb-dev-line">720 x 720, 12 KB</span></td></tr>
 <tr class="bb-table__r"><td class="bb-table__d bb-dev-thumb"><img class="bb-dev-pic" src="../img/dome-720.webp" width="720" height="720" alt="The dome in polished chrome" loading="lazy"></td><td class="bb-table__d bb-table__d--main"><span class="bb-dev-name">The dome</span><a class="bb-dev-file" href="../img/dome-2160.webp" download>dome-2160.webp<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-save"/></svg></a><a class="bb-dev-file" href="../img/dome-720.webp" download>dome-720.webp<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-save"/></svg></a></td><td class="bb-table__d">One shape on its own, for the wink</td><td class="bb-table__d bb-mono"><span class="bb-dev-line">2160 x 2160, 40 KB</span><span class="bb-dev-line">720 x 720, 7 KB</span></td></tr>
-</tbody></table></div>
+</tbody></table></div><div class="bb-dev-gap" id="icon"><h3 class="bb-table__cap">Icon and favicon</h3>
+<p class="bb-p bb-dev-icon">The size decides the version. At 16 px it is a flat white mark on graphite. From 32 to 64 px it is a simplified chrome face. Above 64 px it is the full chrome face. Never shrink the full face yourself. Use the file made for the size.</p>
+<img class="bb-dev-icons" src="../img/icon-tabs.webp" width="1312" height="164" alt="The simplified chrome face in a browser tab, on a dark browser and on a light one" loading="lazy">
+<div class="bb-scroll" tabindex="0" role="group" aria-label="The three versions at five sizes"><img class="bb-dev-icons bb-dev-icons--sizes" src="../img/icon-sizes.webp" width="1312" height="880" alt="The three versions at 16, 32, 48, 64 and 180 px on dark and light. The flat mark is used at 16 px, the simplified face at 32, 48 and 64 px, and the full face at 180 px" loading="lazy"></div>
+<table class="bb-table bb-table--stack">
+<thead class="bb-table__head"><tr><th class="bb-table__h" scope="col">Where it goes</th><th class="bb-table__h" scope="col">File</th><th class="bb-table__h" scope="col">Version</th></tr></thead>
+<tbody class="bb-table__body">
+<tr class="bb-table__r"><td class="bb-table__d bb-table__d--main">The root of the site, linked in the head of the page</td><td class="bb-table__d bb-table__d--main"><a class="bb-dev-file" href="../img/favicon/favicon.ico" download>favicon.ico<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-save"/></svg></a><a class="bb-dev-file" href="../img/favicon/favicon-16.png" download>favicon-16.png<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-save"/></svg></a><a class="bb-dev-file" href="../img/favicon/favicon-32.png" download>favicon-32.png<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-save"/></svg></a><a class="bb-dev-file" href="../img/favicon/apple-touch-icon-180.png" download>apple-touch-icon-180.png<svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-save"/></svg></a></td><td class="bb-table__d">The flat mark at 16 px, the simplified face at 32 and 48 px, the full face at 180 px</td></tr>
+<tr class="bb-table__r"><td class="bb-table__d bb-table__d--main">The manifest of the web app</td><td class="bb-table__d bb-table__d--main"><span class="bb-dev-line bb-mono">icon-192.png</span><span class="bb-dev-line bb-mono">icon-512.png</span><span class="bb-dev-line bb-mono">icon-maskable-512.png</span></td><td class="bb-table__d">The full face</td></tr>
+<tr class="bb-table__r"><td class="bb-table__d bb-table__d--main">The iPhone app</td><td class="bb-table__d bb-table__d--main"><span class="bb-dev-line bb-mono">icon-1024.png</span></td><td class="bb-table__d">The full face, square. The phone rounds the corners</td></tr>
+<tr class="bb-table__r"><td class="bb-table__d bb-table__d--main">The Mac app</td><td class="bb-table__d bb-table__d--main"><span class="bb-dev-line bb-mono">icon.icns</span></td><td class="bb-table__d">Every size in one file, each in its own version</td></tr>
+<tr class="bb-table__r"><td class="bb-table__d bb-table__d--main">The Android app</td><td class="bb-table__d bb-table__d--main"><span class="bb-dev-line bb-mono">foreground-432.png</span><span class="bb-dev-line bb-mono">background-432.png</span><span class="bb-dev-line bb-mono">play-512.png</span></td><td class="bb-table__d">The face and its graphite ground in two layers, and the picture for the store page</td></tr>
+</tbody></table>
+<p class="bb-p bb-dev-icon">Do not link an SVG icon as well. The browser may choose it, and then every tab shows the flat mark.</p></div>
 </div></section>
 
 <section class="bb-sec" id="live" data-bb-section="See it live"><div class="bb-wrap">
@@ -717,8 +859,8 @@ These places set a value by hand, so they keep today's look after the new variab
 <section class="bb-sec" id="never" data-bb-section="Never in code"><div class="bb-wrap">
 <div class="bb-sec__head"><h2 class="bb-h2">Never in code</h2><p class="bb-lead">Three mistakes that are easy to make, then the rest of the list.</p></div>
 <div class="bb-rule"><div class="bb-rule__text"><h3 class="bb-h3">Color by name</h3><p class="bb-p">Both cards sit in a light section. Only the one with tokens followed it.</p></div><div class="bb-rule__proof"><div class="bb-pair">
-<figure class="bb-pair__side"><div class="bb-pair__stage cw-light bb-dev-stage"><div class="bb-dev-card"><p class="bb-dev-card__t">Sticky add-to-cart</p><p class="bb-dev-card__s">Live for 9 days</p></div></div><figcaption class="bb-pair__cap bb-pair__cap--do"><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-check"/></svg><span><span class="bb-pair__word">Do.</span> <span class="bb-mono">background: var(--cw-panel)</span></span></figcaption></figure>
-<figure class="bb-pair__side"><div class="bb-pair__stage cw-light bb-dev-stage"><div class="bb-dev-card bb-dev-card--hard"><p class="bb-dev-card__t">Sticky add-to-cart</p><p class="bb-dev-card__s">Live for 9 days</p></div></div><figcaption class="bb-pair__cap bb-pair__cap--not"><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-x"/></svg><span><span class="bb-pair__word">Do not.</span> <span class="bb-mono">background: #15181D</span></span></figcaption></figure></div></div></div>
+<figure class="bb-pair__side"><div class="bb-pair__stage cw-light bb-dev-stage"><div class="bb-dev-card"><p class="bb-dev-card__t">Add-to-cart button that stays in view</p><p class="bb-dev-card__s">DTC cookware brand</p></div></div><figcaption class="bb-pair__cap bb-pair__cap--do"><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-check"/></svg><span><span class="bb-pair__word">Do.</span> <span class="bb-mono">background: var(--cw-panel)</span></span></figcaption></figure>
+<figure class="bb-pair__side"><div class="bb-pair__stage cw-light bb-dev-stage"><div class="bb-dev-card bb-dev-card--hard"><p class="bb-dev-card__t">Add-to-cart button that stays in view</p><p class="bb-dev-card__s">DTC cookware brand</p></div></div><figcaption class="bb-pair__cap bb-pair__cap--not"><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-x"/></svg><span><span class="bb-pair__word">Do not.</span> <span class="bb-mono">background: #0D0F12</span></span></figcaption></figure></div></div></div>
 <div class="bb-rule"><div class="bb-rule__text"><h3 class="bb-h3">Green means a result</h3><p class="bb-p">A visitor who sees green should always be looking at a test that won.</p></div><div class="bb-rule__proof"><div class="bb-pair">
 <figure class="bb-pair__side"><div class="bb-pair__stage"><p class="bb-dev-win">Won</p></div><figcaption class="bb-pair__cap bb-pair__cap--do"><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-check"/></svg><span><span class="bb-pair__word">Do.</span> Use it on a result, as text on its own tint.</span></figcaption></figure>
 <figure class="bb-pair__side"><div class="bb-pair__stage"><span class="bb-dev-green">Book a call</span></div><figcaption class="bb-pair__cap bb-pair__cap--not"><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-x"/></svg><span><span class="bb-pair__word">Do not.</span> Use it to make a button stand out.</span></figcaption></figure></div></div></div>

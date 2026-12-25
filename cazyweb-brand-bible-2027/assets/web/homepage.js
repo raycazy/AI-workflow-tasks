@@ -17,6 +17,11 @@
   function watch(fn, opts) { var o = new IntersectionObserver(fn, opts); after(function () { o.disconnect(); }); return o; }
   function play(el, frames, opts) { var a = el.animate(frames, opts); after(function () { a.cancel(); }); return a; }
 
+  // ?opened, for the brand bible's frames: the page opens with its opening finished. What is on screen at start() stays still, and the rest still answers.
+  var opened = new URLSearchParams(location.search).has('opened');
+  if (opened) document.head.appendChild(document.createElement('style')).textContent = '.hero h1 span, .hero.is-run .hero__off, .hero.is-run .hero__off use { animation: none; }';
+  function settled(el) { return opened && el.getBoundingClientRect().top < innerHeight; }
+
   // Header: gets a ground and tightens once the page has moved.
   function header() {
     var head = $('.head');
@@ -73,20 +78,211 @@
     after(function () { over = 0; delete plot.dataset.at; });
   }
 
-  // A chart line that draws once when it comes into view. Held at its first frame until then, so the finished line never shows before it draws.
-  function draws(box, dots, times) {
-    if (!box) return;
-    var runs = [play($('svg', box), [{ clipPath: 'inset(-40px 100% -40px -20px)' }, { clipPath: 'inset(-40px -20px -40px -20px)' }], { duration: ms('dur-draw'), easing: ease('draw') })];
-    dots.forEach(function (dot, n) {
-      runs.push(play(dot, [{ opacity: 0 }, { opacity: 1 }], { duration: ms('dur-base'), delay: times[n], easing: ease('out'), fill: 'backwards' }));
+  // The library's own listeners, timer and frame loop: on while the moves run, off a moment after stop(), unless another part of the site still uses it.
+  // Its state is kept on the library itself, so a second copy of this script finds it.
+  function wake() {
+    var real = window.setInterval, listen = gsap.addEventListener;
+    clearTimeout(ScrollTrigger.cazyNap);
+    if (ScrollTrigger.cazyAsleep) {
+      // enable() adds three listeners to gsap each time and disable() leaves them there. The ones from the first time still work.
+      gsap.addEventListener = function () {};
+      ScrollTrigger.enable();
+      gsap.addEventListener = listen;
+      ScrollTrigger.cazyAsleep = false;
+    }
+    // It must not measure on the window's load event: that cuts off a smooth scroll to a link tapped while the page was loading.
+    // Setting this makes version 3.12.5 lose the id of its timer, so disable() could not end it. So the timer starts anew here and its id is kept.
+    clearInterval(ScrollTrigger.cazyTimer);
+    window.setInterval = function () { return (ScrollTrigger.cazyTimer = real.apply(window, arguments)); };
+    ScrollTrigger.config({ autoRefreshEvents: 'visibilitychange,DOMContentLoaded,resize', syncInterval: 250 });
+    window.setInterval = real;
+    ScrollTrigger.config({}); // forgets the 250, which disable() would take for a timer's id
+  }
+  function nap() {
+    // Not at once: its frame loop ends one frame after disable(), and a start() before that would leave two.
+    ScrollTrigger.cazyNap = setTimeout(function () {
+      if (ScrollTrigger.getAll().length) return;
+      ScrollTrigger.disable();
+      clearInterval(ScrollTrigger.cazyTimer);
+      ScrollTrigger.cazyAsleep = true;
+    }, 100);
+  }
+
+  // The moves the reader's own scroll drives, both ways: the hero's depth, the wins, the plans line and the closing curve.
+  // They need gsap.min.js and ScrollTrigger.min.js, loaded before this file. Without them, or with reduced motion, every part stands finished.
+  function moves() {
+    if (!window.gsap || !window.ScrollTrigger) return;
+    if (['.hero', '.hero__face', '#hero-depth', '#wins-hold', '#wins-title', '#wins-grid', '#lane', '#pay', '.close__tag', '#curve-off-wide', '#curve-off-phone'].some(function (s) { return !$(s); })) return; // another page
+    gsap.registerPlugin(ScrollTrigger);
+    wake();
+    var html = document.documentElement, hero = $('.hero'), plot = $('#wins-grid'), lane = $('#lane'), pay = $('#pay'), band = $('.close'), still = [plot, pay, band].map(settled), media, held = null, dead = false;
+    // The page scrolls smoothly to its own links. While the triggers are measured it must jump instead, or they are measured mid way.
+    // Reading the value back makes the browser apply it now. Without that Chromium still scrolls smoothly when the library measures.
+    function jump() { html.style.scrollBehavior = 'auto'; getComputedStyle(html).scrollBehavior; }
+    function landed() {
+      if (goal) {
+        if (Math.abs(scrollY - spot) < 100) reach(); // the chart's hold or a late font has moved the section, not the reader
+        if (document.readyState === 'complete' && (!document.fonts || document.fonts.status === 'loaded')) goal = null;
+      }
+      if (place && (scrollY < 2 || Math.abs(place - 720 - scrollY) < 2)) { jump(); scrollTo(0, place); }
+      place = 0;
+      html.style.scrollBehavior = '';
+      if (held !== null && fits() !== held) refit();
+    }
+    // Reload and Back: Chromium puts the reader back at its first frame, but not if something scrolled before that, and measuring scrolls. Or it does so
+    // before the chart's hold has added its 720px. So the page remembers the place too, and corrects those two cases once, after the first measuring.
+    var visit = performance.getEntriesByType('navigation')[0], place = 0;
+    function entry() { return 'cazyPlace' + navigation.currentEntry.key; } // this visit in the tab's history, not just this address
+    try {
+      if (visit && visit.type !== 'navigate' && document.readyState !== 'complete') place = +sessionStorage.getItem(entry()) || 0;
+      on(window, 'pagehide', function () { try { sessionStorage.setItem(entry(), Math.round(scrollY)); } catch (e) {} });
+    } catch (e) {} // no storage, or an older browser: its own restoring is all there is
+    // A fresh visit to a section, as homepage.html#how: Chromium still has its scroll to the section to do when this runs, and does it in the middle of the
+    // library's measuring. Then the ranges are wrong, or the scroll is lost. So the page goes there itself, before anything is measured, and again
+    // whenever the page is measured until it has loaded. A reader who takes over is left alone.
+    var goal = visit && visit.type === 'navigate' && document.readyState !== 'complete' && location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null, spot = 0;
+    function reach() { jump(); goal.scrollIntoView(); spot = scrollY; }
+    if (goal) {
+      reach();
+      ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (name) { on(window, name, function () { goal = null; }, { passive: true }); });
+    }
+    // Measure again, but never in the middle of a scroll. (The library's own refresh(true) does nothing on a phone whose width has not changed.)
+    function measure() {
+      ScrollTrigger.removeEventListener('scrollEnd', measure);
+      if (dead) return;
+      if (ScrollTrigger.isScrolling()) ScrollTrigger.addEventListener('scrollEnd', measure); else ScrollTrigger.refresh();
+    }
+    // Pictures that only the moves need come after the page's own.
+    function late(fn) { if (document.readyState === 'complete') fn(); else on(window, 'load', fn); }
+    // How much of a line still hides on its right. Always in percent: GSAP does not blend percent into px, the line would jump.
+    function clip(right) { return 'inset(-40px ' + right + '% -40px -20px)'; }
+    function whole(phone) { return clip(phone ? -9 : -2); } // about 20px past the end, so the round end and the glow are not cut
+
+    // 1. The eyes stand nearer than the smile: they leave a little faster as the page moves.
+    function depth(phone) {
+      var face = $('.hero__face'), box = $('#hero-depth').content.firstElementChild.cloneNode(true), pics = $$('img', box), loaded = false, here = false, gone = false;
+      var far = phone ? { ball: -30, lid: -60 } : { ball: -40, lid: -72 };
+      var ball = gsap.quickSetter($('.hero__ball', box), 'y', 'px'), lid = gsap.quickSetter($('.hero__lid', box), 'y', 'px');
+      var trigger = ScrollTrigger.create({ trigger: hero, start: 0, end: 'bottom top', onUpdate: move, onRefresh: move });
+      function move(self) {
+        var at = self.progress, wink = $('.hero__wink', face);
+        hero.classList.toggle('is-away', self.scroll() > 120);
+        if (loaded && !here && (at === 0 || at === 1)) box.classList.toggle('is-here', here = true); // on the same pixels as the photo, so nobody sees them arrive
+        if (!here) return;
+        ball(at * far.ball); lid(at * far.lid);
+        if (wink) wink.style.translate = '0 ' + at * far.lid + 'px'; // the wink closes the eye where it is now
+      }
+      late(function () {
+        if (gone) return;
+        face.insertBefore(box, $('.hero__off', face)); // above the pointer light's copy of the face, under the opening light
+        Promise.all(pics.map(function (p) { return p.decode(); })).then(function () { loaded = true; if (!gone) move(trigger); }, function () {});
+      });
+      return function () { var wink = $('.hero__wink', face); gone = true; box.remove(); if (wink) wink.style.translate = ''; hero.classList.remove('is-away'); };
+    }
+
+    // 2. The wins: the heading and the chart hold still while the scroll takes the line through the four results. The note and the button below
+    // are not held: they stay in the page's own flow, so a browser can always bring them into view.
+    // The window must be tall enough for the small header, the figures and the names of the tests. Where it is not, the line is drawn as the chart passes.
+    function fits() { return matchMedia('(min-width: 860px)').matches && 88 + lane.getBoundingClientRect().bottom - $('#wins-title').getBoundingClientRect().top + 130 < innerHeight; }
+    // The window became too short for the hold, or tall enough again: build it anew and keep the reader at the same part of the page.
+    function refit() {
+      var part = $$('.hero, .spec, #wins-hold, .wins__foot, .how, .plans, .close, .foot').filter(function (p) { return p.getBoundingClientRect().top <= innerHeight / 2; }).pop() || hero, was = part.getBoundingClientRect().top;
+      media.revert();
+      build();
+      ScrollTrigger.refresh();
+      jump();
+      scrollBy(0, part.getBoundingClientRect().top - was);
+      html.style.scrollBehavior = '';
+    }
+    function chart(phone) {
+      var dots = $$('#dots .dot'), hold = held = !phone && fits();
+      var t = gsap.timeline({ defaults: { ease: 'none' }, onUpdate: wait, scrollTrigger: hold
+        ? { trigger: '#wins-hold', start: 'top 88px', end: '+=720', pin: true, scrub: true }
+        : { trigger: $('.plot__box', plot), start: phone ? 'top 22%+=400' : 'top 608px', end: phone ? '+=400' : '+=520', scrub: true } }); // ends with the whole chart in view under the header
+      // both copies: the line, and the lighter one that answers a pointer on a result
+      t.fromTo($$('svg', lane), { clipPath: clip(100) }, { clipPath: whole(phone), duration: 3 }, 0);
+      $$('li', plot).forEach(function (li, n) {
+        if (!n) return; // the first result is there from the start, so the chart is never empty
+        // Only the picture waits in the dark. Text and figures never go under .72, the page's own floor for a result that is not being read.
+        if (phone) t.fromTo($('img', li), { opacity: .24 }, { opacity: 1, duration: .5 }, n - .5).fromTo($('.win__stage b', li), { opacity: .72 }, { opacity: 1, duration: .5 }, n - .5);
+        else t.fromTo(li, { '--back': .24 }, { '--back': 1, duration: .5 }, n - .5).fromTo($('.win__stage', li), { y: 16 }, { y: 0, duration: .5 }, n - .5);
+        t.fromTo(dots[n], { opacity: 0 }, { opacity: 1, duration: .12 }, n - .06);
+      });
+      if (hold) t.to({}, { duration: .3 }); // a breath on the finished chart before the page goes on
+      // While the line is on its way only the scroll lights a result. Once it is whole, a pointer that really moves, or a key, reads one result at a time.
+      function wait() { if (t.time() < 3) plot.classList.toggle('is-waiting', !phone); else if (plot.contains(document.activeElement)) read(); }
+      function read() { if (t.time() >= 3) plot.classList.remove('is-waiting'); }
+      // Someone who tabs to a result sees the finished chart, not a dim one.
+      function key(e) { read(); if (e.target.matches(':focus-visible') && t.progress() < 1 && hold) scrollTo({ top: t.scrollTrigger.end, behavior: 'instant' }); }
+      wait();
+      plot.addEventListener('focusin', key);
+      plot.addEventListener('pointermove', read);
+      return function () { plot.removeEventListener('focusin', key); plot.removeEventListener('pointermove', read); plot.classList.remove('is-waiting'); };
+    }
+
+    // The plans line and the closing curve lead to a label. The move is placed so that its label is fully lit 220px from the top of the window
+    // (24% in a tall one), which leaves room to read it before the header, and at the latest 130px before the page ends.
+    // Each move is a set stretch of scroll, so a short window does not make the line run ahead of the reader. lit: the share of the move at which the label is lit.
+    function toLabel(trigger, label, length, lit) {
+      return { trigger: trigger, end: '+=' + length, scrub: true, start: function () {
+        return Math.min(label.getBoundingClientRect().top + scrollY - Math.max(220, innerHeight * .24), html.scrollHeight - innerHeight - 130) - length * lit;
+      } };
+    }
+
+    // 3. The plans: flat at zero while the page moves, and it rises from the point where a test wins.
+    function plans(phone) {
+      var line = $('svg', pay), dots = $$('i', pay), words = $$('span', pay);
+      gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: toLabel(pay, words[1], 460, 1) })
+        .fromTo(line, { clipPath: clip(100) }, { clipPath: clip(33), duration: 1 }, 0)
+        .fromTo($$('#plans-title span')[1], { opacity: .72 }, { opacity: 1, duration: .3 }, .75)
+        .fromTo([dots[0], words[0]], { opacity: 0 }, { opacity: 1, duration: .1 }, .95)
+        .to(line, { clipPath: whole(phone), duration: .9 }, 1.05)
+        .fromTo([dots[1], words[1]], { opacity: 0 }, { opacity: 1, duration: .1 }, 1.85);
+    }
+
+    // 4. The closing curve. On a wide screen its label comes first, as the place the line is heading for; on a phone it comes with the point.
+    function curve(phone) {
+      var pic = $('.close__pic'), cover = $('#curve-off-' + (phone ? 'phone' : 'wide')).content.firstElementChild.cloneNode(true), image = $('image', cover), tag = $('.close__tag');
+      pic.insertBefore(cover, tag);
+      late(function () { image.setAttribute('href', image.dataset.href); });
+      gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: phone ? toLabel(band, tag, 380, 1 / 1.05) : toLabel(band, tag, 365, .9 / 1.05) })
+        .fromTo($('.close__run', cover), { strokeDashoffset: 1000 }, { strokeDashoffset: 0, duration: 1 }, 0)
+        .fromTo(tag, { opacity: 0 }, { opacity: 1, duration: phone ? .1 : .15 }, phone ? .9 : .75)
+        .set(cover, { autoAlpha: 0 }, 1.05);
+      return function () { cover.remove(); };
+    }
+
+    function build() {
+      media = gsap.matchMedia();
+      jump();
+      media.add({ wide: '(min-width: 860px)', middle: '(min-width: 768px) and (max-width: 859px)', phone: '(max-width: 767px)', calm: '(prefers-reduced-motion: reduce)' }, function (c) {
+        held = null;
+        if (c.conditions.calm) return;
+        var small = !c.conditions.wide, back = [depth(c.conditions.phone), still[0] || chart(small), still[1] || plans(small), still[2] || curve(small)];
+        return function () { back.forEach(function (f) { if (typeof f === 'function') f(); }); };
+      });
+      html.style.scrollBehavior = '';
+    }
+    ScrollTrigger.addEventListener('refreshInit', jump);
+    ScrollTrigger.addEventListener('refresh', landed);
+    after(function () {
+      dead = true;
+      media.revert();
+      ScrollTrigger.removeEventListener('refreshInit', jump);
+      ScrollTrigger.removeEventListener('refresh', landed);
+      ScrollTrigger.removeEventListener('scrollEnd', measure);
+      html.style.scrollBehavior = '';
+      nap();
     });
-    runs.forEach(function (run) { run.pause(); });
-    var seen = watch(function (entries) {
-      if (!entries.some(function (e) { return e.isIntersecting; })) return;
-      seen.disconnect();
-      runs.forEach(function (run) { run.play(); });
-    }, { rootMargin: '0px 0px -12% 0px' });
-    seen.observe(box);
+    build();
+    late(measure);
+    // Late fonts can wrap a line anew, and everything below it moves.
+    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(measure);
+    if (window.ResizeObserver) {
+      var tall = hero.offsetHeight, size = new ResizeObserver(function () { if (hero.offsetHeight !== tall) { tall = hero.offsetHeight; measure(); } });
+      size.observe(hero);
+      after(function () { size.disconnect(); });
+    }
   }
 
   // Figures settle once: each digit rolls its last step into place. The text itself never changes and is put back whole.
@@ -119,7 +315,7 @@
         roll(e.target.firstChild, ms('stagger'));
       });
     });
-    $$('.spec b, .win__fig').forEach(function (el) { seen.observe(el); });
+    $$('.spec b, .win__fig').forEach(function (el) { if (!settled(el)) seen.observe(el); });
   }
 
   // The wink. The half dome above its rim is cut out of the photo already loaded, over a patch of the same dark ground, and squashed onto the rim and back.
@@ -149,7 +345,7 @@
           return c;
         }
         var ground = cut(), dome = cut(), g = ground.getContext('2d'), fill = g.createLinearGradient(0, 0, ground.width, 0);
-        fill.addColorStop(0, 'rgb(13,17,20)'); fill.addColorStop(0.5, 'rgb(12,15,19)'); fill.addColorStop(1, 'rgb(10,14,17)');
+        fill.addColorStop(0, 'rgb(12,16,19)'); fill.addColorStop(0.5, 'rgb(11,14,18)'); fill.addColorStop(1, 'rgb(9,13,16)');
         g.fillStyle = fill; g.fillRect(0, 0, ground.width, ground.height);
         dome.getContext('2d').drawImage(img, (left - v[0]) * k, (top - v[1]) * k, w * k, t * k, 0, 0, dome.width, dome.height);
         box.replaceChildren(ground, dome);
@@ -167,21 +363,11 @@
     };
   }
 
-  // The blue line answers the main button: one pulse per reach.
-  function pulses(hero, face, wink) {
-    var busy = false, down = null;
-    function pulse() {
-      if (busy || hero.classList.contains('is-bare')) return;
-      var show = $$('.hero__pulse', face).filter(function (s) { return getComputedStyle(s).display !== 'none'; });
-      if (show.length < 2) return;
-      busy = true;
-      wink();
-      $('use', show[1]).animate([{ strokeDashoffset: 0.14 }, { strokeDashoffset: -0.95 }], { duration: ms('dur-enter'), easing: 'cubic-bezier(0.45, 0, 0.3, 1)' });
-      show[1].animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.75 }, { opacity: 0 }], { duration: ms('dur-enter') });
-      show[0].animate([{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 1, offset: 0.5 }, { opacity: 0 }], { duration: 1000 }).onfinish = function () { busy = false; };
-    }
-    // On the section, because the heading switch replaces the button.
-    function reach(e) { var b = e.target.closest('.btn--main'); if (b && !(e.relatedTarget && b.contains(e.relatedTarget))) pulse(); }
+  // The face winks when a visitor reaches for the main button: one wink per reach.
+  function winks(hero, face, wink) {
+    var down = null;
+    function answer() { if (!hero.classList.contains('is-bare')) wink(); }
+    function reach(e) { var b = e.target.closest('.btn--main'); if (b && !(e.relatedTarget && b.contains(e.relatedTarget))) answer(); }
     on(hero, 'pointerover', reach);
     on(hero, 'focusin', reach);
     // Touch: a tap on the face, not a scroll and not a link.
@@ -189,7 +375,7 @@
     on(hero, 'pointerup', function (e) {
       if (!down || Math.hypot(e.clientX - down.clientX, e.clientY - down.clientY) > 10 || e.target.closest('a, button')) return;
       var r = $('.hero__wink', face).getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      if (y > 0.1 && y < 0.84 && x < 0.98 && x > (r.width > r.height ? 0.58 : 0.08)) pulse();
+      if (y > 0.1 && y < 0.84 && x < 0.98 && x > (r.width > r.height ? 0.58 : 0.08)) answer();
     });
   }
 
@@ -250,12 +436,11 @@
     menu();
     wins();
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
-    draws($('#lane'), $$('#dots .dot'), [0, 540, 860, 1200]);
-    draws($('#pay'), $$('#pay i'), [780, 1200]);
+    moves();
     figures();
     var hero = $('.hero'), face = $('.hero__face');
-    if (!hero || !face) return;
-    pulses(hero, face, winker(face));
+    if (!hero || !face || !$('.hero__img')) return;
+    winks(hero, face, winker(face));
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) light(hero, face);
   }
 

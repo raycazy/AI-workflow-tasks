@@ -2,28 +2,35 @@
 <html lang="en" data-bb-rail="slim" data-bb-chapter="website" data-bb-root="../../">
 <head>
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../img/favicon/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../img/favicon/favicon-16.png">
+<link rel="apple-touch-icon" href="../../img/favicon/apple-touch-icon-180.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cazyweb: research-led CRO, email, ads and design for ecommerce brands</title>
-<meta name="description" content="We grow your store and get paid on the uplift. Research-led CRO, email, ads and design for ecommerce brands.">
+<title>Cazyweb: premium conversion optimization agency for ecommerce brands</title>
+<meta name="description" content="We A/B test changes to ecommerce stores. On our performance plan, you see the data behind every test. White-label for agencies too.">
 <meta name="theme-color" content="#0D0F12">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cazyweb">
 <meta property="og:url" content="https://cazyweb.com/">
-<meta property="og:title" content="Cazyweb: research-led CRO, email, ads and design for ecommerce brands">
-<meta property="og:description" content="We grow your store and get paid on the uplift. Research-led CRO, email, ads and design for ecommerce brands.">
+<meta property="og:title" content="Cazyweb: premium conversion optimization agency for ecommerce brands">
+<meta property="og:description" content="We A/B test changes to ecommerce stores. On our performance plan, you see the data behind every test. White-label for agencies too.">
 <meta property="og:image" content="https://cazyweb.com/assets/web/share-1200.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Cazyweb smile in polished chrome">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="../../assets/web/icon.svg">
+
 <link rel="preload" as="image" type="image/avif" media="(min-width: 768px)" imagesrcset="../../assets/web/hero-wide-1440.avif 1440w, ../../assets/web/hero-wide-2160.avif 2160w, ../../assets/web/hero-wide-2880.avif 2880w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" type="image/avif" media="(max-width: 767px)" imagesrcset="../../assets/web/hero-phone-780.avif 780w, ../../assets/web/hero-phone-1170.avif 1170w" imagesizes="min(100vw, 562px)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/ppneuemontreal-medium.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/ppneuemontreal-book.woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/tokens.css?v=493c226f">
-<script defer src="../../assets/web/homepage.js?v=ce4af345"></script>
+<link rel="stylesheet" href="../../assets/tokens.css?v=e219b57a">
+
+<script defer src="../../assets/web/gsap.min.js?v=28033e44"></script>
+<script defer src="../../assets/web/scrolltrigger.min.js?v=ad33c2df"></script>
+<script defer src="../../assets/web/homepage.js?v=99afa7b5"></script>
 <style>
 :root {
   --cw-figure: 500 clamp(28px, 3.05vw, 44px)/1 var(--cw-font);         
@@ -72,41 +79,46 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .head__end { justify-self: end; display: flex; align-items: center; gap: 24px; font: 400 16px/1 var(--cw-font); color: var(--cw-silver); }
 .menu { display: none; }
 @media (hover: hover) { .head__nav a:hover, .head__login:hover { color: var(--cw-white); } }
-.hero { position: relative; isolation: isolate; overflow: hidden; background: #0A0C0E; display: grid; align-items: center; min-height: min(max(560px, 100svh - 136px), 56.9vw); }
+.hero { position: relative; isolation: isolate; overflow: hidden; background: #0A0C0E; display: grid; align-items: center; min-height: min(max(560px, 100svh - 181px), 56.9vw); }
 .hero__img, .hero__face { position: absolute; left: 0; top: 30%; transform: translateY(-30%); width: 100%; height: auto; aspect-ratio: 1581 / 900; z-index: -2; } 
 .hero__img { object-fit: cover; }
 .hero__face { pointer-events: none; }
 .hero__face svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero__face .is-phone { display: none; }
 .hero__off { visibility: hidden; }
-.hero__pulse { opacity: 0; fill: none; }
 .hero.is-bare .hero__img, .hero.is-bare .hero__face { visibility: hidden; } 
 .hero__copyface { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover;
   -webkit-mask: linear-gradient(to right, transparent 56.5%, #000 59.5%, #000 96.4%, transparent 98.6%), linear-gradient(to bottom, transparent 13%, #000 17.5%, #000 75%, transparent 82%); -webkit-mask-composite: source-in;
   mask: linear-gradient(to right, transparent 56.5%, #000 59.5%, #000 96.4%, transparent 98.6%), linear-gradient(to bottom, transparent 13%, #000 17.5%, #000 75%, transparent 82%); mask-composite: intersect; }
-.hero__light { position: absolute; left: 60.91%; top: 17.78%; width: 34.79%; height: 56.67%; overflow: hidden; opacity: 0; mix-blend-mode: color-dodge; transition: opacity var(--cw-dur-slow) var(--cw-ease-out); -webkit-mask: url(../../assets/web/hero-light-mask.webp) 0 0 / 100% 100%; mask: url(../../assets/web/hero-light-mask.webp) 0 0 / 100% 100%; }
+.hero__light { position: absolute; z-index: 1; left: 60.91%; top: 17.78%; width: 34.79%; height: 56.67%; overflow: hidden; opacity: 0; mix-blend-mode: color-dodge; transition: opacity var(--cw-dur-slow) var(--cw-ease-out); -webkit-mask: url(../../assets/web/hero-light-mask.webp) 0 0 / 100% 100%; mask: url(../../assets/web/hero-light-mask.webp) 0 0 / 100% 100%; }
 .hero__light.is-on { opacity: 1; }
+.hero.is-away .hero__light { opacity: 0; }
 .hero__light i { position: absolute; left: 0; top: 0; width: 76%; aspect-ratio: 1; margin: -38% 0 0 -38%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / .72), rgb(255 255 255 / .34) 45%, rgb(255 255 255 / 0)); will-change: transform; }
 .hero__wink { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 1581 / 900; transform: translateX(-50%); visibility: hidden; }
 .hero__wink canvas { position: absolute; transform-origin: 50% 100%; }
-.hero::after { content: ''; position: absolute; inset: auto 0 0; height: 44px; z-index: -1; background: linear-gradient(to top, var(--cw-graphite), rgb(13 15 18 / 0)); }
+.hero__depth { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 1581 / 900; transform: translateX(-50%); visibility: hidden; }
+.hero__depth.is-here { visibility: visible; }
+.hero__depth picture { position: absolute; }
+.hero__depth img { width: 100%; }
+.hero__ground { left: 60.903%; top: 16.473%; width: 36.007%; }
+.hero__ball { left: 61.181%; top: 16.901%; width: 17.431%; }
+.hero__lid { left: 77.049%; top: 17.450%; width: 19.583%; }
 .hero__copy { padding-top: 96px; padding-bottom: 88px; }
 .hero__col { width: min(50vw, 800px); }
 .hero h1 { font: var(--cw-display); letter-spacing: -0.02em; }
 .hero h1 span { display: block; white-space: nowrap; }
 .hero__eyebrow { color: var(--cw-silver); font-size: 16px; margin-bottom: 16px; }
-.hero__lead { margin-top: 22px; color: var(--cw-silver); font-size: 20px; line-height: 1.5; max-width: 30em; }
+.hero__lead { margin-top: 22px; color: var(--cw-silver); font-size: 20px; line-height: 1.5; max-width: 34em; text-wrap: balance; }
 .hero__acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; margin-top: 40px; max-width: 660px; }
-.nb { white-space: nowrap; }
 .door { display: block; text-wrap: balance; padding-top: 16px; border-top: 1px solid var(--cw-control-line); font-size: 16px; line-height: 24px; color: var(--cw-silver); transition: border-color var(--cw-dur-base) var(--cw-ease-out); }
 .door b { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 2px; font-weight: 500; color: var(--cw-white); }
 .door svg { transition: transform var(--cw-dur-base) var(--cw-ease-out); }
 @media (hover: hover) { .door:hover { border-color: #FFFFFF; } .door:hover svg { transform: translateX(3px); } }
-.spec { border-block: 1px solid var(--cw-line); }
-.spec ul { display: flex; justify-content: space-between; gap: 12px 32px; padding-block: 32px; }
-.spec li { font: 400 16px/24px var(--cw-font); color: var(--cw-mist); }
-.spec b { font-weight: 500; font-kerning: none; color: var(--cw-white); }
+.spec { background: var(--cw-plate); color: var(--cw-plate-ink); }
+.spec ul { display: flex; justify-content: space-between; gap: 12px 32px; padding-block: 36px 40px; }
+.spec li { font: 400 18px/24px var(--cw-font); color: var(--cw-silver); }
+.spec b { display: block; margin-bottom: 10px; font-weight: 500; font-size: clamp(56px, 6.6vw, 112px); line-height: 1; letter-spacing: -0.04em; font-kerning: none; color: var(--cw-white); }
 .roll { display: inline-block; clip-path: inset(0 -0.3em); }
 .roll > span { position: relative; display: inline-block; }
 .roll i { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); font-style: normal; } 
@@ -118,26 +130,24 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .win h3 { font: 500 18px/1.35 var(--cw-font); }
 .win__fig { font: var(--cw-figure); letter-spacing: -0.02em; font-kerning: none; }
 .win__fig small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.win__brand, .win__more, .win__note { font-size: 16px; line-height: 24px; color: var(--cw-silver); }
+.win__brand, .win__more { font-size: 16px; line-height: 24px; color: var(--cw-silver); }
 .win__more b { font-weight: 500; color: var(--cw-white); }
 .win__state { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .tag { display: inline-block; font: 500 14px/20px var(--cw-font); padding: 4px 12px; border-radius: var(--cw-r-pill); }
 .tag--sig { background: var(--cw-win-tint); color: var(--cw-win-ink); }
-.tag--open { box-shadow: inset 0 0 0 1px var(--cw-control-line); color: var(--cw-silver); }
 .win__cue { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font: 500 16px/24px var(--cw-font); color: var(--cw-white); text-decoration: underline; text-decoration-color: var(--cw-control-line); text-underline-offset: 4px; transition: text-decoration-color var(--cw-dur-fast) var(--cw-ease-out); }
 .win__cue svg { transition: transform var(--cw-dur-base) var(--cw-ease-out); }
 .wins__foot { display: flex; justify-content: space-between; align-items: center; gap: 24px 48px; margin-top: 48px; }
 .wins__foot p { font-size: 16px; line-height: 1.5; color: var(--cw-silver); max-width: 46em; }
 @media screen {
-  .plot { --col: calc((100% - var(--axis)) / 4); --zero: calc(38 * var(--u) + 474 * var(--s) + 6px); } 
+  .plot { --col: calc((100% - var(--axis)) / 4); --zero: calc(39.3 * var(--u) + 474 * var(--s) + 6px); } 
   .plot__axis { display: block; position: absolute; left: 0; right: 0; top: calc(var(--zero) - 40 * var(--u)); height: calc(40 * var(--u)); }
   .plot__axis i { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--cw-line-2); }
   .plot__axis span { position: absolute; left: 0; bottom: calc(var(--at) * var(--u)); transform: translateY(50%); font: 400 14px/20px var(--cw-font); font-variant-numeric: tabular-nums; color: var(--cw-mist); background: var(--cw-graphite); padding-right: 10px; }
   .plot__name { position: absolute; left: 0; z-index: 2; font: 500 16px/24px var(--cw-font); color: var(--cw-white); }
   .plot__lane { display: block; position: absolute; left: calc(var(--axis) + var(--x)); width: calc(var(--col) * 3); top: calc(var(--zero) - 40 * var(--u)); height: calc(40 * var(--u)); pointer-events: none; }
-  .plot__lane svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 5px rgb(46 107 255 / .6)); }
+  .plot__lane svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .plot__lane path { fill: none; stroke: var(--cw-blue); stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-  .plot__lane .is-open { stroke-dasharray: 5 8; } 
   .plot__lit { position: absolute; inset: 0; clip-path: inset(-24px 100% -24px -24px); transition: clip-path var(--cw-dur-slow) var(--cw-ease-out); }
   .plot__lit path { stroke: #A9C3FF; stroke-width: 3.5; }
   [data-at="2"] .plot__lit { clip-path: inset(-24px 66.67% -24px -24px); }
@@ -145,7 +155,6 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
   [data-at="4"] .plot__lit { clip-path: inset(-24px -24px -24px -24px); }
   .plot__dots { z-index: 2; }
   .dot { position: absolute; left: calc(var(--n) * 33.3333%); top: calc((40 - var(--v)) * var(--u)); width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #FFFFFF; border: 3px solid var(--cw-blue); transition: transform var(--cw-dur-base) var(--cw-ease-out); }
-  .dot--open { background: var(--cw-graphite); }
   [data-at="1"] .dot:nth-child(1), [data-at="2"] .dot:nth-child(2), [data-at="3"] .dot:nth-child(3), [data-at="4"] .dot:nth-child(4) { transform: scale(1.35); }
   .win__stage { display: block; }
   .win__stage img { position: absolute; width: calc(var(--w) * var(--s)); max-width: none; bottom: calc(100% - var(--zero) + var(--v) * var(--u) + 6px); left: var(--px); transform: translateX(calc(var(--foot) * -1%)); }
@@ -165,13 +174,18 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
   .plot li:last-child .win__fig { left: calc(var(--x) + 10px); } 
   .win__text { display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
   .win__brand { margin-top: 4px; }
-  .win__more, .win__note { margin-top: 12px; }
+  .win__more { margin-top: 12px; }
   .win__state { margin-top: auto; padding-top: 16px; }
   .win__cue { margin-top: 16px; }
+  div.win .win__state { margin-bottom: 40px; } 
   .plot[data-at] .win { --back: .6; }
   .plot[data-at="1"] li:nth-child(1) .win, .plot[data-at="2"] li:nth-child(2) .win, .plot[data-at="3"] li:nth-child(3) .win, .plot[data-at="4"] li:nth-child(4) .win { --back: 1; }
   .win__stage { opacity: var(--back, 1); }
   .win__text, .win__fig { opacity: max(var(--back, 1), .72); }
+  .plot.is-waiting .win { --back: inherit !important; }
+  .plot.is-waiting .win__stage, .plot.is-waiting .win__text, .plot.is-waiting .win__fig { transition: none; }
+  .plot.is-waiting .plot__lit { clip-path: inset(-24px 100% -24px -24px); }
+  .plot.is-waiting .dot { transform: none; }
 }
 @media (hover: hover) { .win:hover .win__cue { text-decoration-color: currentColor; } .win:hover .win__cue svg { transform: translateX(3px); } }
 @media screen and (max-width: 859px) {
@@ -188,11 +202,11 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
   .win { display: grid; grid-template-columns: 104px 1fr; gap: 0 16px; padding-block: 24px; }
   .plot li:first-child .win { border-top: 0; }
   .win__fig { font-size: 28px; }
-  .win__more, .win__note { margin-top: 8px; }
+  .win__more { margin-top: 8px; }
   .win__state { margin-top: 12px; }
   .win__cue { margin-top: 12px; }
 }
-.how { position: relative; isolation: isolate; overflow: hidden; background: var(--cw-graphite); color: var(--cw-white); }
+.how { --cw-graphite: #F4F5F7;  position: relative; isolation: isolate; overflow: hidden; background: var(--cw-graphite); color: var(--cw-white); }
 .how__stage { position: relative; display: grid; align-items: center; aspect-ratio: 1440 / 700; }
 .how__stage picture { position: absolute; inset: 0; z-index: -1; }
 .how__stage img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
@@ -231,12 +245,13 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .way > p { margin-top: 14px; color: var(--cw-silver); max-width: 30em; }
 .way__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; font-size: 16px; }
 .way ul { width: 100%; margin-top: 40px; font-size: 16px; line-height: 24px; color: var(--cw-silver); }
-.way li { display: flex; justify-content: space-between; gap: 24px; padding-block: 8px; }
+.way li { display: flex; justify-content: space-between; gap: 24px; padding-block: 8px; text-wrap: pretty; }
 .way li:first-child { font-weight: 500; color: var(--cw-white); }
 .way li b { font-weight: 500; color: var(--cw-white); white-space: nowrap; }
 .close { position: relative; isolation: isolate; overflow: hidden; border-top: 1px solid var(--cw-line); aspect-ratio: 16 / 9; }
 .close__pic { position: absolute; inset: 0; z-index: -1; }
 .close__pic img { width: 100%; height: 100%; object-fit: cover; }
+.close__off { position: absolute; inset: 0; width: 100%; height: 100%; }
 .close__tag { position: absolute; right: 21.6%; top: 30.9%; transform: translateY(-50%); font-size: 16px; line-height: 1.4; color: var(--cw-silver); white-space: nowrap; }
 .close__tag b { font-weight: 500; color: var(--cw-white); }
 .close__copy { padding-top: clamp(72px, 7.78vw, 140px); }
@@ -315,8 +330,9 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
   .head.is-now::after, .head.is-now .menu ul, .head.is-now .menu i { transition: none; }
   .menu li a { display: block; padding-block: 18px; font: 400 18px/1.2 var(--cw-font); color: var(--cw-white); }
   .foot__social li a { min-width: 44px; }
-  .spec ul { display: block; padding-block: 8px; }
-  .spec li { padding-block: 14px; }
+  .spec ul { display: block; padding-block: 12px; }
+  .spec li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block: 14px; font-size: 16px; }
+  .spec b { margin: 0; font-size: 48px; line-height: 52px; }
   .spec li + li { border-top: 1px solid var(--cw-line); }
   .wins { padding-block: 72px; }
   .wins__foot { flex-direction: column; align-items: flex-start; margin-top: 24px; }
@@ -361,9 +377,11 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
   .hero__img { -webkit-mask-image: none; mask-image: none; position: static; aspect-ratio: 1040 / 1147; height: auto; max-height: 620px; object-fit: contain; object-position: 50% 0; }
   .hero__face { z-index: 0; aspect-ratio: 1040 / 1147; max-height: 620px; }
   .hero__face .is-wide { display: none; }
-  .hero__wink { aspect-ratio: 1040 / 1147; }
+  .hero__wink, .hero__depth { aspect-ratio: 1040 / 1147; }
+  .hero__ground { left: 10.171%; top: 16.124%; width: 81.368%; }
+  .hero__ball { left: 9.573%; top: 15.581%; width: 40.855%; }
+  .hero__lid { left: 47.094%; top: 16.202%; width: 45.043%; }
   .hero__face .is-phone { display: block; }
-  .hero::after { display: none; }
   .hero__pic { display: block; position: relative; }
   .hero__pic::after { content: ''; position: absolute; inset: auto 0 0; height: 76px; background: linear-gradient(to top, #0A0C0E, rgb(10 12 14 / 0)); }
   .hero__copy { position: relative; margin-top: -40px; padding-top: 0; padding-bottom: 40px; }
@@ -378,8 +396,8 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
   .door { padding-block: 10px; }
   .door + .door { border-color: var(--cw-line); }
 }
-@media (max-width: 480px) { .hero__acts .btn svg { display: none; } }
-@media screen and (max-width: 359px) { .head__logo svg { width: 110px; height: 22px; } .close__pic { margin-top: 12px; } .pay h2 { font-size: 16vw; } .win { grid-template-columns: 94px 1fr; gap: 0 10px; } }
+@media (max-width: 480px) { .hero__acts .btn { flex: 1 0 auto; padding-inline: 6px; } .hero__acts .btn svg { display: none; } }
+@media screen and (max-width: 359px) { .hero__acts .btn { flex-basis: 100%; } .head__logo svg { width: 110px; height: 22px; } .close__pic { margin-top: 12px; } .pay h2 { font-size: 16vw; } .win { grid-template-columns: 94px 1fr; gap: 0 10px; } }
 @media (min-width: 563px) and (max-width: 767px) {
   .hero__img { width: 562px; margin-inline: auto; -webkit-mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / .35) 5%, #000 14%, #000 86%, rgb(0 0 0 / .35) 95%, transparent); mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / .35) 5%, #000 14%, #000 86%, rgb(0 0 0 / .35) 95%, transparent); }
 }
@@ -387,7 +405,7 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
   :root, .cw-light { --cw-graphite: #FFFFFF; --cw-panel: #FFFFFF; --cw-white: #0D0F12; --cw-silver: #33383F; --cw-mist: #4A515C; --cw-line: #C6CCD4; --cw-line-2: #C6CCD4; --cw-control-line: #7A828E; --cw-win-tint: #FFFFFF; --cw-win-ink: #08704A; --cw-blue: #1F57E6; }
   body, .hero, .how { background: #FFFFFF; }
   .head, .head.is-live { position: static; }
-  .head.is-live::before, .head::after, .head__nav, .head__end, .skip, .hero__pic, .hero__face, .hero::after, .how__stage picture, .how__stage::after, .close__pic picture, .close__pic::before, .pay__line { display: none; }
+  .head.is-live::before, .head::after, .head__nav, .head__end, .skip, .hero__pic, .hero__face, .how__stage picture, .how__stage::after, .close__pic picture, .close__pic::before, .close__off, .pay__line { display: none; }
   .head.is-small .wrap { transform: none; }
   .head__logo svg, .foot__logo svg { fill: #0D0F12; }
   .hero, .how__stage, .close { display: block; min-height: 0; aspect-ratio: auto; }
@@ -402,12 +420,14 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
   .close { overflow: visible; }
   .close__tag { position: static; transform: none; padding-inline: max(clamp(20px, 5vw, 72px), calc((100vw - 1560px) / 2)); }
   .foot__cols { display: none !important; } 
+  .close__tag, #plans-title span { opacity: 1 !important; } 
+  .pin-spacer, #wins-hold { position: static !important; width: auto !important; max-width: none !important; height: auto !important; max-height: none !important; padding: 0 !important; transform: none !important; }
   .win, .step, .way, .close, .pay { break-inside: avoid; }
   h1, h2, h3, .pay, .plot__name { break-after: avoid; }
 }
 </style>
-<link rel="stylesheet" href="../../bible.css?v=03ca6524">
-<script defer src="../../bible.js?v=aa6db6cd"></script>
+<link rel="stylesheet" href="../../bible.css?v=91c84ab2">
+<script defer src="../../bible.js?v=d3c9f719"></script>
 </head>
 <body class="bb-host">
 <svg class="bb-sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -424,17 +444,17 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
 </svg>
 <div class="bb-rail" id="bb-rail">
   <script>
-  /* Runs before the first paint: the saved theme on full pages, and no rail inside a frame or at ?bar=off. */
+  /* Runs before the first paint: the saved theme on the App chapter, the only one with two modes, and no rail inside a frame or at ?bar=off. */
   (function (h, w) {
     var q = new URLSearchParams(w.location.search), t = q.get('bb-theme'), framed = true;
     try { framed = w.self !== w.top; } catch (e) {}
     if (framed || q.get('bar') === 'off') h.classList.add('bb-bare');
-    if (h.getAttribute('data-bb-rail') === 'slim' || h.getAttribute('data-bb-theme') === 'host') return;
+    if (h.getAttribute('data-bb-chapter') !== 'app' || h.getAttribute('data-bb-rail') === 'slim') return;
     try { t = t || w.localStorage.getItem('bb-theme'); } catch (e) {}
     if (t === 'light') h.classList.add('cw-light', 'bb-light');
   })(document.documentElement, window);
   </script>
-  <a class="bb-skip" href="#bb-main">Skip to content</a>
+  <a class="bb-skip" href="#main">Skip to content</a>
   <div class="bb-side">
     <a class="bb-side__logo" data-bb-href="" aria-label="Cazyweb brand bible, home"><svg class="bb-side__svg" viewBox="0 0 1020 204" aria-hidden="true"><use href="#bb-logo"/></svg></a>
     <nav class="bb-nav" aria-label="Chapters">
@@ -456,7 +476,7 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
   <div class="bb-bar">
     <a class="bb-bar__logo" data-bb-href="" aria-label="Cazyweb brand bible, home"><svg class="bb-bar__word" viewBox="0 0 1020 204" aria-hidden="true"><use href="#bb-logo"/></svg><svg class="bb-bar__mark" viewBox="0 0 206 191" aria-hidden="true"><use href="#bb-mark"/></svg></a>
     <a class="bb-bar__back" data-bb-href=""><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-left"/></svg><span>Back<span class="bb-bar__backword"> to the bible</span></span></a>
-    <span class="bb-bar__mid"><button class="bb-bar__name" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="bb-sheet"><span class="bb-bar__label">Chapters</span><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-down"/></svg></button><span class="bb-bar__note" hidden>Shown in dark</span></span>
+    <span class="bb-bar__mid"><button class="bb-bar__name" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="bb-sheet"><span class="bb-bar__label">Chapters</span><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-down"/></svg></button></span>
     <a class="bb-bar__open" target="_blank" rel="noopener"><span class="bb-bar__openword">Open full page</span><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-open"/></svg></a>
     <span class="bb-bar__track" aria-hidden="true"><i class="bb-bar__line"></i></span>
   </div>
@@ -467,8 +487,8 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <g id="cw-logo"><path d="M206 81.1092C206 103.815 198.991 125.963 185.936 144.509C172.88 163.055 154.421 177.087 133.094 184.678C111.767 192.268 88.6212 193.044 66.8375 186.897C45.0538 180.751 25.7023 167.985 11.4435 150.355L43.6133 124.159C52.4781 135.121 64.509 143.057 78.0521 146.878C91.5951 150.699 105.985 150.217 119.244 145.498C132.503 140.779 143.98 132.055 152.096 120.525C160.212 108.995 164.57 95.2255 164.57 81.1092H206Z"/><path d="M156.453 10.4652C116.818 10.4652 106.909 49.7119 106.909 49.7119H205.996C205.996 49.7119 196.068 10.4652 156.453 10.4652Z"/><path d="M49.5436 99.425C76.9057 99.425 99.0871 77.1679 99.0871 49.7125C99.0871 22.257 76.9057 0 49.5436 0C22.1814 0 0 22.257 0 49.7125C0 77.1679 22.1814 99.425 49.5436 99.425Z"/><path d="M254 104.694C254 94.164 256.118 84.9655 260.354 77.0984C264.711 69.2313 270.702 63.1797 278.327 58.9436C286.074 54.7075 294.909 52.5894 304.834 52.5894C317.542 52.5894 328.132 55.9178 336.604 62.5746C345.198 69.2313 350.826 78.6113 353.488 90.7145H320.447C317.663 82.9685 312.277 79.0954 304.289 79.0954C298.6 79.0954 294.062 81.3345 290.673 85.8127C287.284 90.1699 285.589 96.4636 285.589 104.694C285.589 112.924 287.284 119.278 290.673 123.756C294.062 128.113 298.6 130.292 304.289 130.292C312.277 130.292 317.663 126.419 320.447 118.673H353.488C350.826 130.534 345.198 139.854 336.604 146.631C328.011 153.409 317.421 156.798 304.834 156.798C294.909 156.798 286.074 154.68 278.327 150.444C270.702 146.208 264.711 140.156 260.354 132.289C256.118 124.422 254 115.224 254 104.694Z"/><path d="M354.844 104.512C354.844 94.1034 356.781 84.9655 360.654 77.0984C364.648 69.2313 370.034 63.1797 376.812 58.9436C383.59 54.7075 391.154 52.5894 399.505 52.5894C406.646 52.5894 412.879 54.0418 418.205 56.9466C423.651 59.8513 427.827 63.6638 430.732 68.3841V54.0418H461.776V155.346H430.732V141.003C427.706 145.724 423.47 149.536 418.023 152.441C412.698 155.346 406.465 156.798 399.324 156.798C391.094 156.798 383.59 154.68 376.812 150.444C370.034 146.087 364.648 139.975 360.654 132.108C356.781 124.119 354.844 114.921 354.844 104.512ZM430.732 104.694C430.732 96.9477 428.553 90.8356 424.196 86.3574C419.96 81.8792 414.755 79.6401 408.583 79.6401C402.41 79.6401 397.145 81.8792 392.788 86.3574C388.552 90.7145 386.434 96.7661 386.434 104.512C386.434 112.258 388.552 118.431 392.788 123.03C397.145 127.508 402.41 129.747 408.583 129.747C414.755 129.747 419.96 127.508 424.196 123.03C428.553 118.552 430.732 112.44 430.732 104.694Z"/><path d="M504.206 129.747H548.141V155.346H469.53V130.655L511.65 79.6401H469.894V54.0418H547.233V78.7323L504.206 129.747Z"/><path d="M659.628 54.0418L596.087 203.456H562.682L585.92 151.896L544.708 54.0418H579.384L602.804 117.402L626.042 54.0418H659.628Z"/><path d="M807.197 54.0418L779.784 155.346H745.471L729.495 89.6252L712.974 155.346H678.843L651.247 54.0418H682.292L696.635 126.48L713.7 54.0418H746.56L763.807 126.116L777.968 54.0418H807.197Z"/><path d="M905.453 103.06C905.453 105.965 905.272 108.99 904.909 112.137H834.65C835.134 118.431 837.131 123.272 840.641 126.661C844.272 129.929 848.689 131.563 853.894 131.563C861.64 131.563 867.026 128.295 870.051 121.759H903.093C901.399 128.416 898.312 134.407 893.834 139.733C889.477 145.058 883.97 149.234 877.313 152.259C870.657 155.285 863.213 156.798 854.983 156.798C845.058 156.798 836.223 154.68 828.477 150.444C820.731 146.208 814.679 140.156 810.322 132.289C805.965 124.422 803.786 115.224 803.786 104.694C803.786 94.164 805.904 84.9655 810.141 77.0984C814.498 69.2313 820.549 63.1797 828.295 58.9436C836.041 54.7075 844.937 52.5894 854.983 52.5894C864.786 52.5894 873.501 54.6469 881.126 58.762C888.751 62.8771 894.681 68.7472 898.918 76.3722C903.275 83.9972 905.453 92.8931 905.453 103.06ZM873.682 94.8902C873.682 89.5647 871.867 85.3286 868.236 82.1818C864.605 79.0349 860.066 77.4615 854.62 77.4615C849.415 77.4615 844.998 78.9744 841.367 82.0002C837.857 85.026 835.678 89.3227 834.831 94.8902H873.682Z"/><path d="M943.798 68.3841C946.703 63.6638 950.879 59.8513 956.325 56.9466C961.772 54.0418 968.005 52.5894 975.025 52.5894C983.376 52.5894 990.94 54.7075 997.718 58.9436C1004.5 63.1797 1009.82 69.2313 1013.69 77.0984C1017.69 84.9655 1019.69 94.1034 1019.69 104.512C1019.69 114.921 1017.69 124.119 1013.69 132.108C1009.82 139.975 1004.5 146.087 997.718 150.444C990.94 154.68 983.376 156.798 975.025 156.798C967.884 156.798 961.651 155.406 956.325 152.622C951 149.718 946.824 145.905 943.798 141.185V155.346H912.754V21H943.798V68.3841ZM988.096 104.512C988.096 96.7661 985.918 90.7145 981.56 86.3574C977.324 81.8792 972.059 79.6401 965.766 79.6401C959.593 79.6401 954.328 81.8792 949.971 86.3574C945.735 90.8356 943.617 96.9477 943.617 104.694C943.617 112.44 945.735 118.552 949.971 123.03C954.328 127.508 959.593 129.747 965.766 129.747C971.938 129.747 977.203 127.508 981.56 123.03C985.918 118.431 988.096 112.258 988.096 104.512Z"/></g>
-  <path id="smile-wide" pathLength="1" d="M953.5 549.4 C965.3 556.0 976.9 563.3 988.8 569.1 C1000.7 574.8 1012.1 579.9 1025.2 584.0 C1038.3 588.1 1053.7 591.6 1067.3 593.5 C1081.0 595.5 1093.1 596.1 1107.0 595.5 C1120.8 595.0 1136.0 593.2 1150.2 590.1 C1164.3 587.1 1179.0 582.6 1191.9 577.4 C1204.7 572.2 1215.6 566.5 1227.2 559.0 C1238.8 551.6 1251.6 542.0 1261.7 532.5 C1271.7 523.0 1280.0 513.6 1287.7 502.2 C1295.4 490.8 1302.6 476.6 1307.9 464.0 C1313.3 451.4 1316.6 439.5 1319.9 426.6 C1323.2 413.7 1325.2 400.1 1327.9 386.8"/>
-  <path id="smile-phone" pathLength="1" d="M350.0 1064.6 C368.1 1074.5 385.9 1085.5 404.2 1094.2 C422.5 1103.0 439.9 1110.8 459.9 1117.1 C479.9 1123.4 503.5 1129.0 524.4 1132.1 C545.2 1135.1 563.9 1136.1 585.1 1135.3 C606.2 1134.5 629.6 1131.9 651.4 1127.4 C673.1 1122.9 695.7 1116.0 715.4 1108.1 C735.1 1100.2 751.9 1091.5 769.8 1080.0 C787.7 1068.6 807.6 1054.2 823.0 1039.6 C838.4 1025.0 850.5 1010.0 862.4 992.5 C874.3 975.0 886.2 953.7 894.6 934.4 C903.0 915.1 908.3 896.5 912.8 876.7 C917.2 856.8 918.5 835.8 921.4 815.3"/>
+  <path id="rim-wide" pathLength="1" d="M979.6 471.9 C989.9 482.7 999.3 494.8 1010.6 504.3 C1021.9 513.8 1034.2 522.5 1047.3 529.1 C1060.4 535.7 1074.8 540.8 1089.2 543.8 C1103.5 546.8 1118.9 548.2 1133.4 547.2 C1148.0 546.1 1162.8 542.7 1176.7 537.6 C1190.6 532.6 1204.2 524.8 1216.7 516.8 C1229.2 508.8 1241.6 500.2 1251.8 489.6 C1262.0 479.0 1271.3 466.2 1277.8 453.0 C1284.4 439.7 1288.3 424.5 1290.9 409.9 C1293.6 395.2 1292.7 379.9 1293.6 364.9"/>
+  <path id="rim-phone" pathLength="1" d="M419.1 977.5 C433.6 990.2 446.8 1004.3 462.7 1015.6 C478.6 1026.9 496.7 1037.6 514.7 1045.2 C532.7 1052.8 551.4 1058.1 570.8 1061.3 C590.2 1064.5 611.4 1065.8 631.0 1064.5 C650.7 1063.2 670.2 1059.3 688.7 1053.3 C707.1 1047.3 724.7 1038.3 741.8 1028.4 C758.9 1018.5 776.5 1006.9 791.3 993.8 C806.1 980.6 819.6 966.0 830.5 949.5 C841.5 933.0 850.6 913.4 856.9 894.6 C863.3 875.9 864.8 856.2 868.8 837.0"/>
   <path id="ph-arrow" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/>
 </defs></svg>
 <a class="skip" href="#main">Skip to content</a>
@@ -511,25 +531,25 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
     <source media="(max-width: 767px)" type="image/avif" srcset="../../assets/web/hero-phone-780.avif 780w, ../../assets/web/hero-phone-1170.avif 1170w" sizes="min(100vw, 562px)" width="1170" height="1290">
     <source media="(max-width: 767px)" srcset="../../assets/web/hero-phone-780.webp 780w, ../../assets/web/hero-phone-1170.webp 1170w" sizes="min(100vw, 562px)" width="1170" height="1290">
     <source type="image/avif" srcset="../../assets/web/hero-wide-1440.avif 1440w, ../../assets/web/hero-wide-2160.avif 2160w, ../../assets/web/hero-wide-2880.avif 2880w" sizes="100vw">
-    <img class="hero__img" src="../../assets/web/hero-wide-1440.webp" srcset="../../assets/web/hero-wide-1440.webp 1440w, ../../assets/web/hero-wide-2160.webp 2160w, ../../assets/web/hero-wide-2880.webp 2880w" sizes="100vw" width="1440" height="820" fetchpriority="high" alt="The Cazyweb smile in polished chrome, with an online store reflected in it and a thin line of blue light along the inside of the smile">
+    <img class="hero__img" src="../../assets/web/hero-wide-1440.webp" srcset="../../assets/web/hero-wide-1440.webp 1440w, ../../assets/web/hero-wide-2160.webp 2160w, ../../assets/web/hero-wide-2880.webp 2880w" sizes="100vw" width="1440" height="820" fetchpriority="high" alt="The Cazyweb smile in polished chrome, with an online store reflected in it and a soft blue rim light along the inner edge of the smile">
   </picture>
   
   <div class="hero__face" aria-hidden="true">
   <svg class="hero__off is-wide" viewBox="-97 0 1581 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <mask id="runWide" maskUnits="userSpaceOnUse" x="930" y="380" width="420" height="240"><rect x="930" y="380" width="420" height="240" fill="#fff"/><use href="#smile-wide" stroke="#000" stroke-width="110" fill="none" stroke-dasharray="1 1"/></mask>
-    <image data-href="../../assets/web/hero-line-off-wide.webp" x="930" y="380" width="420" height="240" mask="url(#runWide)"/>
+    <filter id="softWide" filterUnits="userSpaceOnUse" x="940" y="350" width="400" height="240"><feGaussianBlur stdDeviation="8"/></filter>
+    <mask id="runWide" maskUnits="userSpaceOnUse" x="940" y="350" width="400" height="240"><rect x="940" y="350" width="400" height="240" fill="#fff"/><g filter="url(#softWide)"><use href="#rim-wide" stroke="#000" stroke-width="140" fill="none" stroke-dasharray="1 1"/></g></mask>
+    <image data-href="../../assets/web/hero-rim-off-wide.webp" x="940" y="350" width="400" height="240" mask="url(#runWide)"/>
   </svg>
   <svg class="hero__off is-phone" viewBox="120 280 1040 1147" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
-    <mask id="runPhone" maskUnits="userSpaceOnUse" x="314" y="805" width="643" height="368"><rect x="314" y="805" width="643" height="368" fill="#fff"/><use href="#smile-phone" stroke="#000" stroke-width="168" fill="none" stroke-dasharray="1 1"/></mask>
-    <image data-href="../../assets/web/hero-line-off-phone.webp" x="314" y="805" width="643" height="368" mask="url(#runPhone)"/>
+    <filter id="softPhone" filterUnits="userSpaceOnUse" x="329" y="759" width="613" height="368"><feGaussianBlur stdDeviation="12.3"/></filter>
+    <mask id="runPhone" maskUnits="userSpaceOnUse" x="329" y="759" width="613" height="368"><rect x="329" y="759" width="613" height="368" fill="#fff"/><g filter="url(#softPhone)"><use href="#rim-phone" stroke="#000" stroke-width="214" fill="none" stroke-dasharray="1 1"/></g></mask>
+    <image data-href="../../assets/web/hero-rim-off-phone.webp" x="329" y="759" width="613" height="368" mask="url(#runPhone)"/>
   </svg>
-  <svg class="hero__pulse is-wide" viewBox="-97 0 1581 900" preserveAspectRatio="xMidYMid slice"><filter id="glow-wide" filterUnits="userSpaceOnUse" x="-97" y="0" width="1700" height="1600"><feGaussianBlur stdDeviation="7.0"/></filter><use href="#smile-wide" stroke="#3E78FF" stroke-width="15" filter="url(#glow-wide)"/><use href="#smile-wide" stroke="#A9C6FF" stroke-width="3.6" stroke-dasharray=".97 1" stroke-linecap="round"/></svg>
-  <svg class="hero__pulse hero__spark is-wide" viewBox="-97 0 1581 900" preserveAspectRatio="xMidYMid slice"><use href="#smile-wide" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round" stroke-dasharray=".14 3" stroke-dashoffset=".14"/></svg>
-  <svg class="hero__pulse is-phone" viewBox="120 280 1040 1147" preserveAspectRatio="xMidYMin meet"><filter id="glow-phone" filterUnits="userSpaceOnUse" x="-97" y="0" width="1700" height="1600"><feGaussianBlur stdDeviation="10.7"/></filter><use href="#smile-phone" stroke="#3E78FF" stroke-width="23" filter="url(#glow-phone)"/><use href="#smile-phone" stroke="#A9C6FF" stroke-width="5.5" stroke-dasharray=".97 1" stroke-linecap="round"/></svg>
-  <svg class="hero__pulse hero__spark is-phone" viewBox="120 280 1040 1147" preserveAspectRatio="xMidYMin meet"><use href="#smile-phone" stroke="#FFFFFF" stroke-width="7.0" stroke-linecap="round" stroke-dasharray=".14 3" stroke-dashoffset=".14"/></svg>
   </div>
+  
+  <template id="hero-depth"><div class="hero__depth"><picture class="hero__ground"><source media="(max-width: 767px)" srcset="../../assets/web/hero-depth-ground-phone.webp"><img src="../../assets/web/hero-depth-ground-wide.webp" alt=""></picture><picture class="hero__ball"><source media="(max-width: 767px)" srcset="../../assets/web/hero-depth-ball-phone.webp"><img src="../../assets/web/hero-depth-ball-wide.webp" alt=""></picture><picture class="hero__lid"><source media="(max-width: 767px)" srcset="../../assets/web/hero-depth-lid-phone.webp"><img src="../../assets/web/hero-depth-lid-wide.webp" alt=""></picture></div></template>
   <script>
-  // Once per page: when the photo is here, the light starts from its arrival, however late that is. No photo: no light, no broken picture.
+  // Once per page: when the photo is here, the rim light starts from its arrival, however late that is. No photo: no light, no broken picture.
   (function (hero) {
     if (hero.dataset.light) return;
     hero.dataset.light = 'on';
@@ -539,38 +559,42 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
     function gone() { hero.classList.add('is-bare'); }
     // Drawn once and done: without this a change of layout could start it again.
     hero.addEventListener('animationend', function end(e) { if (e.animationName !== 'covered') return; hero.classList.remove('is-run'); hero.dataset.light = 'done'; hero.removeEventListener('animationend', end); });
+    off.addEventListener('error', function () { off.removeAttribute('href'); }); // the cover did not load: the light is simply on
     if (!still) off.setAttribute('href', off.dataset.href);
     if (photo.complete) here(); else { photo.addEventListener('load', here, { once: true }); photo.addEventListener('error', gone, { once: true }); }
   })(document.currentScript.parentNode);
   </script>
   <div class="wrap hero__copy">
     <div class="hero__col" id="hero-copy">
-      <h1 id="hero-title"><span>We grow your store.</span> <span>We get paid on the uplift.</span></h1>
-      <p class="hero__lead">Research-led CRO, email, ads and design for ecommerce brands.</p>
+      <p class="hero__eyebrow">Premium conversion optimization for ecommerce brands and agencies</p>
+      <h1 id="hero-title"><span>Grow your store.</span> <span>Pay when a test wins.</span></h1>
+      <p class="hero__lead">On our performance plan, we research your store, build the changes and A/B test each one. Our commission comes only from uplift we prove.</p>
       <div class="hero__acts">
         <a class="btn btn--main" href="https://cazyweb.com/free-audit"><span>Get a free CRO audit</span><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></a>
-        <a class="btn btn--line" href="https://cazyweb.com/pricing">See plans</a>
+        <a class="btn btn--line" href="#how">See how it works</a>
       </div>
       <div class="doors">
-        <a class="door" href="#brands"><b>For ecommerce brands <svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></b>A performance plan, or a monthly plan.</a>
-        <a class="door" href="https://cazyweb.com/partners"><b>For agencies <svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></b><span class="nb">Add a white-label</span> CRO team.</a>
+        <a class="door" href="#brands"><b>For ecommerce brands <svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></b>Choose the performance plan or a monthly one.</a>
+        <a class="door" href="https://cazyweb.com/partners"><b>For agencies <svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></b>Run A/B tests under your name.</a>
       </div>
     </div>
   </div>
 </section>
 
 <section class="spec" aria-label="Cazyweb in figures">
-  <ul class="wrap">
+  <ul class="wrap cw-light">
     <li><b>1000+</b> projects delivered</li>
     <li><b>20+</b> specialists</li>
-    <li><b>+140%</b> peak client sales growth</li>
+    <li><b>8</b> published research papers</li>
   </ul>
 </section>
 
 <section class="wins wrap" id="wins" aria-labelledby="wins-title">
+  
+  <div id="wins-hold">
   <div class="wins__head">
-    <h2 id="wins-title">Real results from live A/B tests</h2>
-    <p>We work under NDA, so brand names stay masked. We walk you through the full reports on a discovery call.</p>
+    <h2 id="wins-title">Four A/B test wins, with the numbers</h2>
+    <p>We work under NDA, so brand names stay private, but we'll go through the full reports with you on a discovery call.</p>
   </div>
   <div class="plot" id="wins-grid">
     <p class="plot__name">Revenue per visitor, by test</p>
@@ -578,8 +602,8 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
       <div class="plot__axis" aria-hidden="true"><i></i><span style="--at:0">0%</span><span style="--at:10">+10%</span><span style="--at:20">+20%</span><span style="--at:30">+30%</span><span style="--at:40">+40%</span></div>
       
       <div class="plot__lane" id="lane" aria-hidden="true">
-        <svg viewBox="0 0 300 40" preserveAspectRatio="none"><path id="wins-line" d="M0 18.9 C33.3 19.03 66.7 19.04 100 19.3 C133.3 19.56 166.7 29.2 200 29.2"/><path class="is-open" d="M200 29.2 C233.3 29.2 266.7 13.7 300 2"/></svg>
-        <div class="plot__lit"><svg viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M0 18.9 C33.3 19.03 66.7 19.04 100 19.3 C133.3 19.56 166.7 29.2 200 29.2"/><path class="is-open" d="M200 29.2 C233.3 29.2 266.7 13.7 300 2"/></svg></div>
+        <svg viewBox="0 0 300 40" preserveAspectRatio="none"><path id="wins-line" d="M0 18.9 C33.3 19.03 66.7 19.06 100 19.3 C133.3 19.54 166.7 23.8 200 23.8 C233.3 23.8 266.7 10.6 300 .7"/></svg>
+        <div class="plot__lit"><svg viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M0 18.9 C33.3 19.03 66.7 19.06 100 19.3 C133.3 19.54 166.7 23.8 200 23.8 C233.3 23.8 266.7 10.6 300 .7"/></svg></div>
       </div>
       <ul>
         <li style="--n:0;--v:21.1">
@@ -587,8 +611,8 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
             <div class="win__stage"><img src="../../assets/web/win-pan.webp" style="--w:592;--foot:42.92" width="592" height="444" loading="lazy" alt="Cream frying pan resting on a chrome smile"><b aria-hidden="true">+21.1%</b></div>
             <p class="win__fig">+21.1%<small> revenue per visitor</small></p>
             <div class="win__text">
-              <h3>Sticky add-to-cart on product pages</h3>
-              <p class="win__brand">DTC cookware brand, EU</p>
+              <h3>Add-to-cart button that stays in view</h3>
+              <p class="win__brand">DTC cookware brand</p>
               <p class="win__more"><b>+25.3%</b> conversion rate</p>
               <div class="win__state"><span class="tag tag--sig">91% significance</span></div>
               <span class="win__cue">Read the case study <svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></span>
@@ -600,46 +624,45 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
             <div class="win__stage"><img src="../../assets/web/win-plant.webp" style="--w:502;--foot:49.36" width="502" height="439" loading="lazy" alt="Potted plant resting on a chrome smile"><b aria-hidden="true">+20.7%</b></div>
             <p class="win__fig">+20.7%<small> revenue per visitor</small></p>
             <div class="win__text">
-              <h3>Volume discount display on the product page</h3>
-              <p class="win__brand">Home &amp; garden brand, EU</p>
+              <h3>Volume discounts shown on the product page</h3>
+              <p class="win__brand">Home products brand, EU</p>
               <p class="win__more"><b>+13.5%</b> conversion rate</p>
               <div class="win__state"><span class="tag tag--sig">96% significance</span></div>
               <span class="win__cue">Read the case study <svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></span>
             </div>
           </a>
         </li>
-        <li style="--n:2;--v:10.8">
-          <a class="win" href="https://cazyweb.com/case-studies/nordic-home-brand">
-            <div class="win__stage"><img src="../../assets/web/win-lamp.webp" style="--w:499;--foot:50.37" width="499" height="464" loading="lazy" alt="Wooden table lamp resting on a chrome smile"><b aria-hidden="true">+10.8%</b></div>
-            <p class="win__fig">+10.8%<small> revenue per visitor</small></p>
+        <li style="--n:2;--v:16.2">
+          <div class="win">
+            <div class="win__stage"><img src="../../assets/web/win-lamp.webp" style="--w:499;--foot:50.37" width="499" height="464" loading="lazy" alt="Wooden table lamp resting on a chrome smile"><b aria-hidden="true">+16.2%</b></div>
+            <p class="win__fig">+16.2%<small> revenue per visitor</small></p>
             <div class="win__text">
-              <h3>Product trust tags on the product page</h3>
-              <p class="win__brand">Nordic home brand, EU</p>
-              <p class="win__more"><b>+13.2%</b> conversion rate</p>
-              <div class="win__state"><span class="tag tag--open">Winning</span> <span class="win__note" style="margin:0">No significance figure</span></div>
-              <span class="win__cue">Read the case study <svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></span>
+              <h3>Image gallery tabs on the product page</h3>
+              <p class="win__brand">Home products brand, EU</p>
+              <p class="win__more"><b>+23.5%</b> conversion rate</p>
+              <div class="win__state"><span class="tag tag--sig">98% significance</span></div>
             </div>
-          </a>
+          </div>
         </li>
-        <li style="--n:3;--v:38">
-          <a class="win" href="https://cazyweb.com/case-studies/minimalist-homeware">
-            <div class="win__stage"><img src="../../assets/web/win-vase.webp" style="--w:521;--foot:50.2" width="521" height="466" loading="lazy" alt="Stoneware vase resting on a chrome smile"><b aria-hidden="true">+38.0%</b></div>
-            <p class="win__fig">+38.0%<small> revenue per visitor</small></p>
+        <li style="--n:3;--v:39.3">
+          <div class="win">
+            <div class="win__stage"><img src="../../assets/web/win-device.webp" style="--w:521;--foot:50.2" width="521" height="466" loading="lazy" alt="LED skincare wand resting on a chrome smile"><b aria-hidden="true">+39.3%</b></div>
+            <p class="win__fig">+39.3%<small> revenue per visitor</small></p>
             <div class="win__text">
-              <h3>Trust section on product pages</h3>
-              <p class="win__brand">Minimalist homeware brand, EU</p>
-              <p class="win__more">The highest lift here, with no significance figure behind it.</p>
-              <div class="win__state"><span class="tag tag--open">Winning</span></div>
-              <span class="win__cue">Read the case study <svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></span>
+              <h3>Above-the-fold decision block on product pages</h3>
+              <p class="win__brand">Home beauty device brand</p>
+              <p class="win__more"><b>+36.9%</b> conversion rate</p>
+              <div class="win__state"><span class="tag tag--sig">89% significance</span></div>
             </div>
-          </a>
+          </div>
         </li>
       </ul>
-      <div class="plot__lane plot__dots" id="dots" aria-hidden="true"><i class="dot" style="--n:0;--v:21.1"></i><i class="dot" style="--n:1;--v:20.7"></i><i class="dot dot--open" style="--n:2;--v:10.8"></i><i class="dot dot--open" style="--n:3;--v:38"></i></div>
+      <div class="plot__lane plot__dots" id="dots" aria-hidden="true"><i class="dot" style="--n:0;--v:21.1"></i><i class="dot" style="--n:1;--v:20.7"></i><i class="dot" style="--n:2;--v:16.2"></i><i class="dot" style="--n:3;--v:39.3"></i></div>
     </div>
   </div>
+  </div>
   <div class="wins__foot">
-    <p>Each point is one test against its control, measured with Intelligems. A hollow point is ahead of the control, with no significance figure to show.</p>
+    <p>Each point is one test against the original page, measured with Intelligems.</p>
     <a class="btn btn--line" href="https://cazyweb.com/case-studies">View all case studies</a>
   </div>
 </section>
@@ -649,7 +672,7 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
     <div class="wrap">
       <div class="how__intro">
         <h2 id="how-title">How the performance plan works</h2>
-        <p>Research first, then live tests with your own visitors.</p>
+        <p>Research first, then A/B tests with your own visitors.</p>
       </div>
     </div>
     <picture>
@@ -660,18 +683,18 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
   <ol class="steps wrap">
     <li class="step">
       <h3>Research</h3>
-      <p>A 30-minute kickoff call, then a written audit in two working days. It covers your product page, cart and checkout, with a list of tests.</p>
+      <p>A 30-minute kickoff call and read access, then a written audit in two working days. It covers your product page, cart and checkout, and lists what to test first.</p>
     </li>
     <li class="step">
       <h3>Test</h3>
-      <p>Every change runs as a controlled A/B test on your store. You see every test and its result.</p>
+      <p>Every change runs as a controlled A/B test on your store. You see every test, including the ones that lose.</p>
     </li>
     <li class="step">
       <h3>Roll out</h3>
-      <p>The winning version goes live on your store. The result is kept in a report with its data and significance.</p>
+      <p>The winner goes live on your store. You can audit its report, with the data, significance level and revenue estimate behind it.</p>
     </li>
   </ol>
-  <p class="team wrap">One team covers <a href="https://cazyweb.com/services/cro">CRO</a>, <a href="https://cazyweb.com/email-marketing">email</a>, <a href="https://cazyweb.com/ads">ads</a>, <a href="https://cazyweb.com/services/website-design-development">design and development</a> and <a href="https://cazyweb.com/services/custom-apps">AI systems</a>.</p>
+  <p class="team wrap">One team of 20+ covers <a href="https://cazyweb.com/services/cro">CRO</a>, <a href="https://cazyweb.com/email-marketing">email</a>, <a href="https://cazyweb.com/ads">ads</a>, <a href="https://cazyweb.com/services/website-design-development">design and development</a>, and <a href="https://cazyweb.com/services/custom-apps">AI systems</a>.</p>
 </section>
 
 <section class="plans wrap" id="plans" aria-labelledby="plans-title">
@@ -685,12 +708,12 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
     </div>
   </div>
   <div class="pay__foot">
-    <p>When one does, we earn a commission on the uplift it brings.</p>
+    <p>Then we earn a commission on the uplift, at a rate agreed before launch.</p>
   </div>
   <div class="ways">
     <div class="way" id="brands">
       <h3>For ecommerce brands</h3>
-      <p>The performance plan and the free audit are for stores with at least 1,000 orders or $250,000 in revenue a month.</p>
+      <p>The performance plan, free audit and free first test are for stores with 1,000+ orders a month or $250,000+ in monthly revenue.</p>
       <div class="way__acts"><a class="btn btn--main" href="https://cazyweb.com/free-audit"><span>Get a free CRO audit</span><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></a><a class="link" href="https://cazyweb.com/pricing">See plans</a></div>
       <ul>
         <li>Or pick a plan</li>
@@ -701,12 +724,12 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
     </div>
     <div class="way" id="agencies">
       <h3>For agencies</h3>
-      <p>We run research, experiments and verified uplift under your brand. You keep the client and own the relationship.</p>
+      <p>Research, design and A/B tests under your brand. You own the relationship, and nobody joins your payroll.</p>
       <div class="way__acts"><a class="btn btn--line" href="https://cazyweb.com/partners">Become a partner</a></div>
       <ul>
         <li>What a partner gets</li>
         <li>A dedicated designer, developer and project manager</li>
-        <li>An NDA, and a client portal to put in front of your clients</li>
+        <li>An NDA, weekly delivery with visible time logs, and a client portal you can show</li>
         <li>Overlap with US and EU working hours</li>
       </ul>
     </div>
@@ -715,8 +738,8 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
 
 <section class="close" aria-labelledby="close-title">
   <div class="wrap close__copy">
-    <h2 id="close-title">See what to test first on your store</h2>
-    <p>Get a written audit of your product page, cart and checkout, with a list of tests. You keep it.</p>
+    <h2 id="close-title">Find out what we'd test first</h2>
+    <p>You keep the written audit, and it's free for stores with 1,000+ orders a month or $250,000+ in monthly revenue.</p>
     <a class="btn btn--main" href="https://cazyweb.com/free-audit"><span>Get a free CRO audit</span><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></a>
   </div>
   <div class="close__pic">
@@ -724,7 +747,10 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
       <source media="(max-width: 859px)" srcset="../../assets/web/curve-phone-780.webp 780w, ../../assets/web/curve-phone-1170.webp 1170w" sizes="100vw" width="1170" height="1164">
       <img src="../../assets/web/curve-wide-1440.webp" srcset="../../assets/web/curve-wide-1440.webp 1440w, ../../assets/web/curve-wide-2160.webp 2160w, ../../assets/web/curve-wide-2880.webp 2880w" sizes="100vw" width="1440" height="810" loading="lazy" alt="Close view of the chrome smile with a blue line rising along it">
     </picture>
-    <p class="close__tag"><b>+17.8%</b> average lift on winning tests</p>
+    
+    <template id="curve-off-wide"><svg class="close__off" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="off-soft-wide" filterUnits="userSpaceOnUse" x="-60" y="0" width="1660" height="900"><feGaussianBlur stdDeviation="10"/></filter><mask id="off-wide" maskUnits="userSpaceOnUse" x="-60" y="0" width="1660" height="900"><g filter="url(#off-soft-wide)" fill="none"><path d="M-20 658 C60 696 150 732 240 753 C320 772 400 780 480 778 C560 776 640 766 720 746 C800 724 880 690 960 644 C1000 620 1040 588 1080 555 C1120 518 1160 474 1200 422 C1230 380 1260 326 1290 250" stroke="#fff" stroke-width="120"/><path class="close__run" d="M-20 658 C60 696 150 732 240 753 C320 772 400 780 480 778 C560 776 640 766 720 746 C800 724 880 690 960 644 C1000 620 1040 588 1080 555 C1120 518 1160 474 1200 422 C1230 380 1260 326 1290 250" stroke="#000" stroke-width="190" pathLength="1000" stroke-dasharray="1000 1100"/></g></mask></defs><image data-href="../../assets/web/curve-off-wide.webp" width="1600" height="900" preserveAspectRatio="none" mask="url(#off-wide)"/></svg></template>
+    <template id="curve-off-phone"><svg class="close__off" viewBox="0 0 1170 1164" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="off-soft-phone" filterUnits="userSpaceOnUse" x="-60" y="0" width="1230" height="1164"><feGaussianBlur stdDeviation="10"/></filter><mask id="off-phone" maskUnits="userSpaceOnUse" x="-60" y="0" width="1230" height="1164"><g filter="url(#off-soft-phone)" fill="none"><path d="M-20 921 C60 899 125 877 189 851 C255 822 318 783 378 737 C446 684 508 622 567 555 C620 496 666 446 709 390 C752 334 786 272 814 200 C828 164 840 125 850 85" stroke="#fff" stroke-width="150"/><path class="close__run" d="M-20 921 C60 899 125 877 189 851 C255 822 318 783 378 737 C446 684 508 622 567 555 C620 496 666 446 709 390 C752 334 786 272 814 200 C828 164 840 125 850 85" stroke="#000" stroke-width="220" pathLength="1000" stroke-dasharray="1000 1100"/></g></mask></defs><image data-href="../../assets/web/curve-off-phone.webp" width="1170" height="1164" preserveAspectRatio="none" mask="url(#off-phone)"/></svg></template>
+    <p class="close__tag">Winning tests average <b>+17.8%</b> revenue per visit</p>
   </div>
 </section>
 
@@ -797,49 +823,5 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
     </div>
   </div>
 </footer>
-
-<!-- PROOF ONLY: start. Delete from here to the end marker and the page is clean.
-     The heading switch. It is on the page only when the address carries ?proof; without it nothing here is shown, focusable or read out. -->
-<template id="proof">
-<div class="proof" role="group" aria-label="Heading">
-  <span>Heading</span>
-  <button type="button" data-set="live" aria-pressed="true">live</button>
-  <button type="button" data-set="recommended" aria-pressed="false">recommended</button>
-</div>
-</template>
-<template id="set-1a">
-  <p class="hero__eyebrow">CRO, email, ads and design for ecommerce brands</p>
-  <h1 id="hero-title"><span>Your store earns more.</span> <span>Then we get paid.</span></h1>
-  <p class="hero__lead">On our performance plan, we research your store, build the changes and A/B test each one with your own visitors.</p>
-  <div class="hero__acts">
-    <a class="btn btn--main" href="https://cazyweb.com/free-audit"><span>Get a free CRO audit</span><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></a>
-    <a class="btn btn--line" href="#how">See how it works</a>
-  </div>
-  <div class="doors">
-    <a class="door" href="#brands"><b>For ecommerce brands <svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></b>A performance plan, or a monthly plan.</a>
-    <a class="door" href="https://cazyweb.com/partners"><b>For agencies <svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></b><span class="nb">Add a white-label</span> CRO team.</a>
-  </div>
-</template>
-<style>
-.proof { position: absolute; right: 20px; bottom: 4px; z-index: 2; display: flex; align-items: center; gap: 2px; padding: 0 4px 0 12px; height: 32px; border-radius: var(--cw-r-pill); background: #15181D; border: 1px solid #343A43; font: 400 12px/1 var(--cw-mono); color: #8E96A3; }
-.proof button { position: relative; height: 24px; padding: 0 10px; border: 0; border-radius: var(--cw-r-pill); background: none; color: #C9CED6; font: inherit; cursor: pointer; }
-.proof button::before { content: ''; position: absolute; inset: -4px 0; }
-.proof button[aria-pressed="true"] { background: #131C33; color: #8FB0FF; }
-@media print { .proof { display: none; } }
-</style>
-<script>
-(function () {
-  if (!new URLSearchParams(location.search).has('proof')) return;
-  document.querySelector('.hero').appendChild(document.getElementById('proof').content.cloneNode(true)); // in the hero's empty strip, so it scrolls away with it and covers nothing
-  var box = document.getElementById('hero-copy'), live = box.innerHTML, next = document.getElementById('set-1a').innerHTML;
-  var buttons = document.querySelectorAll('.proof button');
-  function show(name) {
-    box.innerHTML = name === 'live' ? live : next;
-    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === name)); });
-  }
-  buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.set); }); });
-})();
-</script>
-<!-- PROOF ONLY: end -->
 </body>
 </html>

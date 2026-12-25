@@ -9,6 +9,8 @@
   var slim = html.getAttribute('data-bb-rail') === 'slim';
   var chapter = html.getAttribute('data-bb-chapter') || '';
   var bare = html.classList.contains('bb-bare');
+  /* Dark and light exist in the app only, so only the App chapter and the Tests hub have the switch */
+  var modes = chapter === 'app' && html.getAttribute('data-bb-theme') !== 'host', hub = modes && slim && window.cwHub;
   /* One finished piece of the Promotion chapter: a page of its own beside the chapter's index */
   var piece = slim && chapter === 'promotion' && !/(\/|\/index\.html)$/.test(location.pathname);
 
@@ -26,6 +28,9 @@
 
   function startRail() {
     rail.classList.add(slim ? 'bb-is-slim' : 'bb-is-full');
+    var themes = $('[data-bb-themes]', rail);
+    if (hub) { themes.className = 'bb-seg'; rail.querySelector('.bb-bar').insertBefore(themes, $('.bb-bar__open', rail)); }
+    else if (!modes || slim) themes.remove();
     var name = '';
     $$('.bb-nav__link', rail).forEach(function (a) {
       if (a.getAttribute('data-bb-for') !== chapter) return;
@@ -178,7 +183,8 @@
     var list = $('.bb-side .bb-nav', rail).cloneNode(true), foot = document.createElement('div');
     sheet.appendChild(list);
     foot.className = 'bb-sheet__foot';
-    if (!slim) { var t = $('.bb-side__theme', rail).cloneNode(true); t.className = 'bb-seg'; foot.appendChild(t); }
+    var themes = $('[data-bb-themes]', rail);
+    if (themes) { var t = themes.cloneNode(true); t.className = 'bb-seg'; foot.appendChild(t); }
     foot.insertAdjacentHTML('beforeend', '<button class="bb-sheet__close" type="button" aria-label="Close"><svg class="bb-i" viewBox="0 0 256 256" aria-hidden="true"><use href="#bb-i-x"/></svg></button>');
     sheet.appendChild(foot);
     var isOpen = false;
@@ -212,31 +218,31 @@
     addEventListener('resize', function () { if (!slim && innerWidth >= 1024) hide(true); });
   }
 
-  /* Theme. Only pages of the bible are switched. A slim page, or one marked as host, keeps its own. */
+  /* Theme: the App chapter turns itself, the Tests hub turns through its own setting. Every other page is dark. */
   function startTheme() {
-    var own = slim || html.getAttribute('data-bb-theme') === 'host';
-    if (own) {
-      $$('[data-bb-themes]', rail).forEach(function (n) { n.hidden = true; });
-      /* Someone who chose light is told why these three do not follow. The brand book has light pages and dark ones. */
-      if (slim && !piece && /^(brand|promotion|motion)$/.test(chapter)) {
-        var note = $('.bb-bar__note', rail), tell = function () { var t; try { t = localStorage.getItem('bb-theme'); } catch (x) {} note.hidden = t !== 'light'; rail.classList.toggle('bb-has-note', t === 'light'); };
-        if (chapter === 'brand') note.textContent = 'Fixed colors';
-        tell(); addEventListener('storage', tell);
-      }
-      return;
-    }
+    if (!$('[data-bb-themes]', rail)) return;
     function show() {
       var light = html.classList.contains('cw-light');
-      hubLinks();
+      if (hub) html.classList.toggle('bb-light', light); else hubLinks();
       $$('[data-bb-theme-set]', rail).forEach(function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-bb-theme-set') === 'light') === light)); });
     }
-    function set(t) { html.classList.toggle('cw-light', t === 'light'); html.classList.toggle('bb-light', t === 'light'); show(); }
+    function set(t) {
+      t = t === 'light' ? t : 'dark';
+      if (hub) { if (hub.S.theme !== t) hub.set({ theme: t }); }
+      else { html.classList.toggle('cw-light', t === 'light'); html.classList.toggle('bb-light', t === 'light'); }
+      show();
+    }
     rail.addEventListener('click', function (e) {
       var b = e.target.closest('[data-bb-theme-set]'); if (!b) return;
       set(b.getAttribute('data-bb-theme-set'));
       try { localStorage.setItem('bb-theme', b.getAttribute('data-bb-theme-set')); } catch (x) {}
     });
     addEventListener('storage', function (e) { if (e.key === 'bb-theme') set(e.newValue); });
+    if (hub && !bare) {
+      /* A mode in the address wins, then the saved choice. The hub can also turn itself, from its own menu. */
+      if (!/[?&]theme=/.test(location.search)) try { if (localStorage.getItem('bb-theme') === 'light') set('light'); } catch (x) {}
+      new MutationObserver(show).observe(html, { attributes: true, attributeFilter: ['class'] });
+    }
     show();
   }
 
@@ -300,6 +306,14 @@
       var stage = $('.bb-frame__stage', box), view = $('.bb-frame__view', box), src = root + box.getAttribute('data-bb-frame');
       var size = innerWidth < 768 ? 390 : 1440;
       function fit() {
+        /* data-bb-real: the page at its real size, as wide as the stage, never scaled */
+        if (box.hasAttribute('data-bb-real')) {
+          var full = stage.clientWidth;
+          view.style.width = (size === 390 ? Math.min(390, full) : full) + 'px'; view.style.height = stage.style.height = Math.round(Math.min(760, Math.max(440, innerHeight - 190))) + 'px';
+          view.style.transform = 'translateX(-50%)';
+          $$('[data-bb-width]', box).forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-bb-width') === size)); });
+          return;
+        }
         /* A phone is shown at its real size on a wide screen. A frame that stays in view while the reader scrolls is no taller than the window. */
         var w = stage.clientWidth, tall = size === 390 ? 844 : 900, h = size === 390 ? Math.min(844, w * 844 / 390) : w * .625, cs = getComputedStyle(box);
         if (size === 390 && cs.position === 'sticky') h = Math.min(h, Math.max(w * .625, innerHeight - parseFloat(cs.top) - (box.offsetHeight - stage.offsetHeight) - 24));
@@ -315,7 +329,7 @@
       fit();
       $$('[data-bb-frame-open]', box).forEach(function (a) { a.href = hubTheme(src); });
       if (window.self !== window.top) return; /* never a frame inside a frame */
-      var see = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { view.src = hubTheme(src); see.disconnect(); } }, { rootMargin: '300px' });
+      var see = new IntersectionObserver(function (e) { if (e.some(function (x) { return x.isIntersecting; })) { if (!view.getAttribute('src')) view.src = hubTheme(src); see.disconnect(); } }, { rootMargin: '300px' });
       see.observe(stage);
     });
   }
