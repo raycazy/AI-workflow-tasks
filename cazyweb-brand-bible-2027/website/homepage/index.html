@@ -30,7 +30,7 @@
 
 <script defer src="../../assets/web/gsap.min.js?v=28033e44"></script>
 <script defer src="../../assets/web/scrolltrigger.min.js?v=ad33c2df"></script>
-<script defer src="../../assets/web/homepage.js?v=99afa7b5"></script>
+<script defer src="../../assets/web/homepage.js?v=ed66389e"></script>
 <style>
 :root {
   --cw-figure: 500 clamp(28px, 3.05vw, 44px)/1 var(--cw-font);         
@@ -65,7 +65,7 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
   .link:hover { text-decoration-color: currentColor; }
 }
 .head { position: absolute; inset: 0 0 auto; z-index: 10; }
-.head .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 88px; }
+.head .wrap { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: center; height: 88px; }
 .head.is-live { position: fixed; pointer-events: none; }
 .head.is-live .wrap > * { pointer-events: auto; }
 .head.is-live::before { content: ''; position: absolute; inset: 0 0 auto; height: 64px; background: var(--cw-graphite); border-bottom: 1px solid var(--cw-line); opacity: 0; transition: opacity var(--cw-dur-base) var(--cw-ease-out); }
@@ -79,7 +79,7 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .head__end { justify-self: end; display: flex; align-items: center; gap: 24px; font: 400 16px/1 var(--cw-font); color: var(--cw-silver); }
 .menu { display: none; }
 @media (hover: hover) { .head__nav a:hover, .head__login:hover { color: var(--cw-white); } }
-.hero { position: relative; isolation: isolate; overflow: hidden; background: #0A0C0E; display: grid; align-items: center; min-height: min(max(560px, 100svh - 181px), 56.9vw); }
+.hero { position: relative; isolation: isolate; overflow: hidden; background: #0A0C0E; display: grid; align-items: center; align-content: center; min-height: min(max(560px, 100svh - 181px), 56.9vw); }
 .hero__img, .hero__face { position: absolute; left: 0; top: 30%; transform: translateY(-30%); width: 100%; height: auto; aspect-ratio: 1581 / 900; z-index: -2; } 
 .hero__img { object-fit: cover; }
 .hero__face { pointer-events: none; }
@@ -110,15 +110,12 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .hero__eyebrow { color: var(--cw-silver); font-size: 16px; margin-bottom: 16px; }
 .hero__lead { margin-top: 22px; color: var(--cw-silver); font-size: 20px; line-height: 1.5; max-width: 34em; text-wrap: balance; }
 .hero__acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.doors { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; margin-top: 40px; max-width: 660px; }
-.door { display: block; text-wrap: balance; padding-top: 16px; border-top: 1px solid var(--cw-control-line); font-size: 16px; line-height: 24px; color: var(--cw-silver); transition: border-color var(--cw-dur-base) var(--cw-ease-out); }
-.door b { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 2px; font-weight: 500; color: var(--cw-white); }
-.door svg { transition: transform var(--cw-dur-base) var(--cw-ease-out); }
-@media (hover: hover) { .door:hover { border-color: #FFFFFF; } .door:hover svg { transform: translateX(3px); } }
 .spec { background: var(--cw-plate); color: var(--cw-plate-ink); }
-.spec ul { display: flex; justify-content: space-between; gap: 12px 32px; padding-block: 36px 40px; }
+.spec ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; padding-block: 32px 40px; }
 .spec li { font: 400 18px/24px var(--cw-font); color: var(--cw-silver); }
-.spec b { display: block; margin-bottom: 10px; font-weight: 500; font-size: clamp(56px, 6.6vw, 112px); line-height: 1; letter-spacing: -0.04em; font-kerning: none; color: var(--cw-white); }
+.spec li > span { display: block; text-wrap: balance; }
+.spec li > span span { white-space: nowrap; }
+.spec b { display: block; margin-bottom: 8px; font-weight: 500; font-size: clamp(56px, 5.6vw, 92px); line-height: 1; letter-spacing: -0.04em; font-kerning: none; color: var(--cw-white); }
 .roll { display: inline-block; clip-path: inset(0 -0.3em); }
 .roll > span { position: relative; display: inline-block; }
 .roll i { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); font-style: normal; } 
@@ -224,9 +221,16 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .team { padding-block: 88px 112px; font: 400 clamp(22px, 2.3vw, 32px)/1.45 var(--cw-font); letter-spacing: -0.01em; color: var(--cw-silver); }
 .team a { font-weight: 500; color: var(--cw-white); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--cw-control-line); text-underline-offset: 5px; transition: text-decoration-color var(--cw-dur-fast) var(--cw-ease-out); }
 @media (hover: hover) { .team a:hover { text-decoration-color: currentColor; } }
-.plans { padding-block: 112px; }
+.brands { padding-block: 112px; }
+.brands__row { display: grid; grid-template-columns: 3fr 8fr; gap: 0 48px; align-items: baseline; }
+.label, .pay__kind { font: 500 16px/24px var(--cw-font); color: var(--cw-silver); }
+.brands h2 { max-width: 14em; }
+.lead { margin-top: 20px; font-size: 20px; line-height: 1.5; color: var(--cw-silver); max-width: 34em; }
+.points { margin-top: 48px; }
+.points li { border-top: 1px solid var(--cw-line); padding: 20px max(0px, 100% - 38em) 20px 0; text-wrap: pretty; }
+.points + .link { display: inline-block; margin-top: 8px; font-size: 16px; }
+.plans { margin-top: 112px; }
 .pay { position: relative; }
-.pay__kind { font: 500 16px/24px var(--cw-font); color: var(--cw-silver); }
 .pay h2 { margin-top: 20px; font: 500 clamp(80px, 11.4vw, 196px)/.94 var(--cw-font); letter-spacing: -0.04em; }
 .pay h2 span { display: block; white-space: nowrap; }
 .pay__line { position: absolute; left: 0; right: 0; bottom: 0; top: 0; pointer-events: none; }
@@ -237,17 +241,23 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .pay__win { left: 67%; top: calc(100% + 16px); transform: translateX(-7px); }
 .pay__up { right: calc(4% + 20px); top: 9%; transform: translateY(-50%); }
 .pay h2 { position: relative; padding-bottom: .34em; }
-.pay__foot { display: grid; grid-template-columns: 7fr 5fr; gap: 0 72px; margin-top: 28px; }
+.pay__foot { margin-top: 28px; }
 .pay__foot p { font-size: 20px; line-height: 1.5; color: var(--cw-silver); max-width: 27em; }
-.ways { display: grid; grid-template-columns: 7fr 5fr; gap: 0 72px; margin-top: 88px; }
-.way { display: flex; flex-direction: column; align-items: flex-start; padding-top: 28px; border-top: 1px solid var(--cw-control-line); scroll-margin-top: 88px; }
-.way h3 { font: 500 32px/1.15 var(--cw-font); letter-spacing: -0.015em; }
-.way > p { margin-top: 14px; color: var(--cw-silver); max-width: 30em; }
-.way__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; font-size: 16px; }
-.way ul { width: 100%; margin-top: 40px; font-size: 16px; line-height: 24px; color: var(--cw-silver); }
-.way li { display: flex; justify-content: space-between; gap: 24px; padding-block: 8px; text-wrap: pretty; }
-.way li:first-child { font-weight: 500; color: var(--cw-white); }
-.way li b { font-weight: 500; color: var(--cw-white); white-space: nowrap; }
+.pay__foot p + p { margin-top: 12px; }
+.pay__foot .btn { margin-top: 32px; }
+.ways { margin-top: 88px; }
+.ways li { display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid var(--cw-line); padding-block: 16px; line-height: 24px; color: var(--cw-silver); text-wrap: pretty; }
+.ways li b { font-weight: 500; color: var(--cw-white); white-space: nowrap; }
+.ways .link { display: inline-block; margin-top: 8px; font-size: 16px; }
+.agencies { border-top: 1px solid var(--cw-line); padding-block: 112px; }
+.agencies .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0 72px; }
+.agencies h2 { margin-top: 20px; }
+.agencies .lead { max-width: 27em; }
+.agencies .points { margin-top: 0; }
+.agencies .label + .points { margin-top: 12px; font-size: 16px; line-height: 24px; color: var(--cw-silver); }
+.agencies .label + .points li { padding-block: 12px; }
+.agencies .points + .label { margin-top: 36px; }
+.agencies .btn { margin-top: 28px; }
 .close { position: relative; isolation: isolate; overflow: hidden; border-top: 1px solid var(--cw-line); aspect-ratio: 16 / 9; }
 .close__pic { position: absolute; inset: 0; z-index: -1; }
 .close__pic img { width: 100%; height: 100%; object-fit: cover; }
@@ -280,11 +290,10 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
 @keyframes settle { from { opacity: 0; transform: translateY(16px); } }
 @keyframes covered { from, to { visibility: visible; } }
 @keyframes run { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .btn svg, .door, .door svg, .win__stage, .win__text, .win__fig, .win__cue, .win__cue svg, .plot__lit, .dot, .head.is-live::before, .head.is-live .wrap, .head::after, .menu.is-live ul, .head.is-menu .menu ul, .menu summary i { transition: none; }
-  .btn:active, .btn:hover svg, .door:hover svg, .win:hover .win__cue svg, .plot[data-at] .dot { transform: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .btn svg, .win__stage, .win__text, .win__fig, .win__cue, .win__cue svg, .plot__lit, .dot, .head.is-live::before, .head.is-live .wrap, .head::after, .menu.is-live ul, .head.is-menu .menu ul, .menu summary i { transition: none; }
+  .btn:active, .btn:hover svg, .win:hover .win__cue svg, .plot[data-at] .dot { transform: none; }
   .btn--main:active { background: var(--cw-mist); }
   .btn--line:active { background: var(--cw-line-2); border-color: var(--cw-white); }
-  .door:active { border-color: var(--cw-white); color: var(--cw-white); }
   .win:active .win__cue, .link:active { text-decoration-color: currentColor; }
   .menu summary:active { background: var(--cw-panel-2); border-radius: var(--cw-r-pill); }
 }
@@ -298,14 +307,11 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
 @media (max-width: 1100px) {
   .hero__copy { padding-top: 88px; padding-bottom: 56px; }
   .hero__col { width: 48vw; }
-  .doors { gap: 0 24px; }
   .hero__lead { font-size: 18px; }
-  .pay__foot, .ways { gap: 0 40px; }
+  .agencies .wrap { gap: 0 40px; }
 }
-@media (max-width: 920px) { .head__nav, .head__end { gap: 20px; } } 
-@media (min-width: 768px) and (max-width: 1000px) { .door svg { display: none; } }
-@media (max-width: 859px) {
-  .head .wrap { grid-template-columns: 1fr auto; height: 68px; }
+@media (max-width: 999px) {
+  .head .wrap { grid-template-columns: 1fr auto; gap: 8px; height: 68px; }
   .head.is-live::before { height: 56px; }
   .head.is-small .wrap { transform: translateY(-6px); }
   .head__nav, .head__login { display: none; } 
@@ -329,11 +335,11 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
   .head.is-menu .menu i:last-child, .menu[open]:not(.is-live) i:last-child { transform: rotate(-45deg); }
   .head.is-now::after, .head.is-now .menu ul, .head.is-now .menu i { transition: none; }
   .menu li a { display: block; padding-block: 18px; font: 400 18px/1.2 var(--cw-font); color: var(--cw-white); }
+}
+@media (max-width: 859px) {
   .foot__social li a { min-width: 44px; }
-  .spec ul { display: block; padding-block: 12px; }
-  .spec li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block: 14px; font-size: 16px; }
-  .spec b { margin: 0; font-size: 48px; line-height: 52px; }
-  .spec li + li { border-top: 1px solid var(--cw-line); }
+  .spec ul { gap: 24px; }
+  .spec li { font-size: 16px; }
   .wins { padding-block: 72px; }
   .wins__foot { flex-direction: column; align-items: flex-start; margin-top: 24px; }
   .how { padding-top: 72px; }
@@ -351,15 +357,19 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
   .step:last-child::before { display: none; }
   .step::after { top: 11px; }
   .team { padding-block: 56px 72px; line-height: 1.6; }
-  .plans { padding-block: 72px; }
+  .brands, .agencies { padding-block: 72px; }
+  .brands__row, .agencies .wrap { grid-template-columns: 1fr; }
+  .brands h2, .agencies h2 { margin-top: 12px; }
+  .lead { font-size: 18px; margin-top: 16px; }
+  .points { margin-top: 32px; }
+  .agencies .points { margin-top: 32px; }
+  .plans { margin-top: 72px; }
   .pay h2 { font-size: min(17.2vw, 116px); margin-top: 28px; padding-bottom: .8em; line-height: .96; }
   .pay__win { transform: translateX(-50%); }
-  .pay__foot, .ways { grid-template-columns: 1fr; }
   .pay__foot { margin-top: 64px; }
   .pay__foot p { font-size: 18px; }
-  .ways { margin-top: 56px; gap: 56px; }
-  .way h3 { font-size: 28px; }
-  .way ul { margin-top: 32px; }
+  .ways { margin-top: 56px; }
+  .ways ul { margin-top: 12px; }
   .close { aspect-ratio: auto; }
   .close__pic { position: relative; inset: auto; margin-top: -8px; aspect-ratio: 764 / 760; }
   .close__pic::before { content: ''; position: absolute; inset: 0 0 auto; height: 56px; z-index: 1; background: linear-gradient(to bottom, var(--cw-graphite), rgb(13 15 18 / 0)); }
@@ -392,12 +402,17 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
   .hero__acts { margin-top: 24px; gap: 10px; }
   .hero__acts .btn { padding-inline: 18px; }
   .hero__eyebrow { display: none; }
-  .doors { grid-template-columns: 1fr; margin-top: 20px; }
-  .door { padding-block: 10px; }
-  .door + .door { border-color: var(--cw-line); }
+  .spec ul { grid-template-columns: 1fr; gap: 0; padding-block: 8px; }
+  .spec li { padding-block: 20px; }
+  .spec b { margin-bottom: 4px; }
+  .spec li + li { border-top: 1px solid var(--cw-line); }
 }
-@media (max-width: 480px) { .hero__acts .btn { flex: 1 0 auto; padding-inline: 6px; } .hero__acts .btn svg { display: none; } }
-@media screen and (max-width: 359px) { .hero__acts .btn { flex-basis: 100%; } .head__logo svg { width: 110px; height: 22px; } .close__pic { margin-top: 12px; } .pay h2 { font-size: 16vw; } .win { grid-template-columns: 94px 1fr; gap: 0 10px; } }
+@media (min-width: 768px) and (max-width: 999px) { .hero__acts { flex-direction: column; align-items: flex-start; } }
+@media (max-width: 519px) { .hero__acts .btn { flex: 1 0 auto; padding-inline: 6px; } .hero__acts .btn svg { display: none; } }
+@media (max-width: 411px) { .hero__acts .btn { flex-basis: 100%; } }
+@media (max-width: 429px) { .head .btn { padding-inline: 14px; font-size: 14px; } }
+@media (max-width: 389px) { .head__logo svg { width: 110px; height: 22px; } }
+@media screen and (max-width: 359px) { .head__logo { width: 27px; overflow: hidden; } .head__logo svg { width: 130px; height: 26px; }  .close__pic { margin-top: 12px; } .pay h2 { font-size: 16vw; } .win { grid-template-columns: 94px 1fr; gap: 0 10px; } }
 @media (min-width: 563px) and (max-width: 767px) {
   .hero__img { width: 562px; margin-inline: auto; -webkit-mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / .35) 5%, #000 14%, #000 86%, rgb(0 0 0 / .35) 95%, transparent); mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / .35) 5%, #000 14%, #000 86%, rgb(0 0 0 / .35) 95%, transparent); }
 }
@@ -413,16 +428,16 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
   .hero__col, .how__intro { width: auto; }
   .hero h1, .hero h1 span { font-size: 40px; animation: none; }
   .btn--main { background: #FFFFFF; border: 1px solid #0D0F12; color: #0D0F12; }
-  .wins, .plans, .team, .foot { padding-block: 32px; }
+  .wins, .brands, .agencies, .team, .foot { padding-block: 32px; }
   .pay h2 { font-size: 72px; padding: 0; }
-  .ways { margin-top: 32px; }
+  .plans, .ways { margin-top: 32px; }
   .close__pic { position: static; }
   .close { overflow: visible; }
   .close__tag { position: static; transform: none; padding-inline: max(clamp(20px, 5vw, 72px), calc((100vw - 1560px) / 2)); }
   .foot__cols { display: none !important; } 
   .close__tag, #plans-title span { opacity: 1 !important; } 
   .pin-spacer, #wins-hold { position: static !important; width: auto !important; max-width: none !important; height: auto !important; max-height: none !important; padding: 0 !important; transform: none !important; }
-  .win, .step, .way, .close, .pay { break-inside: avoid; }
+  .win, .step, .points li, .ways, .close, .pay { break-inside: avoid; }
   h1, h2, h3, .pay, .plot__name { break-after: avoid; }
 }
 </style>
@@ -507,7 +522,7 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
     </nav>
     <div class="head__end">
       <a class="head__login" href="https://dashboard.cazyweb.com/login">Login</a>
-      <a class="btn btn--main btn--small" href="https://cazyweb.com/free-audit">Free audit</a>
+      <a class="btn btn--main btn--small" href="https://cazyweb.com/free-audit">Get your audit report</a>
       <details class="menu">
         <summary aria-label="Menu"><i></i><i></i><i></i></summary>
         <ul>
@@ -566,16 +581,12 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
   </script>
   <div class="wrap hero__copy">
     <div class="hero__col" id="hero-copy">
-      <p class="hero__eyebrow">Premium conversion optimization for ecommerce brands and agencies</p>
+      <p class="hero__eyebrow">Premium conversion optimization for ecommerce brands</p>
       <h1 id="hero-title"><span>Grow your store.</span> <span>Pay when a test wins.</span></h1>
       <p class="hero__lead">On our performance plan, we research your store, build the changes and A/B test each one. Our commission comes only from uplift we prove.</p>
       <div class="hero__acts">
-        <a class="btn btn--main" href="https://cazyweb.com/free-audit"><span>Get a free CRO audit</span><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></a>
+        <a class="btn btn--main" href="https://cazyweb.com/free-audit"><span>Get your store's audit report</span><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></a>
         <a class="btn btn--line" href="#how">See how it works</a>
-      </div>
-      <div class="doors">
-        <a class="door" href="#brands"><b>For ecommerce brands <svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></b>Choose the performance plan or a monthly one.</a>
-        <a class="door" href="https://cazyweb.com/partners"><b>For agencies <svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></b>Run A/B tests under your name.</a>
       </div>
     </div>
   </div>
@@ -583,9 +594,9 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
 
 <section class="spec" aria-label="Cazyweb in figures">
   <ul class="wrap cw-light">
-    <li><b>1000+</b> projects delivered</li>
-    <li><b>20+</b> specialists</li>
-    <li><b>8</b> published research papers</li>
+    <li><b>1</b> <span>free A/B test for stores with 1,000+ orders or $250,000+ revenue monthly</span></li>
+    <li><b>+21.1%</b> <span>revenue per visitor from one <span>add-to-cart</span> change on a cookware store</span></li>
+    <li><b>154</b> <span>conversion ideas from real stores, each with a test you can run</span></li>
   </ul>
 </section>
 
@@ -683,7 +694,7 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
   <ol class="steps wrap">
     <li class="step">
       <h3>Research</h3>
-      <p>A 30-minute kickoff call and read access, then a written audit in two working days. It covers your product page, cart and checkout, and lists what to test first.</p>
+      <p>Start with your store's audit report, sent to your inbox. When you join the plan, we review your product page, cart and checkout, then list what to test first.</p>
     </li>
     <li class="step">
       <h3>Test</h3>
@@ -697,50 +708,79 @@ svg.i { width: 18px; height: 18px; fill: currentColor; flex: none; }
   <p class="team wrap">One team of 20+ covers <a href="https://cazyweb.com/services/cro">CRO</a>, <a href="https://cazyweb.com/email-marketing">email</a>, <a href="https://cazyweb.com/ads">ads</a>, <a href="https://cazyweb.com/services/website-design-development">design and development</a>, and <a href="https://cazyweb.com/services/custom-apps">AI systems</a>.</p>
 </section>
 
-<section class="plans wrap" id="plans" aria-labelledby="plans-title">
-  <div class="pay">
-    <p class="pay__kind">The performance plan</p>
-    <h2 id="plans-title"><span>$0 until</span> <span>a test wins</span></h2>
-    <div class="pay__line" id="pay" aria-hidden="true">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 L67 100 C80 100 87 62 96 9"/></svg>
-      <i style="left:67%;top:100%"></i><i style="left:96%;top:9%"></i>
-      <span class="pay__win">A test wins</span><span class="pay__up">Your uplift</span>
-    </div>
-  </div>
-  <div class="pay__foot">
-    <p>Then we earn a commission on the uplift, at a rate agreed before launch.</p>
-  </div>
-  <div class="ways">
-    <div class="way" id="brands">
-      <h3>For ecommerce brands</h3>
-      <p>The performance plan, free audit and free first test are for stores with 1,000+ orders a month or $250,000+ in monthly revenue.</p>
-      <div class="way__acts"><a class="btn btn--main" href="https://cazyweb.com/free-audit"><span>Get a free CRO audit</span><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></a><a class="link" href="https://cazyweb.com/pricing">See plans</a></div>
-      <ul>
-        <li>Or pick a plan</li>
-        <li>Design + Dev, pause or cancel anytime <b>$2,995/mo</b></li>
-        <li>CRO, email or ads, run for you <b>Custom quote</b></li>
-        <li>Growth Performance, every channel <b>Custom quote</b></li>
+<section class="brands wrap" id="brands" aria-labelledby="brands-title">
+  <div class="brands__row">
+    <p class="label">For brands</p>
+    <div>
+      <h2 id="brands-title">Keep only the changes that raise your sales</h2>
+      <p class="lead">When sales move after a redesign, it's hard to know whether the design did it or the season did. A controlled A/B test answers that, because both versions run at the same time with your own visitors.</p>
+      <ul class="points">
+        <li>Every test idea comes from your analytics, your customers' own words or an expert review of your store. We score each one by impact and effort before we build anything.</li>
+        <li>On the performance plan, a new version counts as a win only when it beats your current page and the result is statistically significant.</li>
+        <li>We track revenue per visitor as well as conversion rate. More orders don't always mean more revenue if customers spend less per order.</li>
+        <li>Our own engineers build each test version, including the Shopify work, and check that it works across devices.</li>
       </ul>
+      <a class="link" href="https://cazyweb.com/brands">See how we work with brands</a>
     </div>
-    <div class="way" id="agencies">
-      <h3>For agencies</h3>
-      <p>Research, design and A/B tests under your brand. You own the relationship, and nobody joins your payroll.</p>
-      <div class="way__acts"><a class="btn btn--line" href="https://cazyweb.com/partners">Become a partner</a></div>
-      <ul>
-        <li>What a partner gets</li>
+  </div>
+  <div class="plans" id="plans">
+    <div class="pay">
+      <p class="pay__kind">The performance plan</p>
+      <h2 id="plans-title"><span>$0 until</span> <span>a test wins</span></h2>
+      <div class="pay__line" id="pay" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 L67 100 C80 100 87 62 96 9"/></svg>
+        <i style="left:67%;top:100%"></i><i style="left:96%;top:9%"></i>
+        <span class="pay__win">A test wins</span><span class="pay__up">Your uplift</span>
+      </div>
+    </div>
+    <div class="pay__foot">
+      <p>Then we earn a commission on the uplift, at a rate agreed before launch.</p>
+      <p>The performance plan and free first test are for stores with 1,000+ orders a month or $250,000+ in monthly revenue.</p>
+      <a class="btn btn--main" href="https://cazyweb.com/free-audit"><span>Get your store's audit report</span><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></a>
+    </div>
+    <div class="ways brands__row">
+      <h3 class="label">Or pick a plan</h3>
+      <div>
+        <ul>
+          <li>Design + Dev, pause or cancel anytime <b>$2,995/mo</b></li>
+          <li>CRO, email or ads, run for you <b>Custom quote</b></li>
+          <li>Growth Performance, every channel <b>Custom quote</b></li>
+        </ul>
+        <a class="link" href="https://cazyweb.com/pricing">See plans</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="agencies" id="agencies" aria-labelledby="agencies-title">
+  <div class="wrap">
+    <div>
+      <p class="label">For agencies</p>
+      <h2 id="agencies-title">Add our team to yours and take on more client work</h2>
+      <p class="lead">Our specialists fit into your process and the project tools you already use, and deliver projects as part of your team.</p>
+    </div>
+    <div>
+      <ul class="points">
+        <li>Research, design and A/B tests under your brand. You own the relationship.</li>
+        <li>Your dedicated designer, developer and project manager usually spend week one learning your process and start delivering in week two.</li>
+        <li>You pay one monthly price for that team, and nobody joins your payroll.</li>
+      </ul>
+      <h3 class="label">What a partner gets</h3>
+      <ul class="points">
         <li>A dedicated designer, developer and project manager</li>
         <li>An NDA, weekly delivery with visible time logs, and a client portal you can show</li>
         <li>Overlap with US and EU working hours</li>
       </ul>
+      <a class="btn btn--line" href="https://cazyweb.com/partners">Become a partner</a>
     </div>
   </div>
 </section>
 
 <section class="close" aria-labelledby="close-title">
   <div class="wrap close__copy">
-    <h2 id="close-title">Find out what we'd test first</h2>
-    <p>You keep the written audit, and it's free for stores with 1,000+ orders a month or $250,000+ in monthly revenue.</p>
-    <a class="btn btn--main" href="https://cazyweb.com/free-audit"><span>Get a free CRO audit</span><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></a>
+    <h2 id="close-title">Start with an audit of your store</h2>
+    <p>Enter your store's web address and the email where you want the audit report. We'll ask for your phone number too.</p>
+    <a class="btn btn--main" href="https://cazyweb.com/free-audit"><span>Get your store's audit report</span><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><use href="#ph-arrow"/></svg></a>
   </div>
   <div class="close__pic">
     <picture>

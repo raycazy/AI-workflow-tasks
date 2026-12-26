@@ -18,9 +18,11 @@ html { scroll-behavior: auto; }
 .bb-roll { display: inline-block; clip-path: inset(0 -0.3em); }
 .bb-roll > span { position: relative; display: inline-block; }
 .bb-roll i { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); font-style: normal; }
-.live-figs { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 40px; padding: calc(56 * var(--u)) calc(64 * var(--u)); background: var(--cw-graphite); }
+.live-figs { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; padding: calc(56 * var(--u)) calc(64 * var(--u)); background: var(--cw-graphite); }
 .live-fig { font-size: calc(22 * var(--u)); line-height: 1.4; color: var(--cw-silver); }
 .live-fig b { display: block; margin-bottom: calc(12 * var(--u)); font: 500 calc(140 * var(--u))/1 var(--cw-font); letter-spacing: -0.04em; font-kerning: none; color: var(--cw-white); white-space: nowrap; }
+.live-fig > span { display: block; text-wrap: balance; }
+.live-fig span span { white-space: nowrap; }
 #move-pin .live-stage { height: auto; container-type: inline-size; }
 #move-pin .v-stick { position: relative; top: 0; height: var(--stage); }
 @media (min-width: 860px) { #move-pin .plot { width: calc(892 * var(--u)); } }
@@ -120,9 +122,9 @@ html { scroll-behavior: auto; }
   .live-wide { display: none; }
   .live-narrow { display: inline; }
   .live-figs { display: block; padding: 12px 20px; }
-  .live-fig { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 0; font-size: 16px; }
+  .live-fig { padding: 14px 0; font-size: 16px; }
   .live-fig + .live-fig { border-top: 1px solid var(--cw-line); }
-  .live-fig b { margin: 0; font-size: 48px; line-height: 52px; }
+  .live-fig b { margin-bottom: 4px; font-size: 48px; line-height: 52px; }
   .live-stage :is(.v-p, .v-tag) { font-size: 16px; }
   #move-close .v-copy { top: calc(210 * var(--u)); } 
   .live-app { padding: 88px 20px 88px; }

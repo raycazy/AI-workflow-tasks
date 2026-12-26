@@ -122,12 +122,40 @@
     function landed() {
       if (goal) {
         if (Math.abs(scrollY - spot) < 100) reach(); // the chart's hold or a late font has moved the section, not the reader
-        if (document.readyState === 'complete' && (!document.fonts || document.fonts.status === 'loaded')) goal = null;
+        if (document.readyState === 'complete' && (!document.fonts || document.fonts.status === 'loaded')) setTimeout(last, 100);
       }
       if (place && (scrollY < 2 || Math.abs(place - 720 - scrollY) < 2)) { jump(); scrollTo(0, place); }
       place = 0;
-      html.style.scrollBehavior = '';
       if (held !== null && fits() !== held) refit();
+      if (mark && !goal) keep();
+      if (wide !== (wide = html.clientWidth) && !mark) note(); // the first measuring: from here on the page knows its reader's place
+      html.style.scrollBehavior = '';
+    }
+    // The reader's place: the first text under the header and how far it stands from the top. Noted as the reader scrolls, put back after every measuring.
+    // Without this a tablet turned and turned back loses the chart's 720px: the hold is built twice on the way, and each time the library sets the
+    // scroll back to the number from before, which undoes the browser's own correction. The note stays until the reader scrolls, so turning back is exact.
+    var texts = $$('main h1, main h2, main h3, main p, main li, main .btn, .foot li'), hold = $('#wins-hold'), mark = null, wide = 0;
+    function top(el) { return el.getBoundingClientRect().top; }
+    function note() {
+      if (html.clientWidth !== wide || (mark && Math.abs(scrollY - mark.now) < 2)) return; // the browser or keep() moved the page, not the reader
+      var el = scrollY > 2 && texts.find(function (t) { return top(t) >= 72 && t.offsetHeight; });
+      mark = el ? { el: el, top: top(el), y: scrollY, now: scrollY, shape: shape() } : null;
+    }
+    function keep() {
+      jump();
+      if (mark.shape === shape()) { scrollTo(0, mark.y); ScrollTrigger.update(); } // the same window again: also the same point of the chart's hold
+      var off = top(mark.el) - mark.top, box = hold.closest('.pin-spacer');
+      if (box && Math.abs(off) > 1 && hold.contains(mark.el)) off += top(box) - top(hold); // held, it does not move with the page: count from its own place
+      scrollBy(0, off);
+      mark.now = scrollY;
+    }
+    function shape() { return html.clientWidth + 'x' + innerHeight; }
+    // With a late font the wins above can become one line shorter just as the page is measured for the last time. So look once more, then let go.
+    function last() {
+      if (!goal || dead) return;
+      if (Math.abs(scrollY - spot) < 100) reach();
+      html.style.scrollBehavior = '';
+      goal = null;
     }
     // Reload and Back: Chromium puts the reader back at its first frame, but not if something scrolled before that, and measuring scrolls. Or it does so
     // before the chart's hold has added its 720px. So the page remembers the place too, and corrects those two cases once, after the first measuring.
@@ -184,15 +212,11 @@
     // are not held: they stay in the page's own flow, so a browser can always bring them into view.
     // The window must be tall enough for the small header, the figures and the names of the tests. Where it is not, the line is drawn as the chart passes.
     function fits() { return matchMedia('(min-width: 860px)').matches && 88 + lane.getBoundingClientRect().bottom - $('#wins-title').getBoundingClientRect().top + 130 < innerHeight; }
-    // The window became too short for the hold, or tall enough again: build it anew and keep the reader at the same part of the page.
+    // The window became too short for the hold, or tall enough again: build it anew. landed() then puts the reader back.
     function refit() {
-      var part = $$('.hero, .spec, #wins-hold, .wins__foot, .how, .plans, .close, .foot').filter(function (p) { return p.getBoundingClientRect().top <= innerHeight / 2; }).pop() || hero, was = part.getBoundingClientRect().top;
       media.revert();
       build();
       ScrollTrigger.refresh();
-      jump();
-      scrollBy(0, part.getBoundingClientRect().top - was);
-      html.style.scrollBehavior = '';
     }
     function chart(phone) {
       var dots = $$('#dots .dot'), hold = held = !phone && fits();
@@ -265,6 +289,7 @@
     }
     ScrollTrigger.addEventListener('refreshInit', jump);
     ScrollTrigger.addEventListener('refresh', landed);
+    on(window, 'scroll', note, { passive: true });
     after(function () {
       dead = true;
       media.revert();
