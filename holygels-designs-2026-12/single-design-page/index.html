@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mulled Wine | Holy Gels (design mockup)</title>
+<title>Cranberry Crush | Holy Gels (design mockup)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -72,7 +72,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .seal b{display:block;font-size:22px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
 .seal span{display:block;font-size:12px;line-height:1.3;margin-top:2px;padding:0 14px}
 .quote{position:absolute;left:20px;bottom:20px;max-width:300px;background:#fff;border-radius:var(--brand-radius-card);padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
-.quote img{width:52px;height:52px;border-radius:var(--brand-radius);object-fit:cover}
+.quote img{width:52px;height:52px;border-radius:var(--brand-radius);object-fit:cover;flex:none}
 .quote p{font-size:14px;line-height:1.45;color:var(--brand-ink-soft)}
 .quote b{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin-top:6px;color:var(--brand-ink)}
 .stars{display:inline-flex;gap:2px;color:var(--brand-pink-rose)}
@@ -417,6 +417,35 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
   .pk__rail{grid-auto-columns:64%;padding:16px}
   .pk__foot{padding:12px 16px}
   .pk__go{min-width:0;width:150px}
+  /* round 3 (Hassan, 27 Dec): no description on the phone, buy column condensed so the button sits higher */
+  .desc{display:none}
+  .pdp{padding-top:12px}
+  .pdp__grid{gap:14px}
+  .gal__thumbs{margin-top:8px}
+  .pill{padding:6px 10px}
+  .proof{margin-top:10px}
+  .buy h1{margin-top:4px}
+  .price{margin-top:6px}
+  .clear{margin-top:6px}
+  .chips{margin-top:12px;gap:6px}
+  .chip{padding:7px 10px}
+  .deal{margin-top:14px;padding:8px 12px}
+  .rows{margin-top:12px}
+  .row__top{padding:11px 12px}
+  .row[aria-checked="true"] .row__top{padding:10px 11px}
+  .ex{padding:6px 8px}
+  .ex__thumb{width:34px;height:34px}
+  .choice{margin-top:12px}
+  .choice__lbl{margin-bottom:6px}
+  .opt{padding:8px 10px}
+  .opt[aria-checked="true"]{padding:7px 9px}
+  #slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:8px}
+  #slots .slot{width:auto;min-width:0;font-size:10px}
+  #slots .slot__box{width:100%;height:auto;aspect-ratio:1/1}
+  #slots .slot__lbl{display:inline-block}
+  #slots[hidden]{display:none}
+  .status{margin-top:12px}
+  .atc{margin-top:10px}
 }
 </style>
 </head>
@@ -470,31 +499,29 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
     <!-- Gallery with stamps -->
     <div class="gal">
       <div class="gal__main">
-        <img id="galImg" src="img/mulled-hand.jpg" alt="Mulled Wine gel nails on a hand" width="1048" height="1048">
+        <img id="galImg" src="img/cc-hand.jpg" alt="Cranberry Crush gel nails on a hand" width="1200" height="1200">
         <div class="seal" aria-label="500,000+ manicures done at home"><div><b>500,000+</b><span>manicures done at home</span></div></div>
         <figure class="quote">
-          <img src="img/rv-katherine.jpg" alt="Customer photo of Mulled Wine nails" width="375" height="500">
+          <img src="img/ccr-nicola-s.jpg" alt="Customer photo of Cranberry Crush nails" width="225" height="500">
           <div>
-            <p>"Lovely deep brownish red colour. Super easy application and removal and easily last 2 weeks."</p>
-            <b><span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span> Katherine D., verified buyer</b>
+            <p>"Love the colour, it's not too pink but also not too dark, just perfect. I will definitely be buying again."</p>
+            <b><span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span> Nicola S., verified buyer</b>
           </div>
         </figure>
         <button class="gal__arrow gal__arrow--l" aria-label="Previous image" data-step="-1"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
         <button class="gal__arrow gal__arrow--r" aria-label="Next image" data-step="1"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
       <div class="gal__thumbs">
-        <button aria-current="true" data-src="img/mulled-hand.jpg"><img src="img/mulled-hand.jpg" alt="Hand shot" width="1048" height="1048"></button>
-        <button data-src="img/mulled-lifestyle.jpg"><img src="img/mulled-lifestyle.jpg" alt="Lifestyle shot" width="1200" height="1200"></button>
-        <button data-src="img/mulled-strips-a.jpg"><img src="img/mulled-strips-a.jpg" alt="Nail strip sheet" width="1000" height="1000"></button>
-        <button data-src="img/mulled-strips-b.jpg"><img src="img/mulled-strips-b.jpg" alt="Nail strips" width="1000" height="1000"></button>
+        <button aria-current="true" data-src="img/cc-hand.jpg"><img src="img/cc-hand.jpg" alt="Hand shot" width="1200" height="1200"></button>
+        <button data-src="img/cc-strips.jpg"><img src="img/cc-strips.jpg" alt="Nail strip sheet" width="1200" height="1200"></button>
       </div>
       <div class="hands only-d">
-        <div class="hands__h"><h2>Mulled Wine on real hands</h2><p>4.94 from 122 Mulled Wine reviews</p></div>
+        <div class="hands__h"><h2>Cranberry Crush on real hands</h2><p>4.89 from 27 Cranberry Crush reviews</p></div>
         <div class="hands__row">
-          <figure><img src="img/rv-claire.jpg" alt="Customer photo" width="375" height="500"><figcaption>Claire B.</figcaption></figure>
-          <figure><img src="img/rv-karen-m.jpg" alt="Customer photo" width="375" height="500"><figcaption>Karen M.</figcaption></figure>
-          <figure><img src="img/rv-katie.jpg" alt="Customer photo" width="375" height="500"><figcaption>Katie E.</figcaption></figure>
-          <figure><img src="img/rv-francesca.jpg" alt="Customer photo" width="375" height="500"><figcaption>Francesca M.</figcaption></figure>
+          <figure><img src="img/ccr-sarah-b.jpg" alt="Customer photo" width="600" height="800"><figcaption>Sarah B.</figcaption></figure>
+          <figure><img src="img/ccr-stephanie-e.jpg" alt="Customer photo" width="375" height="500"><figcaption>Stephanie E.</figcaption></figure>
+          <figure><img src="img/ccr-donna-k.jpg" alt="Customer photo" width="375" height="500"><figcaption>Donna K.</figcaption></figure>
+          <figure><img src="img/ccr-wendy-m.jpg" alt="Customer photo" width="231" height="500"><figcaption>Wendy M.</figcaption></figure>
         </div>
       </div>
     </div>
@@ -503,11 +530,11 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
     <div class="buy">
       <div class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 11a6 6 0 01-12 0c0-4 3-7 6-11z"/></svg>Made from real gel polish, HEMA free</div>
       <div class="proof">
-        <div class="ava"><img src="img/rv-katherine.jpg" alt="" width="375" height="500"><img src="img/rv-claire.jpg" alt="" width="375" height="500"><img src="img/rv-karen-m.jpg" alt="" width="375" height="500"></div>
+        <div class="ava"><img src="img/ccr-nicola-s.jpg" alt="" width="225" height="500"><img src="img/ccr-sarah-b.jpg" alt="" width="600" height="800"><img src="img/ccr-crystal-r.jpg" alt="" width="375" height="500"></div>
         <span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span>
         <span>Rated 4.9/5 from 9,789 reviews</span>
       </div>
-      <h1>Mulled Wine</h1>
+      <h1>Cranberry Crush</h1>
       <div class="price" id="priceRow">
         <span class="price__now" id="priceNow">£17.00</span>
         <s class="price__was" id="priceWas" hidden></s>
@@ -523,7 +550,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
       </div>
       <p class="desc">Holy Gels are made from real gel polish. They're ultra long-lasting and come off with no nail damage, so you get salon-quality nails at home in minutes.</p>
 
-      <div class="deal"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/></svg><b>MIX &amp; MATCH ANY DESIGNS</b><span>£3 off each at 3, £5 off each at 6</span></div>
+      <div class="deal"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/></svg><b>MIX &amp; MATCH ANY DESIGNS</b></div>
 
       <div class="rows" role="radiogroup" aria-label="How many sets">
         <button class="row" role="radio" aria-checked="true" data-qty="1">
@@ -562,13 +589,13 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
       <div class="choice" id="choice" hidden>
         <div class="choice__lbl" id="choiceLbl">Your 3 sets</div>
         <div class="seg" role="radiogroup" aria-label="Same or mix">
-          <button class="opt" role="radio" aria-checked="true" data-mode="same">
-            <svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M4 16V5a1 1 0 011-1h11"/></svg>
-            <div><b>Same design</b><span id="sameSub">3 of this design</span></div>
-          </button>
-          <button class="opt" role="radio" aria-checked="false" data-mode="mix">
+          <button class="opt" role="radio" aria-checked="true" data-mode="mix">
             <svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/></svg>
             <div><b>Mix designs</b><span id="mixSub">This one plus 2 more</span></div>
+          </button>
+          <button class="opt" role="radio" aria-checked="false" data-mode="same">
+            <svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M4 16V5a1 1 0 011-1h11"/></svg>
+            <div><b>Same design</b><span id="sameSub">3 of this design</span></div>
           </button>
         </div>
         <div class="slots" id="slots" hidden></div>
@@ -688,8 +715,8 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
         </div>
       </div>
       <div class="rev__photos">
-        <img src="img/rv-sarah.jpg" alt="Customer photo" width="600" height="450"><img src="img/rv-gillian.jpg" alt="Customer photo" width="600" height="800"><img src="img/rv-joanne.jpg" alt="Customer photo" width="500" height="375"><img src="img/rv-teresa.jpg" alt="Customer photo" width="500" height="375">
-        <img src="img/rv-patricia.jpg" alt="Customer photo" width="375" height="500"><img src="img/rv-karen-m.jpg" alt="Customer photo" width="375" height="500"><img src="img/rv-katie.jpg" alt="Customer photo" width="375" height="500"><img src="img/rv-claire.jpg" alt="Customer photo" width="375" height="500">
+        <img src="img/ccr-sarah-b.jpg" alt="Customer photo" width="600" height="800"><img src="img/ccr-mrs-slb.jpg" alt="Customer photo" width="500" height="375"><img src="img/ccr-crystal-r.jpg" alt="Customer photo" width="375" height="500"><img src="img/ccr-carla-a.jpg" alt="Customer photo" width="375" height="500">
+        <img src="img/ccr-louisa-n.jpg" alt="Customer photo" width="500" height="500"><img src="img/ccr-louise-m.jpg" alt="Customer photo" width="375" height="500"><img src="img/ccr-nicola-s.jpg" alt="Customer photo" width="225" height="500"><img src="img/ccr-donna-k.jpg" alt="Customer photo" width="375" height="500">
       </div>
       <div><button class="btn-o">Write a review</button></div>
     </div>
@@ -796,7 +823,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 
 <script>
 (function(){
-  var THIS = {name:'Mulled Wine', price:17, img:'img/mulled-hand.jpg'};
+  var THIS = {name:'Cranberry Crush', price:17, img:'img/cc-hand.jpg'};
   var DESIGNS = [
     {name:'Candy Cane', price:10, img:'img/d-candy-cane.jpg'},
     {name:'Pumpkin Spice Latte', price:17, img:'img/d-pumpkin-spice.jpg'},
@@ -807,7 +834,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
     {name:'Chai Latte', price:17, img:'img/d-chai-latte.jpg'}
   ];
   var OFF = {1:0, 3:3, 6:5};          // MIX3 £3 off each at 3+, MIX6 £5 off each at 6+
-  var state = {qty:1, mode:'same', picks:[THIS]};
+  var state = {qty:1, mode:'mix', picks:[THIS]};   // round 3: Mix designs is the default
   var $ = function(id){return document.getElementById(id)};
   var gbp = function(n){return '£' + n.toFixed(2)};
 
@@ -864,7 +891,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
         var d = state.picks[i];
         h += '<button class="slot' + (d ? ' slot--filled' : '') + '" data-open="1"><span class="slot__box">' +
           (d ? '<img src="' + d.img + '" alt="">' : '<svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>') +
-          '</span>' + (i === 0 ? 'This design' : 'Design ' + (i + 1)) + '</button>';
+          '</span><span class="slot__lbl">' + (i === 0 ? 'This design' : 'Design ' + (i + 1)) + '</span></button>';
       }
       slots.innerHTML = h;
     }
@@ -918,6 +945,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
       state.qty = +r.dataset.qty;
       if (state.picks.length > state.qty) state.picks = state.picks.slice(0, state.qty);
       render();
+      if (state.qty > 1 && state.mode === 'mix') openPicker();   // R3.8: a mixed pack opens the picker at once
     });
   });
   document.querySelectorAll('.opt').forEach(function(o){
