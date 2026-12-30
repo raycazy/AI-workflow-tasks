@@ -71,7 +71,8 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .seal::after{content:"";position:absolute;inset:6px;border:1px dashed rgba(255,255,255,.6);border-radius:50%}
 .seal b{display:block;font-size:22px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
 .seal span{display:block;font-size:12px;line-height:1.3;margin-top:2px;padding:0 14px}
-.quote{position:absolute;left:20px;bottom:20px;max-width:300px;background:#fff;border-radius:var(--brand-radius-card);padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.quote{margin-top:20px;background:#fff;border:1px solid var(--brand-line);border-radius:var(--brand-radius-card);padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.quote--m{display:none}
 .quote img{width:52px;height:52px;border-radius:var(--brand-radius);object-fit:cover;flex:none}
 .quote p{font-size:14px;line-height:1.45;color:var(--brand-ink-soft)}
 .quote b{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;margin-top:6px;color:var(--brand-ink)}
@@ -355,9 +356,9 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
   .deal b{white-space:nowrap;font-size:14px}
   .trust{gap:8px;font-size:12px;white-space:nowrap}
   .trust svg{width:14px;height:14px}
-  .quote{left:12px;bottom:12px;right:12px;max-width:none;padding:10px 12px}
-  .quote img{width:40px;height:40px}
-  .quote p{font-size:12px}
+  .quote--d{display:none}
+  .quote--m{display:flex;padding:12px 14px}
+  .quote img{width:44px;height:44px}
   .gal__arrow{display:none}
   .gal__thumbs{gap:8px}
   .buy h1{font-size:32px}
@@ -501,13 +502,6 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
       <div class="gal__main">
         <img id="galImg" src="img/cc-hand.jpg" alt="Cranberry Crush gel nails on a hand" width="1200" height="1200">
         <div class="seal" aria-label="500,000+ manicures done at home"><div><b>500,000+</b><span>manicures done at home</span></div></div>
-        <figure class="quote">
-          <img src="img/ccr-nicola-s.jpg" alt="Customer photo of Cranberry Crush nails" width="225" height="500">
-          <div>
-            <p>"Love the colour, it's not too pink but also not too dark, just perfect. I will definitely be buying again."</p>
-            <b><span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span> Nicola S., verified buyer</b>
-          </div>
-        </figure>
         <button class="gal__arrow gal__arrow--l" aria-label="Previous image" data-step="-1"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
         <button class="gal__arrow gal__arrow--r" aria-label="Next image" data-step="1"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
@@ -515,6 +509,13 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
         <button aria-current="true" data-src="img/cc-hand.jpg"><img src="img/cc-hand.jpg" alt="Hand shot" width="1200" height="1200"></button>
         <button data-src="img/cc-strips.jpg"><img src="img/cc-strips.jpg" alt="Nail strip sheet" width="1200" height="1200"></button>
       </div>
+      <figure class="quote quote--d">
+        <img src="img/ccr-nicola-s.jpg" alt="Customer photo of Cranberry Crush nails" width="225" height="500">
+        <div>
+          <p>"Love the colour, it's not too pink but also not too dark, just perfect. I will definitely be buying again."</p>
+          <b><span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span> Nicola S., verified buyer</b>
+        </div>
+      </figure>
       <div class="hands only-d">
         <div class="hands__h"><h2>Cranberry Crush on real hands</h2><p>4.89 from 27 Cranberry Crush reviews</p></div>
         <div class="hands__row">
@@ -568,7 +569,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
           </div>
           <div class="extras">
             <div class="ex" data-min="40" data-kind="ship"><span class="ex__thumb"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg></span>+ UK delivery <span class="free">FREE</span><span class="ex__val">£2.99</span></div>
-            <div class="ex" data-min="45" data-kind="xmas"><span class="ex__thumb ex__thumb--gold"><img src="img/xmas-mystery.jpg" alt="" width="300" height="300"></span><span class="ex__lbl">+ Christmas Mystery Design <span class="free">FREE</span><span class="ex__note">, while stocks last</span></span></div>
+            <div class="ex" data-min="50" data-kind="reward"><span class="ex__thumb ex__thumb--gold"><img src="img/mystery-design.jpg" alt="" width="62" height="62"></span><span class="ex__lbl">+ Mystery Design <span class="free">FREE</span><span class="ex__note">, while stocks&nbsp;last</span></span></div>
           </div>
         </button>
         <button class="row" role="radio" aria-checked="false" data-qty="6">
@@ -580,7 +581,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
           </div>
           <div class="extras">
             <div class="ex" data-kind="gloss"><span class="ex__thumb"><img src="img/gloss-top-coat.jpg" alt="" width="400" height="400"></span>+ Gloss Top Coat <span class="free">FREE</span><span class="ex__val">£12.00</span></div>
-            <div class="ex" data-min="45" data-kind="xmas"><span class="ex__thumb ex__thumb--gold"><img src="img/xmas-mystery.jpg" alt="" width="300" height="300"></span><span class="ex__lbl">+ Christmas Mystery Design <span class="free">FREE</span><span class="ex__note">, while stocks last</span></span></div>
+            <div class="ex" data-min="50" data-kind="reward"><span class="ex__thumb ex__thumb--gold"><img src="img/mystery-design.jpg" alt="" width="62" height="62"></span><span class="ex__lbl">+ Mystery Design <span class="free">FREE</span><span class="ex__note">, while stocks&nbsp;last</span></span></div>
             <div class="ex" data-min="40" data-kind="ship"><span class="ex__thumb"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg></span>+ UK delivery <span class="free">FREE</span><span class="ex__val">£2.99</span></div>
           </div>
         </button>
@@ -612,6 +613,13 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
         <i></i>
         <span><svg class="i" viewBox="0 0 24 24"><path d="M5 19c0-8 6-13 14-14-1 8-6 14-14 14z"/><path d="M5 19l7-7"/></svg>Vegan + cruelty free</span>
       </div>
+      <figure class="quote quote--m">
+        <img src="img/ccr-nicola-s.jpg" alt="Customer photo of Cranberry Crush nails" width="225" height="500">
+        <div>
+          <p>"Love the colour, it's not too pink but also not too dark, just perfect. I will definitely be buying again."</p>
+          <b><span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span> Nicola S., verified buyer</b>
+        </div>
+      </figure>
 
       <div class="guar">
         <svg class="guar__seal" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="28" cy="28" r="26"/><circle cx="28" cy="28" r="20" stroke-dasharray="2 3"/><text x="28" y="26" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700" fill="currentColor" stroke="none">30</text><text x="28" y="37" text-anchor="middle" font-family="Inter" font-size="8" font-weight="600" fill="currentColor" stroke="none">DAYS</text></svg>
@@ -877,7 +885,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
       if (total >= min){ ex.innerHTML = ex.dataset.html; ex.classList.remove('ex--locked'); }
       else {
         var thumb = ex.querySelector('.ex__thumb').outerHTML;
-        ex.innerHTML = thumb + 'Spend ' + gbp(min - total) + ' more for ' + (ex.dataset.kind === 'ship' ? 'free UK delivery' : 'a free Christmas Mystery Design');
+        ex.innerHTML = thumb + 'Spend ' + gbp(min - total) + ' more for ' + (ex.dataset.kind === 'ship' ? 'free UK delivery' : 'a free Mystery Design');
         ex.classList.add('ex--locked');
       }
     });
